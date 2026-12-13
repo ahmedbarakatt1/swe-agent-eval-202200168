@@ -1,0 +1,20 @@
+{
+ "run_id": "oneshot9584",
+ "model": "qwen2.5-coder:14b",
+ "scaffold": "oneshot",
+ "tasks": 1,
+ "resolved": 0,
+ "results": [
+  {
+   "instance_id": "sqlglot-9584",
+   "repo": "https://github.com/tobymao/sqlglot",
+   "base_commit": "31d74693135bee05f66b94f8b3dbaad265bffc19",
+   "test_command": "python -m pytest tests/test_parser.py -q",
+   "model": "qwen2.5-coder:14b",
+   "scaffold": "oneshot",
+   "clone_seconds": 15.9,
+   "status": "clone_failed",
+   "error": "fatal: not a git repository (or any parent up to mount point /kaggle)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"
+  }
+ ]
+}
