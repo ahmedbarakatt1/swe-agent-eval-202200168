@@ -1,0 +1,62 @@
+{
+ "track": "swebench_lite",
+ "dataset": "princeton-nlp/SWE-bench_Lite",
+ "split": "test",
+ "seed": 202200168,
+ "note": "Test-side fields for the four assigned benchmark instances, fetched from the HuggingFace datasets-server rows endpoint. The gold `patch` and `hints_text` fields are deliberately not stored here so no solution text sits in the repository.",
+ "tasks": [
+  {
+   "instance_id": "django__django-14580",
+   "repo": "django/django",
+   "base_commit": "36fa071d6ebd18a61c4d7f1b5c9d17106134bd44",
+   "environment_setup_commit": "475cffd1d64c690cdad16ede4d5e81985738ceb4",
+   "version": "4.0",
+   "FAIL_TO_PASS": [
+    "test_serialize_type_model (migrations.test_writer.WriterTests)"
+   ],
+   "PASS_TO_PASS_count": 49,
+   "test_patch": "diff --git a/tests/migrations/test_writer.py b/tests/migrations/test_writer.py\n--- a/tests/migrations/test_writer.py\n+++ b/tests/migrations/test_writer.py\n@@ -658,6 +658,13 @@ def test_serialize_functools_partialmethod(self):\n     def test_serialize_type_none(self):\n         self.assertSerializedEqual(type(None))\n \n+    def test_serialize_type_model(self):\n+        self.assertSerializedEqual(models.Model)\n+        self.assertSerializedResultEqual(\n+            MigrationWriter.serialize(models.Model),\n+            (\"('models.Model', {'from django.db import models'})\", set()),\n+        )\n+\n     def test_simple_migration(self):\n         \"\"\"\n         Tests serializing a simple migration.\n",
+   "problem_statement_head": "Missing import statement in generated migration (NameError: name 'models' is not defined)\nDescription\n\t\nI found a bug in Django's latest release: 3.2.4. \nGiven the following contents of models.py:\nfrom django.db import models\nclass MyField(models.TextField):\n\tpass\nclass MyBaseModel(models.Model):\n\tclass Meta:\n\t\tabstract = True\nclass MyMixin:\n\tpass\nclass MyModel(MyMixin, MyBaseModel):\n\tname = MyFie"
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-25332",
+   "repo": "matplotlib/matplotlib",
+   "base_commit": "66ba515e671638971bd11a34cff12c107a437e0b",
+   "environment_setup_commit": "0849036fd992a2dd133a0cffc3f84f58ccf1840f",
+   "version": "3.7",
+   "FAIL_TO_PASS": [
+    "lib/matplotlib/tests/test_pickle.py::test_complete[png]"
+   ],
+   "PASS_TO_PASS_count": 181,
+   "test_patch": "diff --git a/lib/matplotlib/tests/test_pickle.py b/lib/matplotlib/tests/test_pickle.py\n--- a/lib/matplotlib/tests/test_pickle.py\n+++ b/lib/matplotlib/tests/test_pickle.py\n@@ -58,6 +58,7 @@ def _generate_complete_test_figure(fig_ref):\n     # Ensure lists also pickle correctly.\n     plt.subplot(3, 3, 1)\n     plt.plot(list(range(10)))\n+    plt.ylabel(\"hello\")\n \n     plt.subplot(3, 3, 2)\n     plt.contourf(data, hatches=['//', 'ooo'])\n@@ -68,6 +69,7 @@ def _generate_complete_test_figure(fig_ref):\n \n     plt.subplot(3, 3, 4)\n     plt.imshow(data)\n+    plt.ylabel(\"hello\\nworld!\")\n \n     plt.subplot(3, 3, 5)\n     plt.pcolor(data)\n@@ -89,6 +91,8 @@ def _generate_complete_test_figure(fig_ref):\n     plt.subplot(3, 3, 9)\n     plt.errorbar(x, x * -0.5, xerr=0.2, yerr=0.4)\n \n+    fig_ref.align_ylabels()  # Test handling of _align_label_groups Groupers.\n+\n \n @mpl.style.context(\"default\")\n @check_figures_equal(extensions=[\"png\"])\n",
+   "problem_statement_head": "[Bug]: Unable to pickle figure with aligned labels\n### Bug summary\r\n\r\n Unable to pickle figure after calling `align_labels()`\r\n\r\n### Code for reproduction\r\n\r\n```python\r\nimport matplotlib.pyplot as plt\r\nimport pickle\r\n\r\nfig = plt.figure()\r\nax1 = fig.add_subplot(211)\r\nax2 = fig.add_subplot(212)\r\ntime=[0,1,2,3,4]\r\nspeed=[40000,4300,4500,4700,4800]\r\nacc=[10,11,12,13,14]\r\nax1.plot(time,speed)\r\nax1.set_"
+  },
+  {
+   "instance_id": "pytest-dev__pytest-6116",
+   "repo": "pytest-dev/pytest",
+   "base_commit": "e670ff76cbad80108bde9bab616b66771b8653cf",
+   "environment_setup_commit": "f36ea240fe3579f945bf5d6cc41b5e45a572249d",
+   "version": "5.2",
+   "FAIL_TO_PASS": [
+    "testing/test_collection.py::TestCustomConftests::test_pytest_fs_collect_hooks_are_seen",
+    "testing/test_collection.py::TestCustomConftests::test_pytest_collect_file_from_sister_dir"
+   ],
+   "PASS_TO_PASS_count": 69,
+   "test_patch": "diff --git a/testing/test_collection.py b/testing/test_collection.py\n--- a/testing/test_collection.py\n+++ b/testing/test_collection.py\n@@ -402,7 +402,7 @@ def pytest_collect_file(path, parent):\n         )\n         testdir.mkdir(\"sub\")\n         testdir.makepyfile(\"def test_x(): pass\")\n-        result = testdir.runpytest(\"--collect-only\")\n+        result = testdir.runpytest(\"--co\")\n         result.stdout.fnmatch_lines([\"*MyModule*\", \"*test_x*\"])\n \n     def test_pytest_collect_file_from_sister_dir(self, testdir):\n@@ -433,7 +433,7 @@ def pytest_collect_file(path, parent):\n         p = testdir.makepyfile(\"def test_x(): pass\")\n         p.copy(sub1.join(p.basename))\n         p.copy(sub2.join(p.basename))\n-        result = testdir.runpytest(\"--collect-only\")\n+        result = testdir.runpytest(\"--co\")\n         result.stdout.fnmatch_lines([\"*MyModule1*\", \"*MyModule2*\", \"*test_x*\"])\n \n \n",
+   "problem_statement_head": "pytest --collect-only needs a one char shortcut command\nI find myself needing to run `--collect-only` very often and that cli argument is a very long to type one. \r\n\r\nI do think that it would be great to allocate a character for it, not sure which one yet. Please use up/down thumbs to vote if you would find it useful or not and eventually proposing which char should be used. \r\n\r\nClearly this is a "
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-13496",
+   "repo": "scikit-learn/scikit-learn",
+   "base_commit": "3aefc834dce72e850bff48689bea3c7dff5f3fad",
+   "environment_setup_commit": "7813f7efb5b2012412888b69e73d76f2df2b50b6",
+   "version": "0.21",
+   "FAIL_TO_PASS": [
+    "sklearn/ensemble/tests/test_iforest.py::test_iforest_warm_start"
+   ],
+   "PASS_TO_PASS_count": 19,
+   "test_patch": "diff --git a/sklearn/ensemble/tests/test_iforest.py b/sklearn/ensemble/tests/test_iforest.py\n--- a/sklearn/ensemble/tests/test_iforest.py\n+++ b/sklearn/ensemble/tests/test_iforest.py\n@@ -295,6 +295,28 @@ def test_score_samples():\n                        clf2.score_samples([[2., 2.]]))\n \n \n+@pytest.mark.filterwarnings('ignore:default contamination')\n+@pytest.mark.filterwarnings('ignore:behaviour=\"old\"')\n+def test_iforest_warm_start():\n+    \"\"\"Test iterative addition of iTrees to an iForest \"\"\"\n+\n+    rng = check_random_state(0)\n+    X = rng.randn(20, 2)\n+\n+    # fit first 10 trees\n+    clf = IsolationForest(n_estimators=10, max_samples=20,\n+                          random_state=rng, warm_start=True)\n+    clf.fit(X)\n+    # remember the 1st tree\n+    tree_1 = clf.estimators_[0]\n+    # fit another 10 trees\n+    clf.set_params(n_estimators=20)\n+    clf.fit(X)\n+    # expecting 20 fitted trees and no overwritten trees\n+    assert len(clf.estimators_) == 20\n+    assert clf.estimators_[0] is tree_1\n+\n+\n @pytest.mark.filterwarnings('ignore:default contamination')\n @pytest.mark.filterwarnings('ignore:behaviour=\"old\"')\n def test_deprecation():\n",
+   "problem_statement_head": "Expose warm_start in Isolation forest\nIt seems to me that `sklearn.ensemble.IsolationForest` supports incremental addition of new trees with the `warm_start` parameter of its parent class, `sklearn.ensemble.BaseBagging`.\r\n\r\nEven though this parameter is not exposed in `__init__()` , it gets inherited from `BaseBagging` and one can use it by changing it to `True` after initialization. To make it wo"
+  }
+ ]
+}
