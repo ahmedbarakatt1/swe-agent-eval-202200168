@@ -9,7 +9,15 @@ strict1,sqlglot-9568,malformed_diff,status=patch_apply_failed; diff_bytes=516; g
 strict1,sqlglot-9584,patch_breaks_module,post_test.log contains SyntaxError,results/summaries/strict1.json,580,2
 fuzz2,sqlglot-9591,malformed_diff,status=patch_apply_failed; diff_bytes=1848; git apply and GNU patch both refused,results/summaries/fuzz2.json,,
 fuzz2,sqlglot-9568,malformed_diff,status=patch_apply_failed; diff_bytes=538; git apply and GNU patch both refused,results/summaries/fuzz2.json,,
-batch,sqlglot-9584,no_patch_produced,patch_bytes=0; 6 tool-call events in the trajectory and an empty working-tree diff,results/baseline/batch/sqlglot-9584/post_test.log,0,0
-batch,sqlglot-9494,no_patch_produced,patch_bytes=0; 18 tool-call events in the trajectory and an empty working-tree diff,results/baseline/batch/sqlglot-9494/post_test.log,0,
-batch,sqlglot-9591,no_patch_produced,patch_bytes=0; 8 tool-call events in the trajectory and an empty working-tree diff,results/baseline/batch/sqlglot-9591/post_test.log,0,
-batch,sqlglot-9568,no_patch_produced,patch_bytes=0; 11 tool-call events in the trajectory and an empty working-tree diff,results/baseline/batch/sqlglot-9568/post_test.log,0,
+batch,sqlglot-9584,no_patch_produced,patch_bytes=0; 6 tool-call events in the trajectory and an empty working-tree diff,results/summaries/batch.json,0,0
+batch,sqlglot-9494,no_patch_produced,patch_bytes=0; 18 tool-call events in the trajectory and an empty working-tree diff,report/results_tables.md transcription; the harness summary.json for this instance was overwritten by a later invocation of the same run id,0,
+batch,sqlglot-9591,no_patch_produced,patch_bytes=0; 8 tool-call events in the trajectory and an empty working-tree diff,report/results_tables.md transcription; the harness summary.json for this instance was overwritten by a later invocation of the same run id,0,
+batch,sqlglot-9568,no_patch_produced,patch_bytes=0; 11 tool-call events in the trajectory and an empty working-tree diff,report/results_tables.md transcription; the harness summary.json for this instance was overwritten by a later invocation of the same run id,0,
+base_arm,sqlglot-9494,no_patch_produced,patch_bytes=0; no trajectory available,saved Kaggle version output of notebook9129fe4f51 (base_arm summary.json),0,1
+base_arm,sqlglot-9591,no_patch_produced,patch_bytes=0; no trajectory available,saved Kaggle version output of notebook9129fe4f51 (base_arm summary.json),0,1
+base_arm,sqlglot-9568,no_patch_produced,patch_bytes=0; no trajectory available,saved Kaggle version output of notebook9129fe4f51 (base_arm summary.json),0,1
+base_arm,sqlglot-9584,no_patch_produced,patch_bytes=0; no trajectory available,saved Kaggle version output of notebook9129fe4f51 (base_arm summary.json),0,1
+middle_arm,sqlglot-9494,no_patch_produced,patch_bytes=0; no trajectory available,saved Kaggle version output of notebook9129fe4f51 (middle_arm summary.json),0,1
+middle_arm,sqlglot-9591,no_patch_produced,patch_bytes=0; no trajectory available,saved Kaggle version output of notebook9129fe4f51 (middle_arm summary.json),0,1
+middle_arm,sqlglot-9568,no_patch_produced,patch_bytes=0; no trajectory available,saved Kaggle version output of notebook9129fe4f51 (middle_arm summary.json),0,1
+middle_arm,sqlglot-9584,no_patch_produced,patch_bytes=0; no trajectory available,saved Kaggle version output of notebook9129fe4f51 (middle_arm summary.json),0,1
