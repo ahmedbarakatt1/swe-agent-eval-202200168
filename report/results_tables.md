@@ -98,3 +98,33 @@ strict-contract run):
 4 episodes: 0/4 resolved, 0 patch bytes recorded. Three episodes ended at the first prose turn;
 one (9584) reached 25 agent turns, ran the test command and called the finish tool claiming success,
 but was cancelled before the post-test, so it has no outcome.
+
+## Table 3 - Middleware ablation (headless, two arms)
+
+The question this table answers is narrow: does the shim change what the tool-calling loop can do?
+Both arms run the same four instances, the same model, the same `RUNTIME=process` harness and the
+same per-instance agent timeout of 420 s. `base_arm` talks to Ollama directly through OpenHands'
+own OpenAI-compatible client; `middle_arm` talks to the shim on `127.0.0.1:4011`, which strips the
+`reasoning_effort` field Ollama rejects and converts a JSON tool call written as text into a real
+`tool_calls` entry. Full detail and the shim's request log: `report/ablation_results.md`.
+
+| Instance | base_arm patch_bytes | base_arm agent_s | middle_arm patch_bytes | middle_arm agent_s |
+|---|---|---|---|---|
+| sqlglot-9494 | 0 | 11.9 | 0 | 420.1 (hit the cap) |
+| sqlglot-9591 | 0 | 11.6 | 0 | 251.9 |
+| sqlglot-9568 | 0 | 11.9 | 0 | 233.4 |
+| sqlglot-9584 | 0 | 11.9 | 0 | 192.8 |
+
+| Arm | Episodes | Action events | Patches applied | Resolved | Mean agent seconds |
+|---|---|---|---|---|---|
+| base_arm (no middleware) | 4 | 0 | 0/4 | 0/4 | 11.8 |
+| middle_arm (through the shim) | 4 | 4 | 0/4 | 0/4 | 274.6 |
+
+Reading: the middleware does exactly what it was built to do and nothing more. Without it the
+episode ends at the first assistant turn in every instance, after about 12 s and with no tool call
+at all; with it the loop runs for 193-420 s and the model does call tools. It still produces no
+patch, so resolution is 0/4 in both arms and the ablation isolates the loop, not the outcome. The
+one instance that reached the cap (9494) is a bounded null result: the timeout was held fixed on
+purpose rather than raised to chase a patch.
+
+Aggregate over all recorded episodes in this repository: 22, with 0 resolved in every run.
