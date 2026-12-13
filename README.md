@@ -86,3 +86,20 @@ separately in a GitHub Codespace on the same student account (2-core, US West, n
   identical `openhands:0.20` image was pulled from its ghcr.io mirror
   (`ghcr.io/all-hands-ai/openhands:0.20`, 3.28 GB) and tagged locally as
   `docker.all-hands.dev/all-hands-ai/openhands:0.20`. The compose file is unchanged.
+
+## Docker sandbox run: not possible on the free-tier Codespace (13 Dec 2026)
+The sandboxed path could not be exercised here. The limit is disk, not code.
+- `SANDBOX_RUNTIME_CONTAINER_IMAGE=docker.all-hands.dev/all-hands-ai/runtime:0.20-nikolaik` points
+  at the same registry host that does not resolve from the Codespace. The identical image is
+  published at `ghcr.io/all-hands-ai/runtime:0.20-nikolaik` (26 layers, 1.95 GB compressed).
+- Pulling it into the running stack did not fit. With `openhands` (3.28 GB), `ollama` (8.56 GB) and
+  `litellm` (2.47 GB) already on a 32 GB disk, free space was 4.1 GB. The pull consumed all of it
+  and was stopped at 161 MB free, before the image finished extracting. Nothing was deleted to make
+  room and no measured artifact was touched; the aborted layers were released and the disk went
+  back to 4.1 GB free with all four services still running.
+- Consequence: no agent episode was run inside the Docker sandbox. The measured evidence in this
+  repository stays the process-runtime episodes on Kaggle, and the container evidence is the
+  wiring test above (four services up, one completion through LiteLLM -> Ollama with a small model).
+- To run the sandboxed path as the brief describes, use a machine with Docker and about 15 GB of
+  free disk, or a larger Codespace machine type with a 64 GB disk, then
+  `docker compose -f harness/docker-compose.yml up -d` and pull the 14B model.
