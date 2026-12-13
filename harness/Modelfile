@@ -1,0 +1,21 @@
+# Exact Ollama model configuration used for the runs in results/.
+#
+# Model pulled for the recorded episodes:
+#   qwen2.5-coder:14b   digest 9ec8897f747e   size 9.0 GB
+# Contrast model used for the model-architecture comparison:
+#   devstral:24b        digest 9bd74193e939   size 14 GB
+# Ollama version in the session: 0.40.22
+#
+# What was actually set, and where it was set:
+#   temperature 0      - set per request by harness/oneshot.py, and by the OpenHands SDK config
+#   num_predict 2048   - set per request by intervention/ollama_tool_shim.py (max_tokens floor)
+#   num_ctx            - NOT set: the Ollama default for this model was used
+#
+# This file exists because the brief asks for the exact Modelfile. The episodes in results/ were
+# run against the stock pull above with the per-request overrides listed here, not against a
+# custom-built model, so the digests are the authoritative record.
+
+FROM qwen2.5-coder:14b
+
+PARAMETER temperature 0
+PARAMETER num_predict 2048
