@@ -1,209 +1,246 @@
-"""Turn the recorded episodes into the Part 2 metrics table and the failure taxonomy.
+"""Offline diagnostic replay of the saved SW403 data. No inference or regrading.
 
-Inputs (all inside this repository, nothing is fetched):
-
-  results/episodes.json                       one record per episode, with where each number came from
-  results/baseline/<run>/<inst>/              candidate.patch, pre_test.log, post_test.log
-  results/intervention/<run>/<inst>/          same, for the single-shot runs
-  results/trajectories/<run>/<inst>/          trajectory.jsonl (or trajectory.head_tail.txt)
-
-Outputs:
-
-  analysis/metrics.csv            one row per episode
-  analysis/failure_taxonomy.csv   one row per failed episode, with the class and the evidence
-
-Every column is read from a file or parsed out of a log. A column that cannot be computed from
-the artifacts is left empty rather than guessed, and the `source` column says where the record
-itself came from.
-
-Usage:
-  python analysis/parse_trajectories.py
+Read the episode index, check the recovered run summaries against it and preserve
+missing observations as missing. Run with Python 3.12, no additional dependencies.
 """
-
 import csv
+import hashlib
 import json
-import os
 import re
-import statistics
+from collections import Counter
+from pathlib import Path
+from statistics import mean
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ARTIFACT_ROOTS = [os.path.join(ROOT, "results", "baseline"), os.path.join(ROOT, "results", "intervention")]
-TRAJ_ROOT = os.path.join(ROOT, "results", "trajectories")
-OUT_DIR = os.path.join(ROOT, "analysis")
-
-
-def read_text(path):
-    try:
-        with open(path, errors="replace") as fh:
-            return fh.read()
-    except Exception:
-        return ""
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / 'results'
+RAW = RESULTS / 'kaggle-v1'
+OUT = ROOT / 'analysis'
+ARMS = {'base_arm': 'baseline', 'middle_arm': 'intervention'}
 
 
-def find_instance_dir(run_id, inst):
-    for root in ARTIFACT_ROOTS:
-        d = os.path.join(root, run_id, inst)
-        if os.path.isdir(d):
-            return d
-    return None
+def load(path):
+    return json.loads(path.read_bytes())
 
 
-def summary_tails(run_id):
-    """post_test_tail text per instance from results/summaries/<run>.json, when present."""
-    path = os.path.join(ROOT, "results", "summaries", "%s.json" % run_id)
-    try:
-        data = json.load(open(path))
-    except Exception:
-        return {}
-    out = {}
-    for rec in data.get("results") or []:
-        key = rec.get("id") or rec.get("instance_id")
-        if key:
-            out[key] = rec.get("post_test_tail") or ""
-    return out
+def relative(path):
+    return path.relative_to(ROOT).as_posix() if path else ''
+
+
+def verify_files():
+    files = load(RAW / 'manifest.json')['files']
+    for name, item in files.items():
+        path = (ROOT / name).resolve()
+        if not path.is_relative_to(RESULTS) or hashlib.sha256(path.read_bytes()).hexdigest() != item['sha256']:
+            raise ValueError(f'Changed or invalid evidence: {name}')
+    return set(files)
+
+
+def directories(run, inst):
+    if any(not re.fullmatch(r'[A-Za-z0-9_-]+', x) for x in (run, inst)):
+        raise ValueError('Unsafe identifier')
+    return [RESULTS / phase / run / inst for phase in ('baseline','intervention','trajectories')]
 
 
 def find_trajectory(run_id, inst):
-    for name in ("trajectory.jsonl", "trajectory.head_tail.txt"):
-        p = os.path.join(TRAJ_ROOT, run_id, inst, name)
-        if os.path.isfile(p):
-            return p, name
+    for name in ('trajectory.jsonl', 'trajectory.head_tail.txt'):
+        paths = [d / name for d in directories(run_id, inst) if (d / name).is_file()]
+        if len(paths) > 1:
+            raise ValueError(f'Ambiguous recording: {paths}')
+        if paths:
+            return paths[0], name
     return None, None
 
 
-def parse_trajectory(path):
-    """(steps, prompt_tokens, completion_tokens) from an OpenHands event log.
+def inspect_trace(path, expected=None):
+    events, malformed, ids = [], [], set()
+    flags = []
+    if path:
+        if path.name.endswith('head_tail.txt'):
+            flags.append('excerpt')
+        if expected is not None and path.stat().st_size != expected:
+            flags.append('size_mismatch')
+        for n, line in enumerate(path.read_bytes().splitlines(), 1):
+            if not line.lstrip().startswith(b'{'):
+                continue  # CLI preamble and human-readable footer
+            try:
+                event = json.loads(line)
+            except (ValueError, UnicodeError):
+                malformed.append(str(n))
+                continue
+            if not isinstance(event, dict) or not isinstance(event.get('kind'), str):
+                continue
+            uid = event.get('id')
+            if uid and uid in ids:
+                raise ValueError(f'Duplicate event in {path}:{n}')
+            ids.add(uid)
+            events.append((n, event))
+        if malformed:
+            flags.append('invalid_json')
+        if not events:
+            flags.append('no_events')
+    else:
+        flags.append('not_recorded_here')
+    counts = Counter(e['kind'] for _,e in events)
+    actions = {e['id']:e for _,e in events if e['kind']=='ActionEvent' and e.get('id')}
+    observations = [e for _,e in events if e['kind']=='ObservationEvent']
+    pairs = {e['action_id'] for e in observations if e.get('action_id') in actions and
+             e.get('tool_call_id') == actions[e['action_id']].get('tool_call_id')}
+    errors = [(n, str(e.get('detail') or e.get('error') or '')) for n,e in events
+              if e['kind'] in ('AgentErrorEvent','ConversationErrorEvent')]
+    return dict(trajectory_file=relative(path) if path and path.is_relative_to(ROOT) else '',
+                coverage=';'.join(flags) or 'recorded', invalid_json_lines=';'.join(malformed),
+                steps=None if flags else counts['ActionEvent'],
+                observed_actions=counts['ActionEvent'] if events else None,
+                observations=len(observations) if events else None,
+                matched_actions=len(pairs) if events else None,
+                error_lines=';'.join(str(n) for n,_ in errors),
+                agent_messages=sum(e['kind']=='MessageEvent' and e.get('source')=='agent'
+                                   for _,e in events) if events else None,
+                thinking_error=any('does not support thinking' in msg for _,msg in errors) if events else None,
+                validation_errors=sum('Failed to provide security_risk' in msg for _,msg in errors) if events else None,
+                prompt_tokens=None, completion_tokens=None)
 
-    Only the JSON event lines are counted; the CLI's plain-text preamble and its rendered
-    conversation summary are skipped. Token counts are None when the log carries no usage block.
-    """
-    steps = 0
-    tok_in = tok_out = None
-    if not path or not os.path.isfile(path):
-        return None, None, None
-    for line in read_text(path).split("\n"):
-        line = line.strip()
-        if not line.startswith("{"):
-            continue
-        try:
-            ev = json.loads(line)
-        except Exception:
-            continue
-        blob = json.dumps(ev)
-        if re.search(r'"(action|tool_calls|tool_name)"', blob):
-            steps += 1
-        for key, is_in in (("prompt_tokens", True), ("completion_tokens", False)):
-            m = re.search(r'"%s"\s*:\s*(\d+)' % key, blob)
-            if m:
-                if is_in:
-                    tok_in = (tok_in or 0) + int(m.group(1))
-                else:
-                    tok_out = (tok_out or 0) + int(m.group(1))
-    return steps, tok_in, tok_out
+
+def parse_trajectory(path):
+    info = inspect_trace(Path(path) if path else None)
+    return info['steps'], info['prompt_tokens'], info['completion_tokens']
 
 
 def classify(ep, post_log, steps):
-    """One root-cause class per failed episode, plus the evidence that decided it."""
-    if ep.get("resolved"):
-        return "", ""
-    status = ep.get("status") or ""
-    patch_bytes = ep.get("patch_bytes")
-    if status == "patch_apply_failed":
-        return "malformed_diff", "status=patch_apply_failed; diff_bytes=%s; git apply and GNU patch both refused" % ep.get("diff_bytes")
-    if patch_bytes in (0, None):
-        if steps:
-            return "no_patch_produced", "patch_bytes=%r; %d tool-call events in the trajectory and an empty working-tree diff" % (patch_bytes, steps)
-        return "no_patch_produced", "patch_bytes=%r; no trajectory available" % patch_bytes
-    tail = post_log[-3000:]
-    if "SyntaxError" in tail:
-        return "patch_breaks_module", "post_test.log contains SyntaxError"
-    if re.search(r"error during collection|ImportError|ModuleNotFoundError", tail):
-        return "patch_breaks_import", "post_test.log shows a collection/import error"
-    if re.search(r"\d+ failed", tail):
-        return "patch_applied_fix_wrong", "post_test.log reports failing tests after the patch"
-    return "unclassified", "post_test_exit=%r with no matching pattern" % ep.get("post_test_exit")
+    if ep.get('resolved'):
+        return '', ''
+    if ep.get('thinking_error'):
+        return 'unsupported_thinking', 'ConversationErrorEvent: model does not support thinking'
+    if ep.get('agent_exit') == 124:
+        return 'agent_timeout', 'Agent exit 124; budget reached, not a natural finish'
+    if ep.get('status') == 'patch_apply_failed':
+        return 'patch_apply_failed', 'Patch application failed; malformed syntax is not established by status alone'
+    if ep.get('patch_bytes') is None:
+        return 'unknown_patch', 'No patch size reported'
+    if ep['patch_bytes'] == 0:
+        if ep.get('post_test_exit') == 0:
+            return 'inconsistent_no_diff', 'Passing post-test without a captured source patch; do not credit'
+        if ep.get('validation_errors'):
+            return 'tool_validation_no_diff', 'Missing security_risk on tool request(s); no captured diff. Causality unproven.'
+        return 'no_patch_produced', f'Empty captured diff; recorded actions: {steps if steps is not None else "unknown"}'
+    if 'SyntaxError' in post_log:
+        return 'syntax_error', 'Post-test output contains SyntaxError'
+    if re.search(r'ImportError|ModuleNotFoundError|error during collection',post_log):
+        return 'collection_error', 'Post-test output contains collection or import error'
+    if re.search(r'\b[1-9]\d* failed',post_log):
+        return 'tests_failed', 'Tests still fail after application'
+    return 'unclassified','Insufficient diagnostic evidence'
+
+
+def check_record(ep, original):
+    for key in ('resolved','patch_bytes','trajectory_bytes','agent_seconds','pre_test_exit','post_test_exit','status'):
+        if key not in ep or key not in original or ep[key] != original[key]:
+            raise ValueError(f'Conflicting episode {ep.get("instance_id")}: {key}')
+
+
+def usage_rows(records):
+    done = [x for x in records if x['phase']=='done']
+    if not done or len(done) != sum(x['phase']=='recv' for x in records) or len(records)!=2*len(done):
+        raise ValueError('Incomplete shim log')
+    keys = ('prompt_tokens','completion_tokens','total_tokens')
+    for row in done:
+        if row.get('http_status')!=200 or any(type(row.get(k)) is not int or row[k]<0 for k in keys):
+            raise ValueError('Missing usage or unsuccessful response')
+        if row['prompt_tokens']+row['completion_tokens']!=row['total_tokens']:
+            raise ValueError('Inconsistent request totals')
+    return dict(arm='middle_arm', requests=len(done), converted=sum(bool(x.get('converted')) for x in done),
+                **{k:sum(x[k] for x in done) for k in keys})
+
+
+def arm_usage():
+    return usage_rows([json.loads(line) for line in (RAW/'shim_log.jsonl').read_bytes().splitlines()])
+
+
+def analyze():
+    verified = verify_files()
+    tasks = {t['id']:t for t in load(ROOT/'manifests/live_repo_manifest.json')['tasks']}
+    originals = {}
+    for run, phase in ARMS.items():
+        summary = RESULTS/phase/run/'summary.json'
+        data = load(summary)
+        if relative(summary) not in verified or data['run_id']!=run or len(data['results'])!=len(tasks):
+            raise ValueError(f'Bad run inventory: {run}')
+        for record in data['results']:
+            inst = record['id']
+            if record['base_commit']!=tasks[inst]['base_commit'] or (run,inst) in originals:
+                raise ValueError(f'Bad task identity: {run}/{inst}')
+            originals[run,inst] = record
+    rows, failures, seen = [], [], set()
+    for ep in load(RESULTS/'episodes.json'):
+        run, inst = ep['run_id'], ep['instance_id']
+        if (run,inst) in seen or type(ep.get('resolved')) is not bool:
+            raise ValueError(f'Duplicate or unscored row: {run}/{inst}')
+        seen.add((run,inst))
+        dirs = directories(run,inst)
+        folder = next((d for d in dirs[:2] if d.is_dir()),dirs[0])
+        path,_ = find_trajectory(run,inst)
+        patch, post = folder/'candidate.patch', folder/'post_test.log'
+        summary = RESULTS/'summaries'/f'{run}.json'
+        original = {}
+        if run in ARMS:
+            original = originals[run,inst]
+            check_record(ep,original)
+            summary = folder.parent/'summary.json'
+            if folder.parent.parent.name!=ARMS[run] or path!=folder/'trajectory.jsonl':
+                raise ValueError(f'Unexpected artifact layout: {run}/{inst}')
+            if any(relative(x) not in verified for x in (path,patch,post,folder/'pre_test.log',RAW/'shim_log.jsonl')):
+                raise ValueError('Unverified raw evidence')
+            if patch.stat().st_size!=original['patch_bytes'] or path.stat().st_size!=original['trajectory_bytes']:
+                raise ValueError('Artifact size mismatch')
+        post_text = post.read_text(encoding='utf8') if post.exists() else ''
+        if not post_text and summary.exists():
+            post_text = next((r.get('post_test_tail') or '' for r in load(summary)['results']
+                              if (r.get('id') or r.get('instance_id'))==inst),'')
+        row = {k:ep.get(k) for k in ('run_id','instance_id','scaffold','resolved','status','pre_test_exit',
+               'post_test_exit','diff_bytes','patch_bytes','apply_method','agent_seconds','llm_seconds','trajectory_bytes')}
+        row.update(inspect_trace(path, ep.get('trajectory_bytes')))
+        if original and row['coverage'] != 'recorded':
+            raise ValueError(f'Incomplete arm recording: {run}/{inst}')
+        row.update(agent_exit=original.get('agent_exit'),candidate_patch_file_bytes=patch.stat().st_size if patch.exists() else None,
+                   source=relative(summary) if original else ep.get('source'))
+        cause, evidence = classify(row,post_text,row['steps'])
+        row['failure_class'] = cause
+        rows.append(row)
+        if cause:
+            artifact = path or (post if post.exists() else summary)
+            if cause in ('agent_timeout','inconsistent_no_diff'):
+                artifact = summary
+            failures.append(dict(run_id=run,instance_id=inst,failure_class=cause,evidence=evidence,
+                                 artifact=relative(artifact),trajectory_file=relative(path),error_lines=row['error_lines'],
+                                 patch_bytes=row['patch_bytes'],post_test_exit=row['post_test_exit']))
+    if set(originals)-seen:
+        raise ValueError('Index omits recorded arm episodes')
+    return rows, failures
+
+
+def write_csv(name,rows):
+    with (OUT/name).open('w',encoding='utf8',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n')
+        w.writeheader()
+        w.writerows(rows)
 
 
 def main():
-    episodes = json.load(open(os.path.join(ROOT, "results", "episodes.json")))
-    os.makedirs(OUT_DIR, exist_ok=True)
-    metrics, taxonomy = [], []
-
-    for ep in episodes:
-        run_id, inst = ep["run_id"], ep["instance_id"]
-        idir = find_instance_dir(run_id, inst)
-        patch_text = read_text(os.path.join(idir, "candidate.patch")) if idir else ""
-        post_log = read_text(os.path.join(idir, "post_test.log")) if idir else ""
-        if not post_log:
-            post_log = summary_tails(run_id).get(inst, "")
-        traj_path, traj_name = find_trajectory(run_id, inst)
-        steps, tok_in, tok_out = parse_trajectory(traj_path)
-
-        metrics.append({
-            "run_id": run_id,
-            "scaffold": ep.get("scaffold"),
-            "instance_id": inst,
-            "resolved": bool(ep.get("resolved")),
-            "status": ep.get("status"),
-            "pre_test_exit": ep.get("pre_test_exit"),
-            "post_test_exit": ep.get("post_test_exit"),
-            "diff_bytes": ep.get("diff_bytes"),
-            "patch_bytes": ep.get("patch_bytes"),
-            "candidate_patch_file_bytes": len(patch_text) if patch_text else 0,
-            "apply_method": ep.get("apply_method"),
-            "llm_seconds": ep.get("llm_seconds"),
-            "agent_seconds": ep.get("agent_seconds"),
-            "trajectory_bytes": ep.get("trajectory_bytes"),
-            "trajectory_file": traj_name or "",
-            "steps": steps,
-            "prompt_tokens": tok_in,
-            "completion_tokens": tok_out,
-            "source": ep.get("source"),
-        })
-
-        cause, evidence = classify(ep, post_log, steps)
-        if cause:
-            taxonomy.append({
-                "run_id": run_id,
-                "instance_id": inst,
-                "failure_class": cause,
-                "evidence": evidence,
-                "artifact": (os.path.relpath(os.path.join(idir, "post_test.log"), ROOT)
-                             if idir and os.path.isfile(os.path.join(idir, "post_test.log"))
-                             else ep.get("source", "")),
-                "patch_bytes": ep.get("patch_bytes"),
-                "post_test_exit": ep.get("post_test_exit"),
-            })
-
-    with open(os.path.join(OUT_DIR, "metrics.csv"), "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(metrics[0].keys()))
-        w.writeheader()
-        w.writerows(metrics)
-
-    cols = ["run_id", "instance_id", "failure_class", "evidence", "artifact", "patch_bytes", "post_test_exit"]
-    with open(os.path.join(OUT_DIR, "failure_taxonomy.csv"), "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=cols)
-        w.writeheader()
-        w.writerows(taxonomy)
-
-    for run_id in sorted({m["run_id"] for m in metrics}):
-        rows = [m for m in metrics if m["run_id"] == run_id]
-        resolved = sum(1 for r in rows if r["resolved"])
-        print("%-8s episodes=%d resolved=%d pass@1=%.3f" % (run_id, len(rows), resolved, resolved / len(rows)))
-    secs = [r["llm_seconds"] for r in metrics if isinstance(r.get("llm_seconds"), (int, float))]
-    if secs:
-        print("llm seconds: mean %.1f over %d episodes" % (statistics.mean(secs), len(secs)))
-    ag = [r["agent_seconds"] for r in metrics if isinstance(r.get("agent_seconds"), (int, float))]
-    if ag:
-        print("agent seconds (recorded): %s" % ", ".join("%.1f" % a for a in ag))
-    st = [r["steps"] for r in metrics if isinstance(r.get("steps"), int)]
-    print("episodes with a parsed trajectory: %d, tool-call events: %s" % (
-        len(st), ", ".join("%s/%s=%d" % (m["run_id"], m["instance_id"], m["steps"])
-                           for m in metrics if isinstance(m.get("steps"), int))))
-    classes = sorted({t["failure_class"] for t in taxonomy})
-    print("failure classes: %s" % (", ".join(
-        "%s=%d" % (c, sum(1 for t in taxonomy if t["failure_class"] == c)) for c in classes) or "none"))
+    rows, failures = analyze()
+    usage = arm_usage()
+    write_csv('metrics.csv',rows)
+    write_csv('failure_taxonomy.csv',failures)
+    write_csv('middleware_usage.csv',[usage])
+    print('Evidence coverage:',Counter(r['coverage'] for r in rows))
+    print('Recorded outcomes, not independent regrading:')
+    for arm in ARMS:
+        group = [r for r in rows if r['run_id']==arm]
+        print(arm, 'resolved',sum(r['resolved'] for r in group),'/',len(group),
+              'mean agent seconds',mean(r['agent_seconds'] for r in group),
+              'observed actions',sum(r['observed_actions'] for r in group),
+              'matched actions',sum(r['matched_actions'] for r in group))
+    print(usage)
 
 
-if __name__ == "__main__":
+if __name__=='__main__':
     main()

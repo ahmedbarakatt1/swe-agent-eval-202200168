@@ -1,23 +1,23 @@
-run_id,instance_id,failure_class,evidence,artifact,patch_bytes,post_test_exit
-fuzz1,sqlglot-9494,patch_applied_fix_wrong,post_test.log reports failing tests after the patch,results/summaries/fuzz1.json,506,1
-fuzz1,sqlglot-9591,malformed_diff,status=patch_apply_failed; diff_bytes=1791; git apply and GNU patch both refused,results/summaries/fuzz1.json,,
-fuzz1,sqlglot-9568,malformed_diff,status=patch_apply_failed; diff_bytes=538; git apply and GNU patch both refused,results/summaries/fuzz1.json,,
-fuzz1,sqlglot-9584,patch_breaks_module,post_test.log contains SyntaxError,results/summaries/fuzz1.json,583,2
-strict1,sqlglot-9494,patch_applied_fix_wrong,post_test.log reports failing tests after the patch,results/summaries/strict1.json,1171,1
-strict1,sqlglot-9591,malformed_diff,status=patch_apply_failed; diff_bytes=490; git apply and GNU patch both refused,results/summaries/strict1.json,,
-strict1,sqlglot-9568,malformed_diff,status=patch_apply_failed; diff_bytes=516; git apply and GNU patch both refused,results/summaries/strict1.json,,
-strict1,sqlglot-9584,patch_breaks_module,post_test.log contains SyntaxError,results/summaries/strict1.json,580,2
-fuzz2,sqlglot-9591,malformed_diff,status=patch_apply_failed; diff_bytes=1848; git apply and GNU patch both refused,results/summaries/fuzz2.json,,
-fuzz2,sqlglot-9568,malformed_diff,status=patch_apply_failed; diff_bytes=538; git apply and GNU patch both refused,results/summaries/fuzz2.json,,
-batch,sqlglot-9584,no_patch_produced,patch_bytes=0; 6 tool-call events in the trajectory and an empty working-tree diff,results/summaries/batch.json,0,0
-batch,sqlglot-9494,no_patch_produced,patch_bytes=0; 18 tool-call events in the trajectory and an empty working-tree diff,report/results_tables.md transcription; the harness summary.json for this instance was overwritten by a later invocation of the same run id,0,
-batch,sqlglot-9591,no_patch_produced,patch_bytes=0; 8 tool-call events in the trajectory and an empty working-tree diff,report/results_tables.md transcription; the harness summary.json for this instance was overwritten by a later invocation of the same run id,0,
-batch,sqlglot-9568,no_patch_produced,patch_bytes=0; 11 tool-call events in the trajectory and an empty working-tree diff,report/results_tables.md transcription; the harness summary.json for this instance was overwritten by a later invocation of the same run id,0,
-base_arm,sqlglot-9494,no_patch_produced,patch_bytes=0; no trajectory available,saved Kaggle version output of notebook9129fe4f51 (base_arm summary.json),0,1
-base_arm,sqlglot-9591,no_patch_produced,patch_bytes=0; no trajectory available,saved Kaggle version output of notebook9129fe4f51 (base_arm summary.json),0,1
-base_arm,sqlglot-9568,no_patch_produced,patch_bytes=0; no trajectory available,saved Kaggle version output of notebook9129fe4f51 (base_arm summary.json),0,1
-base_arm,sqlglot-9584,no_patch_produced,patch_bytes=0; no trajectory available,saved Kaggle version output of notebook9129fe4f51 (base_arm summary.json),0,1
-middle_arm,sqlglot-9494,no_patch_produced,patch_bytes=0; no trajectory available,saved Kaggle version output of notebook9129fe4f51 (middle_arm summary.json),0,1
-middle_arm,sqlglot-9591,no_patch_produced,patch_bytes=0; no trajectory available,saved Kaggle version output of notebook9129fe4f51 (middle_arm summary.json),0,1
-middle_arm,sqlglot-9568,no_patch_produced,patch_bytes=0; no trajectory available,saved Kaggle version output of notebook9129fe4f51 (middle_arm summary.json),0,1
-middle_arm,sqlglot-9584,no_patch_produced,patch_bytes=0; no trajectory available,saved Kaggle version output of notebook9129fe4f51 (middle_arm summary.json),0,1
+run_id,instance_id,failure_class,evidence,artifact,trajectory_file,error_lines,patch_bytes,post_test_exit
+fuzz1,sqlglot-9494,tests_failed,Tests still fail after application,results/summaries/fuzz1.json,,,506,1
+fuzz1,sqlglot-9591,patch_apply_failed,Patch application failed; malformed syntax is not established by status alone,results/summaries/fuzz1.json,,,,
+fuzz1,sqlglot-9568,patch_apply_failed,Patch application failed; malformed syntax is not established by status alone,results/summaries/fuzz1.json,,,,
+fuzz1,sqlglot-9584,syntax_error,Post-test output contains SyntaxError,results/summaries/fuzz1.json,,,583,2
+strict1,sqlglot-9494,tests_failed,Tests still fail after application,results/summaries/strict1.json,,,1171,1
+strict1,sqlglot-9591,patch_apply_failed,Patch application failed; malformed syntax is not established by status alone,results/summaries/strict1.json,,,,
+strict1,sqlglot-9568,patch_apply_failed,Patch application failed; malformed syntax is not established by status alone,results/summaries/strict1.json,,,,
+strict1,sqlglot-9584,syntax_error,Post-test output contains SyntaxError,results/summaries/strict1.json,,,580,2
+fuzz2,sqlglot-9591,patch_apply_failed,Patch application failed; malformed syntax is not established by status alone,results/summaries/fuzz2.json,,,,
+fuzz2,sqlglot-9568,patch_apply_failed,Patch application failed; malformed syntax is not established by status alone,results/summaries/fuzz2.json,,,,
+batch,sqlglot-9584,inconsistent_no_diff,Passing post-test without a captured source patch; do not credit,results/summaries/batch.json,results/baseline/batch/sqlglot-9584/trajectory.head_tail.txt,,0,0
+batch,sqlglot-9494,tool_validation_no_diff,Missing security_risk on tool request(s); no captured diff. Causality unproven.,results/baseline/batch/sqlglot-9494/trajectory.jsonl,results/baseline/batch/sqlglot-9494/trajectory.jsonl,11,0,
+batch,sqlglot-9591,tool_validation_no_diff,Missing security_risk on tool request(s); no captured diff. Causality unproven.,results/baseline/batch/sqlglot-9591/trajectory.jsonl,results/baseline/batch/sqlglot-9591/trajectory.jsonl,13,0,
+batch,sqlglot-9568,tool_validation_no_diff,Missing security_risk on tool request(s); no captured diff. Causality unproven.,results/baseline/batch/sqlglot-9568/trajectory.jsonl,results/baseline/batch/sqlglot-9568/trajectory.jsonl,11;21,0,
+base_arm,sqlglot-9494,unsupported_thinking,ConversationErrorEvent: model does not support thinking,results/baseline/base_arm/sqlglot-9494/trajectory.jsonl,results/baseline/base_arm/sqlglot-9494/trajectory.jsonl,10,0,1
+base_arm,sqlglot-9591,unsupported_thinking,ConversationErrorEvent: model does not support thinking,results/baseline/base_arm/sqlglot-9591/trajectory.jsonl,results/baseline/base_arm/sqlglot-9591/trajectory.jsonl,10,0,1
+base_arm,sqlglot-9568,unsupported_thinking,ConversationErrorEvent: model does not support thinking,results/baseline/base_arm/sqlglot-9568/trajectory.jsonl,results/baseline/base_arm/sqlglot-9568/trajectory.jsonl,10,0,1
+base_arm,sqlglot-9584,unsupported_thinking,ConversationErrorEvent: model does not support thinking,results/baseline/base_arm/sqlglot-9584/trajectory.jsonl,results/baseline/base_arm/sqlglot-9584/trajectory.jsonl,10,0,1
+middle_arm,sqlglot-9494,agent_timeout,"Agent exit 124; budget reached, not a natural finish",results/intervention/middle_arm/summary.json,results/intervention/middle_arm/sqlglot-9494/trajectory.jsonl,11;15,0,1
+middle_arm,sqlglot-9591,tool_validation_no_diff,Missing security_risk on tool request(s); no captured diff. Causality unproven.,results/intervention/middle_arm/sqlglot-9591/trajectory.jsonl,results/intervention/middle_arm/sqlglot-9591/trajectory.jsonl,11,0,1
+middle_arm,sqlglot-9568,tool_validation_no_diff,Missing security_risk on tool request(s); no captured diff. Causality unproven.,results/intervention/middle_arm/sqlglot-9568/trajectory.jsonl,results/intervention/middle_arm/sqlglot-9568/trajectory.jsonl,11;15,0,1
+middle_arm,sqlglot-9584,tool_validation_no_diff,Missing security_risk on tool request(s); no captured diff. Causality unproven.,results/intervention/middle_arm/sqlglot-9584/trajectory.jsonl,results/intervention/middle_arm/sqlglot-9584/trajectory.jsonl,11;19;25,0,1

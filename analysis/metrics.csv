@@ -1,23 +1,23 @@
-run_id,scaffold,instance_id,resolved,status,pre_test_exit,post_test_exit,diff_bytes,patch_bytes,candidate_patch_file_bytes,apply_method,llm_seconds,agent_seconds,trajectory_bytes,trajectory_file,steps,prompt_tokens,completion_tokens,source
-fuzz1,single-shot,sqlglot-9494,False,ok,1,1,506,506,0,patch -p1 -l --fuzz=3,11.0,,,,,,,results/summaries/fuzz1.json
-fuzz1,single-shot,sqlglot-9591,False,patch_apply_failed,1,,1791,,0,none (git apply and patch both refused),31.8,,,,,,,results/summaries/fuzz1.json
-fuzz1,single-shot,sqlglot-9568,False,patch_apply_failed,1,,538,,0,none (git apply and patch both refused),12.3,,,,,,,results/summaries/fuzz1.json
-fuzz1,single-shot,sqlglot-9584,False,ok,1,2,583,583,0,patch -p1 -l --fuzz=3,9.2,,,,,,,results/summaries/fuzz1.json
-strict1,single-shot,sqlglot-9494,False,ok,1,1,1171,1171,0,git apply,,,,,,,,results/summaries/strict1.json
-strict1,single-shot,sqlglot-9591,False,patch_apply_failed,1,,490,,0,none (git apply and patch both refused),,,,,,,,results/summaries/strict1.json
-strict1,single-shot,sqlglot-9568,False,patch_apply_failed,1,,516,,0,none (git apply and patch both refused),,,,,,,,results/summaries/strict1.json
-strict1,single-shot,sqlglot-9584,False,ok,1,2,580,580,0,patch -p1 -l --fuzz=3,,,,,,,,results/summaries/strict1.json
-fuzz2,single-shot,sqlglot-9591,False,patch_apply_failed,1,,1848,,0,none (git apply and patch both refused),,,,,,,,results/summaries/fuzz2.json
-fuzz2,single-shot,sqlglot-9568,False,patch_apply_failed,1,,538,,0,none (git apply and patch both refused),,,,,,,,results/summaries/fuzz2.json
-batch,tool-calling,sqlglot-9584,False,ok,1,0,0,0,0,none (empty diff),,1296.1,612776,trajectory.head_tail.txt,6,,,results/summaries/batch.json
-batch,tool-calling,sqlglot-9494,False,ok,1,,0,0,0,none (empty diff),,,42800,trajectory.jsonl,18,,,report/results_tables.md transcription; the harness summary.json for this instance was overwritten by a later invocation of the same run id
-batch,tool-calling,sqlglot-9591,False,ok,1,,0,0,0,none (empty diff),,,16159,trajectory.jsonl,8,,,report/results_tables.md transcription; the harness summary.json for this instance was overwritten by a later invocation of the same run id
-batch,tool-calling,sqlglot-9568,False,ok,1,,0,0,0,none (empty diff),,,15286,trajectory.jsonl,11,,,report/results_tables.md transcription; the harness summary.json for this instance was overwritten by a later invocation of the same run id
-base_arm,tool-calling,sqlglot-9494,False,ok,1,1,0,0,0,none (empty diff),,11.9,165635,,,,,saved Kaggle version output of notebook9129fe4f51 (base_arm summary.json)
-base_arm,tool-calling,sqlglot-9591,False,ok,1,1,0,0,0,none (empty diff),,11.6,167094,,,,,saved Kaggle version output of notebook9129fe4f51 (base_arm summary.json)
-base_arm,tool-calling,sqlglot-9568,False,ok,1,1,0,0,0,none (empty diff),,11.9,166027,,,,,saved Kaggle version output of notebook9129fe4f51 (base_arm summary.json)
-base_arm,tool-calling,sqlglot-9584,False,ok,1,1,0,0,0,none (empty diff),,11.9,165291,,,,,saved Kaggle version output of notebook9129fe4f51 (base_arm summary.json)
-middle_arm,tool-calling+middleware,sqlglot-9494,False,ok,1,1,0,0,0,none (empty diff),,420.1,97323,,,,,saved Kaggle version output of notebook9129fe4f51 (middle_arm summary.json)
-middle_arm,tool-calling+middleware,sqlglot-9591,False,ok,1,1,0,0,0,none (empty diff),,251.9,38824,,,,,saved Kaggle version output of notebook9129fe4f51 (middle_arm summary.json)
-middle_arm,tool-calling+middleware,sqlglot-9568,False,ok,1,1,0,0,0,none (empty diff),,233.4,65555,,,,,saved Kaggle version output of notebook9129fe4f51 (middle_arm summary.json)
-middle_arm,tool-calling+middleware,sqlglot-9584,False,ok,1,1,0,0,0,none (empty diff),,192.8,59516,,,,,saved Kaggle version output of notebook9129fe4f51 (middle_arm summary.json)
+run_id,instance_id,scaffold,resolved,status,pre_test_exit,post_test_exit,diff_bytes,patch_bytes,apply_method,agent_seconds,llm_seconds,trajectory_bytes,trajectory_file,coverage,invalid_json_lines,steps,observed_actions,observations,matched_actions,error_lines,agent_messages,thinking_error,validation_errors,prompt_tokens,completion_tokens,agent_exit,candidate_patch_file_bytes,source,failure_class
+fuzz1,sqlglot-9494,single-shot,False,ok,1,1,506,506,patch -p1 -l --fuzz=3,,11.0,,,not_recorded_here,,,,,,,,,,,,,506,results/summaries/fuzz1.json,tests_failed
+fuzz1,sqlglot-9591,single-shot,False,patch_apply_failed,1,,1791,,none (git apply and patch both refused),,31.8,,,not_recorded_here,,,,,,,,,,,,,1791,results/summaries/fuzz1.json,patch_apply_failed
+fuzz1,sqlglot-9568,single-shot,False,patch_apply_failed,1,,538,,none (git apply and patch both refused),,12.3,,,not_recorded_here,,,,,,,,,,,,,538,results/summaries/fuzz1.json,patch_apply_failed
+fuzz1,sqlglot-9584,single-shot,False,ok,1,2,583,583,patch -p1 -l --fuzz=3,,9.2,,,not_recorded_here,,,,,,,,,,,,,583,results/summaries/fuzz1.json,syntax_error
+strict1,sqlglot-9494,single-shot,False,ok,1,1,1171,1171,git apply,,,,,not_recorded_here,,,,,,,,,,,,,1171,results/summaries/strict1.json,tests_failed
+strict1,sqlglot-9591,single-shot,False,patch_apply_failed,1,,490,,none (git apply and patch both refused),,,,,not_recorded_here,,,,,,,,,,,,,490,results/summaries/strict1.json,patch_apply_failed
+strict1,sqlglot-9568,single-shot,False,patch_apply_failed,1,,516,,none (git apply and patch both refused),,,,,not_recorded_here,,,,,,,,,,,,,516,results/summaries/strict1.json,patch_apply_failed
+strict1,sqlglot-9584,single-shot,False,ok,1,2,580,580,patch -p1 -l --fuzz=3,,,,,not_recorded_here,,,,,,,,,,,,,580,results/summaries/strict1.json,syntax_error
+fuzz2,sqlglot-9591,single-shot,False,patch_apply_failed,1,,1848,,none (git apply and patch both refused),,,,,not_recorded_here,,,,,,,,,,,,,1848,results/summaries/fuzz2.json,patch_apply_failed
+fuzz2,sqlglot-9568,single-shot,False,patch_apply_failed,1,,538,,none (git apply and patch both refused),,,,,not_recorded_here,,,,,,,,,,,,,538,results/summaries/fuzz2.json,patch_apply_failed
+batch,sqlglot-9584,tool-calling,False,ok,1,0,0,0,none (empty diff),1296.1,,612776,results/baseline/batch/sqlglot-9584/trajectory.head_tail.txt,excerpt;size_mismatch;invalid_json,14,,3,2,2,,0,False,0,,,,0,results/summaries/batch.json,inconsistent_no_diff
+batch,sqlglot-9494,tool-calling,False,ok,1,,0,0,none (empty diff),,,42800,results/baseline/batch/sqlglot-9494/trajectory.jsonl,size_mismatch,,,8,7,7,11,1,False,1,,,,0,report/results_tables.md transcription; the harness summary.json for this instance was overwritten by a later invocation of the same run id,tool_validation_no_diff
+batch,sqlglot-9591,tool-calling,False,ok,1,,0,0,none (empty diff),,,16159,results/baseline/batch/sqlglot-9591/trajectory.jsonl,size_mismatch,,,3,2,2,13,1,False,1,,,,0,report/results_tables.md transcription; the harness summary.json for this instance was overwritten by a later invocation of the same run id,tool_validation_no_diff
+batch,sqlglot-9568,tool-calling,False,ok,1,,0,0,none (empty diff),,,15286,results/baseline/batch/sqlglot-9568/trajectory.jsonl,size_mismatch;invalid_json,12,,3,2,1,11;21,2,False,2,,,,0,report/results_tables.md transcription; the harness summary.json for this instance was overwritten by a later invocation of the same run id,tool_validation_no_diff
+base_arm,sqlglot-9494,tool-calling,False,ok,1,1,0,0,none (empty diff),11.9,,165635,results/baseline/base_arm/sqlglot-9494/trajectory.jsonl,recorded,,0,0,0,0,10,0,True,0,,,0,0,results/baseline/base_arm/summary.json,unsupported_thinking
+base_arm,sqlglot-9591,tool-calling,False,ok,1,1,0,0,none (empty diff),11.6,,167094,results/baseline/base_arm/sqlglot-9591/trajectory.jsonl,recorded,,0,0,0,0,10,0,True,0,,,0,0,results/baseline/base_arm/summary.json,unsupported_thinking
+base_arm,sqlglot-9568,tool-calling,False,ok,1,1,0,0,none (empty diff),11.9,,166027,results/baseline/base_arm/sqlglot-9568/trajectory.jsonl,recorded,,0,0,0,0,10,0,True,0,,,0,0,results/baseline/base_arm/summary.json,unsupported_thinking
+base_arm,sqlglot-9584,tool-calling,False,ok,1,1,0,0,none (empty diff),11.9,,165291,results/baseline/base_arm/sqlglot-9584/trajectory.jsonl,recorded,,0,0,0,0,10,0,True,0,,,0,0,results/baseline/base_arm/summary.json,unsupported_thinking
+middle_arm,sqlglot-9494,tool-calling+middleware,False,ok,1,1,0,0,none (empty diff),420.1,,97323,results/intervention/middle_arm/sqlglot-9494/trajectory.jsonl,recorded,,10,10,8,8,11;15,30,False,2,,,124,0,results/intervention/middle_arm/summary.json,agent_timeout
+middle_arm,sqlglot-9591,tool-calling+middleware,False,ok,1,1,0,0,none (empty diff),251.9,,38824,results/intervention/middle_arm/sqlglot-9591/trajectory.jsonl,recorded,,8,8,7,7,11,4,False,1,,,0,0,results/intervention/middle_arm/summary.json,tool_validation_no_diff
+middle_arm,sqlglot-9568,tool-calling+middleware,False,ok,1,1,0,0,none (empty diff),233.4,,65555,results/intervention/middle_arm/sqlglot-9568/trajectory.jsonl,recorded,,6,6,4,4,11;15,1,False,2,,,0,0,results/intervention/middle_arm/summary.json,tool_validation_no_diff
+middle_arm,sqlglot-9584,tool-calling+middleware,False,ok,1,1,0,0,none (empty diff),192.8,,59516,results/intervention/middle_arm/sqlglot-9584/trajectory.jsonl,recorded,,8,8,5,5,11;19;25,2,False,3,,,0,0,results/intervention/middle_arm/summary.json,tool_validation_no_diff
