@@ -1,0 +1,69 @@
+{
+  "model_name": "openai/sw403-instruct-32768:latest",
+  "accumulated_cost": 0.0,
+  "max_budget_per_task": null,
+  "accumulated_token_usage": {
+    "model": "openai/sw403-instruct-32768:latest",
+    "prompt_tokens": 10667,
+    "completion_tokens": 795,
+    "cache_read_tokens": 7250,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 0,
+    "context_window": 32512,
+    "per_turn_token": 4210,
+    "response_id": ""
+  },
+  "costs": [],
+  "response_latencies": [
+    {
+      "model": "openai/sw403-instruct-32768:latest",
+      "latency": 54.235297203063965,
+      "response_id": "chatcmpl-23a6822a-bed5-4be6-99cc-627047b92ff9"
+    },
+    {
+      "model": "openai/sw403-instruct-32768:latest",
+      "latency": 38.88231039047241,
+      "response_id": "chatcmpl-28344d11-c125-40de-9b39-a8ba6cb43332"
+    },
+    {
+      "model": "openai/sw403-instruct-32768:latest",
+      "latency": 62.791311264038086,
+      "response_id": "chatcmpl-a446e4a8-adcb-4995-9633-34ee8b2605c2"
+    }
+  ],
+  "token_usages": [
+    {
+      "model": "openai/sw403-instruct-32768:latest",
+      "prompt_tokens": 3275,
+      "completion_tokens": 172,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "context_window": 32512,
+      "per_turn_token": 3447,
+      "response_id": "chatcmpl-23a6822a-bed5-4be6-99cc-627047b92ff9"
+    },
+    {
+      "model": "openai/sw403-instruct-32768:latest",
+      "prompt_tokens": 3535,
+      "completion_tokens": 270,
+      "cache_read_tokens": 3446,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "context_window": 32512,
+      "per_turn_token": 3805,
+      "response_id": "chatcmpl-28344d11-c125-40de-9b39-a8ba6cb43332"
+    },
+    {
+      "model": "openai/sw403-instruct-32768:latest",
+      "prompt_tokens": 3857,
+      "completion_tokens": 353,
+      "cache_read_tokens": 3804,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "context_window": 32512,
+      "per_turn_token": 4210,
+      "response_id": "chatcmpl-a446e4a8-adcb-4995-9633-34ee8b2605c2"
+    }
+  ]
+}

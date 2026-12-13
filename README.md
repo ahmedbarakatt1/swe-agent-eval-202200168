@@ -1,5 +1,9 @@
 # swe-agent-eval-202200168
 
+> **Post-tag experiment: [local paired study](paired/REPRODUCE.md).** This branch adds a separate OpenHands SDK experiment on a GTX 1650 with Qwen3-4B Instruct, 24,576 and 32,768 tokens. See [frozen design](paired/PROTOCOL.md), [inputs](paired/assigned_instances.json), [SQLGlot issues](paired/live_repo_manifest.json), [grader controls](paired/controls/), and [raw first attempts](paired/results/). Run `python -B -X utf8 paired/validate.py --partial` to see exactly which cases are present. The strict check omits `--partial`. The archived work below concerns a different experiment. No scores are pooled. The original `v1.0-submission` tag has not moved.
+
+## Historical notebook experiment
+
 SW403 assignment: empirical evaluation and one architectural extension of a local SWE agent.
 Student: Ahmed Barakat, 202200168. Stack: OpenHands (headless CLI) + Ollama + LiteLLM-compatible
 OpenAI endpoint, executed inside a Kaggle notebook with a free GPU.

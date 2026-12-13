@@ -1,4 +1,6 @@
-# Local review copy • not the frozen submission
+# Historical Kaggle evidence review • not the frozen submission
+
+This note describes the historical recovery at `f586b04` only. Later independent local runs are in `paired/`; see `paired/REPRODUCE.md`.
 
 This copy starts at `2260c2cc86c63eadff6391c84c6ddeb3204a9e1c`. The PDF, manifests, historical episode index and harness are preserved. This replay supersedes the *analysis* CSVs, not the measurements. No new model runs are claimed. Review the changes yourself before using them. The assignment requires your own work and disclosure of all tools: this local recovery, diagnostic code, tests and notes are AI-assisted (Hermes / OpenAI Codex, plus independent review). Do not submit these notes or code as your own work.
 
