@@ -1,0 +1,163 @@
+"""Run the coding agent on the four assigned SWE-bench Lite instances, without Docker.
+
+`run_eval.py` clones the repository itself, which is right for the real-world track but wrong here.
+These instances need the era-pinned environment built by `harness/setup/setup_*.sh`, and that
+environment's editable install points at the checkout the setup script created. Running the agent in
+a fresh clone would test its edits against a different interpreter.
+
+So this runner works inside each prepared instance directory, which the setup scripts lay out as:
+
+  work/<instance>/          git checkout at the base commit, test patch applied
+  work/<instance>/.venv     the era-pinned interpreter (3.7 / 3.8 / 3.10)
+  work/<instance>.result.json   what the setup script measured at the base commit
+
+Per instance: reset the checkout, run FAIL_TO_PASS through the kit's run_instance_tests.py (it must
+fail), run OpenHands headless with the issue text in that directory, take `git diff` as the
+candidate patch, run the tests again, and record both exits plus the trajectory.
+
+Usage:
+  python3 harness/run_benchmark_eval.py --envs work --run-id bench_arm \
+      --model openai/qwen2.5-coder:14b --base-url http://127.0.0.1:11434/v1 --agent-timeout 420
+"""
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+
+
+def run(cmd, cwd=None, env=None, timeout=None):
+    started = time.time()
+    try:
+        proc = subprocess.run(cmd, shell=isinstance(cmd, str), cwd=cwd, env=env, timeout=timeout,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        out, code = proc.stdout, proc.returncode
+    except subprocess.TimeoutExpired as exc:
+        partial = exc.stdout or ""
+        if isinstance(partial, bytes):
+            partial = partial.decode("utf-8", "replace")
+        out, code = partial + "\n[runner] timed out after %ss\n" % timeout, 124
+    return code, out, round(time.time() - started, 1)
+
+
+def instance_tests(instance, repo, python, meta, json_out):
+    """Run this instance's FAIL_TO_PASS/PASS_TO_PASS and return the parsed report."""
+    code, out, secs = run([sys.executable,
+                           os.path.join(HERE, "setup", "run_instance_tests.py"),
+                           "--instance", instance, "--repo-dir", repo, "--python", python,
+                           "--meta", meta, "--json-out", json_out], timeout=1800)
+    report = None
+    if os.path.isfile(json_out):
+        try:
+            report = json.load(open(json_out))
+        except ValueError:
+            report = None
+    return code, out, secs, report
+
+
+def run_instance(instance, envs, args):
+    repo = os.path.join(envs, instance)
+    python = os.path.join(repo, ".venv", "bin", "python")
+    meta = os.path.join(ROOT, "manifests", "instance_tests", instance + ".json")
+    rec = {"instance_id": instance}
+    missing = {"repo": not os.path.isdir(os.path.join(repo, ".git")),
+               "venv": not os.path.isfile(python), "meta": not os.path.isfile(meta)}
+    if any(missing.values()):
+        rec["status"] = "environment_missing"
+        rec["missing"] = missing
+        return rec
+
+    meta_data = json.load(open(meta))
+    rec.update({"repo": meta_data["repo"], "base_commit": meta_data["base_commit"],
+                "version": meta_data.get("version")})
+    out_dir = os.path.join(args.out, args.run_id, instance)
+    os.makedirs(out_dir, exist_ok=True)
+
+    run("git checkout -- . && git clean -fdq -e .venv", cwd=repo)
+    code, out, secs, report = instance_tests(instance, repo, python, meta,
+                                             os.path.join(out_dir, "pre_tests.json"))
+    f2p = (report or {}).get("FAIL_TO_PASS") or {}
+    rec.update({"pre_exit": code, "pre_seconds": secs,
+                "pre_f2p_passed": f2p.get("passed"), "pre_f2p_failed": f2p.get("failed")})
+    with open(os.path.join(out_dir, "pre_tests.log"), "w") as handle:
+        handle.write(out)
+    if code == 0 and (f2p.get("failed") or 0) == 0:
+        rec["status"] = "no_failure_to_fix"
+        return rec
+
+    env = dict(os.environ)
+    env.update({"LLM_MODEL": args.model, "LLM_BASE_URL": args.base_url, "LLM_API_KEY": "ollama",
+                "RUNTIME": "process", "OPENHANDS_SUPPRESS_BANNER": "1",
+                "MPLBACKEND": "Agg", "SETUPTOOLS_SCM_PRETEND_VERSION": meta_data.get("version", "")})
+    prompt = (meta_data.get("problem_statement") or meta_data.get("issue") or "")[:12000]
+    code, out, secs = run(["openhands", "--headless", "--json", "--override-with-envs",
+                           "-t", prompt], cwd=repo, env=env, timeout=args.agent_timeout)
+    rec.update({"agent_exit": code, "agent_seconds": secs, "trajectory_bytes": len(out)})
+    with open(os.path.join(out_dir, "trajectory.jsonl"), "w") as handle:
+        handle.write(out)
+
+    code, diff, _ = run("git diff", cwd=repo)
+    patch_path = os.path.join(out_dir, "candidate.patch")
+    with open(patch_path, "w") as handle:
+        handle.write(diff)
+    rec["patch_bytes"] = os.path.getsize(patch_path)
+    if rec["patch_bytes"] == 0:
+        rec["status"] = "no_patch_produced"
+        return rec
+
+    code, out, secs, report = instance_tests(instance, repo, python, meta,
+                                             os.path.join(out_dir, "post_tests.json"))
+    f2p = (report or {}).get("FAIL_TO_PASS") or {}
+    rec.update({"post_exit": code, "post_seconds": secs,
+                "post_f2p_passed": f2p.get("passed"), "post_f2p_failed": f2p.get("failed")})
+    with open(os.path.join(out_dir, "post_tests.log"), "w") as handle:
+        handle.write(out)
+    rec["resolved"] = bool(code == 0 and (f2p.get("failed") or 0) == 0 and (f2p.get("passed") or 0) > 0)
+    rec["status"] = "ok"
+    return rec
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--envs", default=os.path.join(ROOT, "work"))
+    parser.add_argument("--out", default=os.path.join(ROOT, "runs"))
+    parser.add_argument("--run-id", default="bench_arm")
+    parser.add_argument("--model", default="openai/qwen2.5-coder:14b")
+    parser.add_argument("--base-url", default="http://127.0.0.1:11434/v1")
+    parser.add_argument("--agent-timeout", type=int, default=420)
+    parser.add_argument("--instances", nargs="*", default=None)
+    args = parser.parse_args()
+
+    if args.instances:
+        ids = args.instances
+    else:
+        ids = sorted(d for d in os.listdir(args.envs)
+                     if os.path.isdir(os.path.join(args.envs, d, ".git")))
+    os.makedirs(os.path.join(args.out, args.run_id), exist_ok=True)
+    summary_path = os.path.join(args.out, args.run_id, "summary.json")
+    results = []
+    for instance in ids:
+        print("[bench] %s" % instance, flush=True)
+        rec = run_instance(instance, args.envs, args)
+        results.append(rec)
+        print(json.dumps({k: rec.get(k) for k in ("instance_id", "status", "pre_f2p_failed",
+                                                 "patch_bytes", "post_f2p_failed",
+                                                 "resolved", "agent_seconds")}), flush=True)
+        with open(summary_path, "w") as handle:
+            json.dump({"run_id": args.run_id, "model": args.model,
+                       "agent_timeout_seconds": args.agent_timeout, "results": results},
+                      handle, indent=1)
+
+    resolved = sum(1 for r in results if r.get("resolved"))
+    applied = sum(1 for r in results if r.get("patch_bytes"))
+    print("TOTALS episodes=%d applied=%d resolved=%d" % (len(results), applied, resolved))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
