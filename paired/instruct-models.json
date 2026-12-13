@@ -1,0 +1,77 @@
+[
+  {
+    "name": "qwen3:4b-instruct-2507-q4_K_M",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "modified_at": "2026-12-13T01:45:38.140009674Z",
+    "size": 2497293803,
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ]
+  },
+  {
+    "name": "sw403-instruct-24576:latest",
+    "model": "sw403-instruct-24576:latest",
+    "modified_at": "2026-12-13T01:45:39.630070683Z",
+    "size": 2497293473,
+    "digest": "340a19c54dfc27c4d5d62595d5024bc88f7aa31da350f5f56014998a60f07392",
+    "details": {
+      "parent_model": "qwen3:4b-instruct-2507-q4_K_M",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ]
+  },
+  {
+    "name": "sw403-instruct-32768:latest",
+    "model": "sw403-instruct-32768:latest",
+    "modified_at": "2026-12-13T01:45:40.370100982Z",
+    "size": 2497293473,
+    "digest": "d74b904fb4c2f0826f093e6fb1220dbb0e388e02adebacf09201503cd04771f7",
+    "details": {
+      "parent_model": "qwen3:4b-instruct-2507-q4_K_M",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ]
+  }
+]
