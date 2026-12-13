@@ -32,5 +32,9 @@ if ! command -v openhands >/dev/null; then
 fi
 openhands --version || true
 
+echo "[bootstrap] stop the SDK sending reasoning/thinking params (Ollama rejects them)"
+python "${REPO_ROOT:-/kaggle/working/swe-agent-eval-202200168}/harness/patch_openhands_no_thinking.py" || \
+  python "$(dirname "$0")/patch_openhands_no_thinking.py" || true
+
 echo "[bootstrap] done. next:"
 echo "  cd ${REPO_ROOT} && python harness/run_eval.py --manifest manifests/live_repo_manifest.json --only sqlglot-9494 --keep-repos"
