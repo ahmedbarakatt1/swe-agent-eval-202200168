@@ -1,0 +1,58 @@
+{
+ "run_id": "middle_arm",
+ "model": "qwen2.5-coder:14b",
+ "model_digest": "9ec8897f747e",
+ "scaffold": "tool-calling + middleware",
+ "base_url": "http://127.0.0.1:4011/v1 (intervention/ollama_tool_shim.py in front of Ollama)",
+ "agent_timeout_seconds": 420,
+ "tasks": 4,
+ "resolved": 0,
+ "source": "saved Kaggle version output of https://www.kaggle.com/code/ahmadbarkat/notebook9129fe4f51 (version 1)",
+ "provenance": "re-serialised from the run rows that the notebook printed from runs/middle_arm/summary.json; the original runs/middle_arm/summary.json and the per-instance logs and trajectories remain in that version output. No value here was re-measured.",
+ "results": [
+  {
+   "instance_id": "sqlglot-9494",
+   "status": "ok",
+   "pre_test_exit": 1,
+   "post_test_exit": 1,
+   "patch_bytes": 0,
+   "resolved": false,
+   "agent_seconds": 420.1,
+   "apply_method": "none (empty diff)",
+   "note": "agent loop ran through the proxy; no patch within the 420 s budget (hit the 420 s cap)"
+  },
+  {
+   "instance_id": "sqlglot-9591",
+   "status": "ok",
+   "pre_test_exit": 1,
+   "post_test_exit": 1,
+   "patch_bytes": 0,
+   "resolved": false,
+   "agent_seconds": 251.9,
+   "apply_method": "none (empty diff)",
+   "note": "agent loop ran through the proxy; no patch within the 420 s budget"
+  },
+  {
+   "instance_id": "sqlglot-9568",
+   "status": "ok",
+   "pre_test_exit": 1,
+   "post_test_exit": 1,
+   "patch_bytes": 0,
+   "resolved": false,
+   "agent_seconds": 233.4,
+   "apply_method": "none (empty diff)",
+   "note": "agent loop ran through the proxy; no patch within the 420 s budget"
+  },
+  {
+   "instance_id": "sqlglot-9584",
+   "status": "ok",
+   "pre_test_exit": 1,
+   "post_test_exit": 1,
+   "patch_bytes": 0,
+   "resolved": false,
+   "agent_seconds": 192.8,
+   "apply_method": "none (empty diff)",
+   "note": "agent loop ran through the proxy; no patch within the 420 s budget"
+  }
+ ]
+}
