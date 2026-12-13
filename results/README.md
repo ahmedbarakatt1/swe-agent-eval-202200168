@@ -7,13 +7,20 @@ comes from these files.
 
 ```
 results/
+  baseline/                   the no-middleware condition of the Part 3 ablation (run id base_arm)
+  intervention/               the middleware condition (run id middle_arm)
+  pilot/                      earlier scaffold comparison: fuzz1, fuzz2, oneshot*, strict1, batch
   episodes.json               one record per episode, each with the file its numbers came from
   summaries/<run>.json        the harness's own summary.json for that run, as printed in the session
   artifacts.json              verbatim contents of the small per-instance files, keyed by run/instance
-  baseline/<run>/<inst>/      tool-calling scaffold (OpenHands + Ollama + shim)
-  intervention/<run>/<inst>/  strict-contract and single-shot scaffolds
   trajectories/<run>/<inst>/  the OpenHands event log, for the runs that wrote one
 ```
+
+The split follows the brief: `baseline/` is the system before the intervention, `intervention/` is
+the same system through the proxy middleware, and `pilot/` holds the earlier scaffold comparison
+(single-shot vs tool-calling) that motivated the intervention. The ablation's raw artifacts are in
+the saved Kaggle version output linked from each directory's README, because a notebook cannot
+write into this repository.
 
 Per instance the harness writes:
 
