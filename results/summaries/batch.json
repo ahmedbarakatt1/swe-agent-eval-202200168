@@ -1,0 +1,27 @@
+{
+ "run_id": "batch",
+ "manifest": "manifests/live_repo_manifest.json",
+ "model": "openai/qwen2.5-coder:14b",
+ "results": [
+  {
+   "id": "sqlglot-9584",
+   "repo": "https://github.com/tobymao/sqlglot",
+   "base_commit": "31d74693135bee05f66b94f8b3dbaad265bffc19",
+   "test_command": "python -m pytest tests/test_parser.py -q",
+   "model": "openai/qwen2.5-coder:14b",
+   "test_patch_applied": true,
+   "test_patch": "tasks/sqlglot-9584/test_patch.diff",
+   "pre_test_exit": 1,
+   "pre_test_seconds": 37.2,
+   "agent_exit": 0,
+   "agent_seconds": 1296.1,
+   "trajectory_bytes": 612776,
+   "patch_bytes": 0,
+   "files_changed": [],
+   "post_test_exit": 0,
+   "post_test_seconds": 35.9,
+   "resolved": false,
+   "status": "ok"
+  }
+ ]
+}
