@@ -1,0 +1,33 @@
+{
+ "track": "swebench_lite",
+ "dataset": "princeton-nlp/SWE-bench_Lite",
+ "split": "test",
+ "seed": 202200168,
+ "sample_size": 4,
+ "sample_rule": "instances sorted by instance_id, then random.Random(202200168).sample(rows, 4)",
+ "pool_size": 300,
+ "status": "assigned only - not executed",
+ "note": "These four instances are the deterministic assignment for the benchmark track. They were sampled and recorded, but no episode was run on them: the episodes in results/ are all on the real-world track (sqlglot). The report says so.",
+ "tasks": [
+  {
+   "instance_id": "scikit-learn__scikit-learn-13496",
+   "repo": "scikit-learn/scikit-learn",
+   "base_commit": "3aefc834dce72e850bff48689bea3c7dff5f3fad"
+  },
+  {
+   "instance_id": "pytest-dev__pytest-6116",
+   "repo": "pytest-dev/pytest",
+   "base_commit": "e670ff76cbad80108bde9bab616b66771b8653cf"
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-25332",
+   "repo": "matplotlib/matplotlib",
+   "base_commit": "66ba515e671638971bd11a34cff12c107a437e0b"
+  },
+  {
+   "instance_id": "django__django-14580",
+   "repo": "django/django",
+   "base_commit": "36fa071d6ebd18a61c4d7f1b5c9d17106134bd44"
+  }
+ ]
+}
