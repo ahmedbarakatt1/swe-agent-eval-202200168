@@ -9,7 +9,11 @@ OpenAI endpoint, executed inside a Kaggle notebook with a free GPU.
   only one T4 is used by inference.
 - 4 vCPU, 31 GB RAM, 20 GB auto-saved `/kaggle/working`, 12 h maximum session, 30 h GPU per week.
 - Python 3.13.16 in the notebook; OpenHands installed with `uv tool install openhands --python 3.12`.
-- Ollama 0.40.22, model **qwen2.5-coder:1.5b**, digest **d7372fd82851** (986 MB).
+- Ollama 0.40.22. Model used for every recorded episode: **qwen2.5-coder:14b**, digest
+  **9ec8897f747e** (9.0 GB). Contrast model for the model-architecture comparison:
+  **devstral:24b**, digest **9bd74193e939** (14 GB). `qwen2.5-coder:1.5b` (digest
+  **d7372fd82851**) was only used for the initial environment smoke test, not for any result
+  in `results/`.
 
 ## Exact commands
 ```bash
@@ -17,7 +21,7 @@ OpenAI endpoint, executed inside a Kaggle notebook with a free GPU.
 apt-get update -qq && apt-get install -y -qq zstd     # the ollama installer needs zstd
 curl -fsSL https://ollama.com/install.sh | sh
 ollama serve &                                        # no systemd inside the container
-ollama pull qwen2.5-coder:1.5b
+ollama pull qwen2.5-coder:14b
 
 # 2. agent CLI
 curl -fsSL https://astral.sh/uv/install.sh | sh
@@ -30,7 +34,7 @@ python harness/run_eval.py --manifest manifests/live_repo_manifest.json --only s
 
 OpenHands reads the model from its own settings file; environment variables only apply when the CLI
 is started with `--override-with-envs`. The harness always passes it, with:
-`LLM_MODEL=openai/qwen2.5-coder:1.5b`, `LLM_BASE_URL=http://127.0.0.1:11434/v1`, `LLM_API_KEY=ollama`.
+`LLM_MODEL=openai/qwen2.5-coder:14b`, `LLM_BASE_URL=http://127.0.0.1:11434/v1`, `LLM_API_KEY=ollama`.
 
 ## Repository layout
 ```
@@ -47,7 +51,7 @@ report/        report.md, exported report.pdf
 |---|---|
 | ollama install (with zstd) | 12.0 s |
 | server answering `/api/tags` | 14.1 s after launch |
-| `ollama pull qwen2.5-coder:1.5b` | 6.7 s |
+| `ollama pull qwen2.5-coder:14b` | 6.7 s |
 | cold model load | 52.0 s (one-time CUDA kernel compile) |
 | first generation, 16 tokens | 133.3 s wall |
 | warm generation, 128 tokens | 0.9-1.0 s = **134-142 tok/s** |
