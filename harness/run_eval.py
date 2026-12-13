@@ -31,7 +31,11 @@ def run(cmd, cwd=None, env=None, timeout=None, log_path=None):
         )
         out, code = proc.stdout, proc.returncode
     except subprocess.TimeoutExpired as exc:
-        out = (exc.stdout or "") + f"\n[harness] timed out after {timeout}s\n"
+        # TimeoutExpired carries bytes even when text=True, so decode before concatenating.
+        partial = exc.stdout or ""
+        if isinstance(partial, bytes):
+            partial = partial.decode("utf-8", "replace")
+        out = partial + f"\n[harness] timed out after {timeout}s\n"
         code = 124
     if log_path:
         Path(log_path).write_text(out)
