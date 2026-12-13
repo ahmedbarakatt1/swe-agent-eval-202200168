@@ -65,7 +65,14 @@ def main():
     args = ap.parse_args()
 
     manifest = json.loads(Path(args.manifest).read_text())
-    tasks = manifest["tasks"]
+    default_repo = manifest.get("repo")
+    tasks = []
+    for task in manifest["tasks"]:
+        task.setdefault("repo", default_repo)
+        missing = [k for k in ("id", "repo", "base_commit", "test_command", "issue") if not task.get(k)]
+        if missing:
+            raise SystemExit(f"manifest task {task.get('id')!r} is missing {missing}")
+        tasks.append(task)
     if args.only:
         wanted = {t.strip() for t in args.only.split(",") if t.strip()}
         tasks = [t for t in tasks if t["id"] in wanted]
