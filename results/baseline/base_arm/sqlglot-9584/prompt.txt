@@ -1,0 +1,15 @@
+You are fixing a bug in a Python repository checked out at runs/base_arm/sqlglot-9584/repo.
+Issue:
+With multiple `into` targets and ErrorLevel.IGNORE, parse_one could treat recursion exhaustion as a target mismatch and return a bare identifier, silently dropping the rest of the SQL.
+
+Fixes #9564.
+
+With multiple `into` targets and `ErrorLevel.IGNORE`, `parse_one` could treat recursion exhaustion as a target mismatch and return a bare identifier, silently dropping the rest of the SQL.
+
+`parse_into` now re-raises the recursion-depth `ParseError` with the attempted target in its diagnostics. Ordinary target mismatches still fall back to the next parser.
+
+ The tests guard against silently returning a bare identifier when parsing runs out of recursion depth, while confirming that
+ fallback still works for ordinary target mismatches.
+
+Steps: explore the code, reproduce the failure, edit the source, and run the tests to confirm. Do not edit test files. Finish when the tests pass.
+The tests for this repository are run with: python -m pytest tests/test_parser.py -q

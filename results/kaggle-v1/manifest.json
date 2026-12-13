@@ -1,0 +1,286 @@
+{
+  "source": "https://www.kaggle.com/code/ahmadbarkat/notebook9129fe4f51",
+  "version": 1,
+  "files": {
+    "results/kaggle-v1/base_arm.log": {
+      "original": "base_arm.log",
+      "sha256": "db6eba57c9e691f640b5e950cd4f11a38171204baf01259affbe65301e16d8fc"
+    },
+    "results/baseline/base_arm/sqlglot-9494/candidate.patch": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9494/candidate.patch",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/baseline/base_arm/sqlglot-9494/checkout.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9494/checkout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/baseline/base_arm/sqlglot-9494/clone.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9494/clone.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/baseline/base_arm/sqlglot-9494/post_test.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9494/post_test.log",
+      "sha256": "b9e4e6641b7c8d9adc741ed3883a31734331bab0d5b15a74c0c1a698b9f9ae33"
+    },
+    "results/baseline/base_arm/sqlglot-9494/pre_test.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9494/pre_test.log",
+      "sha256": "c6a81718a6d806fdc5ba9ea463776c93b86f308548925a0f89f23110cf5d435f"
+    },
+    "results/baseline/base_arm/sqlglot-9494/prompt.txt": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9494/prompt.txt",
+      "sha256": "d243dd98fd273a6f485498a930de32abf0a19ec86f7f97af547160be10a2016d"
+    },
+    "results/baseline/base_arm/sqlglot-9494/test_patch.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9494/test_patch.log",
+      "sha256": "fe6a82faee2528e0ee254c139e5894ce627043307631d54ff548469a703317ed"
+    },
+    "results/baseline/base_arm/sqlglot-9494/trajectory.jsonl": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9494/trajectory.jsonl",
+      "sha256": "bff28884f5f54c8e2986884d59bc07ba51f3e7f87b3aa6a0c9aa661169c676f1"
+    },
+    "results/baseline/base_arm/sqlglot-9568/candidate.patch": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9568/candidate.patch",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/baseline/base_arm/sqlglot-9568/checkout.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9568/checkout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/baseline/base_arm/sqlglot-9568/clone.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9568/clone.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/baseline/base_arm/sqlglot-9568/post_test.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9568/post_test.log",
+      "sha256": "06f7e0303ce7ab59b67fb59271229b650ba710ed7efea428a9053b70930fbffd"
+    },
+    "results/baseline/base_arm/sqlglot-9568/pre_test.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9568/pre_test.log",
+      "sha256": "b258f3b8a06c4b5efbbfab4091df19cccf569a87776768676a1a57fa77c24c52"
+    },
+    "results/baseline/base_arm/sqlglot-9568/prompt.txt": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9568/prompt.txt",
+      "sha256": "3731e86b2c880037199059fabe0c81231ecd958ac01964b3073c589b7cf9b7f0"
+    },
+    "results/baseline/base_arm/sqlglot-9568/test_patch.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9568/test_patch.log",
+      "sha256": "03d1ebb5294509c3a1f7413ca25dd09007d2eb8fc1959aedbd42494988a08071"
+    },
+    "results/baseline/base_arm/sqlglot-9568/trajectory.jsonl": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9568/trajectory.jsonl",
+      "sha256": "f6abe1264c475c661d2a434536daf3e5d024555e56146c732ce400f62a3049dd"
+    },
+    "results/baseline/base_arm/sqlglot-9584/candidate.patch": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9584/candidate.patch",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/baseline/base_arm/sqlglot-9584/checkout.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9584/checkout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/baseline/base_arm/sqlglot-9584/clone.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9584/clone.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/baseline/base_arm/sqlglot-9584/post_test.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9584/post_test.log",
+      "sha256": "ca4fcfd6fcf2e3fa4bf6533c95f826c8d870f49485492a0d7ab79e044d242544"
+    },
+    "results/baseline/base_arm/sqlglot-9584/pre_test.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9584/pre_test.log",
+      "sha256": "009c77551b67d1f97f343b6c7e4f0c8ed4cb4e74f060b4d0d9336c051a833a86"
+    },
+    "results/baseline/base_arm/sqlglot-9584/prompt.txt": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9584/prompt.txt",
+      "sha256": "a950256e6ea284b85439ce93dfa7f8992d55d5641edc800146d2dccb1bca25a8"
+    },
+    "results/baseline/base_arm/sqlglot-9584/test_patch.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9584/test_patch.log",
+      "sha256": "647e9ef1e16c4007694c925806ec939a355d4b1d82cec36f4a5d87e52c9ff540"
+    },
+    "results/baseline/base_arm/sqlglot-9584/trajectory.jsonl": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9584/trajectory.jsonl",
+      "sha256": "3b31f57b15c92ca523be13d566eed70c70f597095f9975d308a7efd044037543"
+    },
+    "results/baseline/base_arm/sqlglot-9591/candidate.patch": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9591/candidate.patch",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/baseline/base_arm/sqlglot-9591/checkout.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9591/checkout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/baseline/base_arm/sqlglot-9591/clone.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9591/clone.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/baseline/base_arm/sqlglot-9591/post_test.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9591/post_test.log",
+      "sha256": "ea1d73b6db863a08f08b259322a6dfc87c9919cb85ded3e2ef02b66e5dbce9b5"
+    },
+    "results/baseline/base_arm/sqlglot-9591/pre_test.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9591/pre_test.log",
+      "sha256": "5358e17cb37dd839500a8d3d0862eeccf0ea47e80ccd5e472365cef7e9b7488e"
+    },
+    "results/baseline/base_arm/sqlglot-9591/prompt.txt": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9591/prompt.txt",
+      "sha256": "76c838255d5e70453181589aedc462f724542dd9b5d10cf2114afde0dc69661a"
+    },
+    "results/baseline/base_arm/sqlglot-9591/test_patch.log": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9591/test_patch.log",
+      "sha256": "8ae5e34fa459ef76b345f09c1231440f0c6f3d7cee4cd701a8c156b8200c86fa"
+    },
+    "results/baseline/base_arm/sqlglot-9591/trajectory.jsonl": {
+      "original": "harness_repo/runs/base_arm/sqlglot-9591/trajectory.jsonl",
+      "sha256": "4f24118bda5e758481940746571d55f559be063c5bd5f2a6180efee9631083b5"
+    },
+    "results/baseline/base_arm/summary.json": {
+      "original": "harness_repo/runs/base_arm/summary.json",
+      "sha256": "3ff370f15f5676e626ccf292eb288d9516cb42db2ec7ea6184f7d438d57d84f3"
+    },
+    "results/intervention/middle_arm/sqlglot-9494/candidate.patch": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9494/candidate.patch",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/intervention/middle_arm/sqlglot-9494/checkout.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9494/checkout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/intervention/middle_arm/sqlglot-9494/clone.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9494/clone.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/intervention/middle_arm/sqlglot-9494/post_test.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9494/post_test.log",
+      "sha256": "68387cef2a43e8854220bf4bb08e88eadf487bf8498ef527dfb353e4724dfd18"
+    },
+    "results/intervention/middle_arm/sqlglot-9494/pre_test.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9494/pre_test.log",
+      "sha256": "0bb0ddb606d1bee8755d6119769f7242b1d7657f7341894a5b9855d233fd9ea1"
+    },
+    "results/intervention/middle_arm/sqlglot-9494/prompt.txt": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9494/prompt.txt",
+      "sha256": "f4df5ddbe01d706ad045b3082be35a51d4c8184a02fcbbcfb5ac25c49885fc3d"
+    },
+    "results/intervention/middle_arm/sqlglot-9494/test_patch.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9494/test_patch.log",
+      "sha256": "fe6a82faee2528e0ee254c139e5894ce627043307631d54ff548469a703317ed"
+    },
+    "results/intervention/middle_arm/sqlglot-9494/trajectory.jsonl": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9494/trajectory.jsonl",
+      "sha256": "d28e573ee383990b82cb9b979654c682c325e64b42273102092b924ddecb8f01"
+    },
+    "results/intervention/middle_arm/sqlglot-9568/candidate.patch": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9568/candidate.patch",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/intervention/middle_arm/sqlglot-9568/checkout.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9568/checkout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/intervention/middle_arm/sqlglot-9568/clone.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9568/clone.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/intervention/middle_arm/sqlglot-9568/post_test.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9568/post_test.log",
+      "sha256": "69117a342a5247e6c3e06932960b19ab32b46527d43c383eb809ba90e3234ad1"
+    },
+    "results/intervention/middle_arm/sqlglot-9568/pre_test.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9568/pre_test.log",
+      "sha256": "b07accd93668db5172056c303e00deefcae5692c1456c65e5da79225bb9865dc"
+    },
+    "results/intervention/middle_arm/sqlglot-9568/prompt.txt": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9568/prompt.txt",
+      "sha256": "7993165272fdc8d53064205e4533d16b31b877a3ca62a00e810621933d84c12c"
+    },
+    "results/intervention/middle_arm/sqlglot-9568/test_patch.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9568/test_patch.log",
+      "sha256": "03d1ebb5294509c3a1f7413ca25dd09007d2eb8fc1959aedbd42494988a08071"
+    },
+    "results/intervention/middle_arm/sqlglot-9568/trajectory.jsonl": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9568/trajectory.jsonl",
+      "sha256": "3710c9a1feb60b61ed91c426cfee4a72dd2d6fa1e2b7dd35c77b34315f70ee49"
+    },
+    "results/intervention/middle_arm/sqlglot-9584/candidate.patch": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9584/candidate.patch",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/intervention/middle_arm/sqlglot-9584/checkout.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9584/checkout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/intervention/middle_arm/sqlglot-9584/clone.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9584/clone.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/intervention/middle_arm/sqlglot-9584/post_test.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9584/post_test.log",
+      "sha256": "620bfbbff530abc7deb591fce238ea622412e897e4bb17b926fcb09f31255f16"
+    },
+    "results/intervention/middle_arm/sqlglot-9584/pre_test.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9584/pre_test.log",
+      "sha256": "69a85aff78a396ddec4ed27530687badec61efef6707d233918dcd2c7503a8dc"
+    },
+    "results/intervention/middle_arm/sqlglot-9584/prompt.txt": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9584/prompt.txt",
+      "sha256": "773d304d0323189621e721a0088556414bd6ca6b90147132eb3bef1c32472913"
+    },
+    "results/intervention/middle_arm/sqlglot-9584/test_patch.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9584/test_patch.log",
+      "sha256": "647e9ef1e16c4007694c925806ec939a355d4b1d82cec36f4a5d87e52c9ff540"
+    },
+    "results/intervention/middle_arm/sqlglot-9584/trajectory.jsonl": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9584/trajectory.jsonl",
+      "sha256": "27733023ea3d23b0a5958249457dd5782b599d36fe3786d8f7b0cb9cc671fc66"
+    },
+    "results/intervention/middle_arm/sqlglot-9591/candidate.patch": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9591/candidate.patch",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/intervention/middle_arm/sqlglot-9591/checkout.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9591/checkout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/intervention/middle_arm/sqlglot-9591/clone.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9591/clone.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/intervention/middle_arm/sqlglot-9591/post_test.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9591/post_test.log",
+      "sha256": "aa4f9d3d846d8945b1d1e39a04635a958050487ec8833656cb29b3d5c694d999"
+    },
+    "results/intervention/middle_arm/sqlglot-9591/pre_test.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9591/pre_test.log",
+      "sha256": "a4a11dec4ffcf8027238a5ba9c2041dc1c39dbc59372e7b437a0abb03c6757ae"
+    },
+    "results/intervention/middle_arm/sqlglot-9591/prompt.txt": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9591/prompt.txt",
+      "sha256": "ad9a3c361f952a80b1e89f535ddd95823f97663007250173aa129735154b5237"
+    },
+    "results/intervention/middle_arm/sqlglot-9591/test_patch.log": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9591/test_patch.log",
+      "sha256": "8ae5e34fa459ef76b345f09c1231440f0c6f3d7cee4cd701a8c156b8200c86fa"
+    },
+    "results/intervention/middle_arm/sqlglot-9591/trajectory.jsonl": {
+      "original": "harness_repo/runs/middle_arm/sqlglot-9591/trajectory.jsonl",
+      "sha256": "edd9c65f36283ba3f40ecb58773be450e0f218e03e990b6dde9ecdb3a7533cc8"
+    },
+    "results/intervention/middle_arm/summary.json": {
+      "original": "harness_repo/runs/middle_arm/summary.json",
+      "sha256": "b882a032960e8fa057b72c13d158858829693fdb3a81dde758a3576f00c00aee"
+    },
+    "results/kaggle-v1/middle_arm.log": {
+      "original": "middle_arm.log",
+      "sha256": "0d110c97e523394763753354c277d2897e6494510b3089536c9d518b41e9c383"
+    },
+    "results/kaggle-v1/shim9.py": {
+      "original": "shim9.py",
+      "sha256": "7d44e4ae1eb27d6c9530adf8da126d7be292a7489432a6a09f32633412d06612"
+    },
+    "results/kaggle-v1/shim_log.jsonl": {
+      "original": "shim_log.jsonl",
+      "sha256": "b416ace285d44990cbebfc1b79b954b61b9ca0a30743d3bee287b28e61155969"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+.....................................................F.................. [ 85%]
+............                                                             [100%]
+=================================== FAILURES ===================================
+____________________ TestParser.test_parser_recursion_error ____________________
+
+self = <tests.test_parser.TestParser testMethod=test_parser_recursion_error>
+
+    def test_parser_recursion_error(self):
+        sql = "SELECT\n  ABS(1)"
+        message = "Maximum recursion depth exceeded while parsing"
+        with patch.dict(Parser.FUNCTIONS, {"ABS": Mock(side_effect=RecursionError)}):
+            for parse_sql in (parse_one, transpile):
+                with self.subTest(parse_sql=parse_sql):
+                    with self.assertRaisesRegex(ParseError, message) as ctx:
+                        parse_sql(sql)
+                    self.assertEqual(ctx.exception.errors[0]["line"], 2)
+    
+>           with self.assertRaisesRegex(ParseError, message) as ctx:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: ParseError not raised
+
+tests/test_parser.py:676: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_parser.py::TestParser::test_parser_recursion_error - Assert...
+1 failed, 83 passed in 34.94s

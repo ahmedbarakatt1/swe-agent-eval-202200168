@@ -1,0 +1,14 @@
+You are fixing a bug in a Python repository checked out at runs/base_arm/sqlglot-9494/repo.
+Issue:
+DuckDB: `j ->> 'a.b'` is treated as a single key but parsed as JSONPath, so generation changes it to `j ->> '$.a.b'` and can read a different value.
+
+DuckDB treats `j ->> 'a.b'` as a single key. Parsing it as JSONPath changes the generated query to `j ->> '$.a.b'`, which can read a different value. Build one JSONPathKey for bare string keys so generation emits `'$."a.b"'`.
+
+Use DuckDB 2.0.1 literal-key semantics for bare `*` by default, while an explicit version below 2.0.1 retains wildcard semantics. Keep numeric string keys literal so writing PostgreSQL preserves key lookup on arrays. Add coverage for the extraction operators, function aliases, JSON_KEYS, wildcard versions, and numeric string keys.
+
+Validation: `make style unit` passed (1,852 tests run, 60 skipped). `runsql` equivalence checks passed for 68 DuckDB input/output pairs and 52 DuckDB-to-PostgreSQL pairs, covering objects, arrays, scalars, missing keys, JSON null, and SQL NULL. Engines: DuckDB 2.0.1 and PostgreSQL 18.6; the legacy wildcard cases were also verified on DuckDB 2.0.0.
+
+Fixes #9486
+
+Steps: explore the code, reproduce the failure, edit the source, and run the tests to confirm. Do not edit test files. Finish when the tests pass.
+The tests for this repository are run with: python -m pytest tests/dialects/test_duckdb.py -q

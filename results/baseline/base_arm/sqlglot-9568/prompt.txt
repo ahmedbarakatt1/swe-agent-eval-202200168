@@ -1,0 +1,40 @@
+You are fixing a bug in a Python repository checked out at runs/base_arm/sqlglot-9568/repo.
+Issue:
+ClickHouse: GROUP_CONCAT(DISTINCT x, sep) parses the separator as a second DISTINCT value
+
+In the ClickHouse dialect, `GROUP_CONCAT(x, ', ')` parses the second argument as the separator, but with `DISTINCT` the separator is parsed as a second value inside `Distinct`. Generating any dialect then writes it as a concatenated value and adds the target's default separator.
+
+```python
+import sqlglot
+
+for sql in ["SELECT GROUP_CONCAT(x, ', ') FROM t", "SELECT GROUP_CONCAT(DISTINCT x, ', ') FROM t"]:
+ tree = sqlglot.parse_one(sql, read="clickhouse")
+ print(repr(tree.selects[0]))
+ print(tree.sql("mysql"))
+ print(tree.sql("doris"))
+```
+
+Without DISTINCT (correct):
+
+```
+GroupConcat(this=Column(x), separator=Literal(', '))
+SELECT GROUP_CONCAT(x SEPARATOR ', ') FROM t
+SELECT GROUP_CONCAT(x, ', ') FROM t
+```
+
+With DISTINCT:
+
+```
+GroupConcat(this=Distinct(expressions=[Column(x), Literal(', ')]))
+SELECT GROUP_CONCAT(DISTINCT x, ', ' SEPARATOR ',') FROM t
+SELECT GROUP_CONCAT(DISTINCT x, ', ', ',') FROM t
+```
+
+The MySQL output concatenates each `x` with `', '` and joins with `','`; Apache Doris rejects the Doris output (`multi_distinct_group_concat requires one or two parameters`).
+
+Expected: `GroupConcat(this=Distinct(expressions=[Column(x)]), separator=Literal(', '))`, i.e. `GROUP_CONCAT(DISTINCT x SEPARATOR ', ')` for MySQL and `GROUP_CONCAT(DISTINCT x, ', ')` for Doris.
+
+Reproduced on `main` (dcbcd067c8) and v30.39.0.
+
+Steps: explore the code, reproduce the failure, edit the source, and run the tests to confirm. Do not edit test files. Finish when the tests pass.
+The tests for this repository are run with: python -m pytest tests/dialects/test_clickhouse.py -q

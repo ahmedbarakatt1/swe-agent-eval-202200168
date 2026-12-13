@@ -1,0 +1,59 @@
+You are fixing a bug in a Python repository checked out at runs/base_arm/sqlglot-9591/repo.
+Issue:
+Snowflake: `SHOW SEMANTIC VIEWS / DIMENSIONS / METRICS / FACTS` fall back to `Command`
+
+**Is your feature request related to a problem? Please describe.**
+
+The Snowflake dialect parses `DESCRIBE SEMANTIC VIEW` (#5452) and `SEMANTIC_VIEW(...)` (#5414), but the `SHOW SEMANTIC ...` commands are not in `SHOW_PARSERS`, so they fall back to `exp.Command`.
+
+```python
+import sqlglot
+
+for sql in [
+ "SHOW TABLES IN SCHEMA db.sch",
+ "DESCRIBE SEMANTIC VIEW db.sch.my_view",
+ "SHOW SEMANTIC VIEWS IN SCHEMA db.sch",
+ "SHOW TERSE SEMANTIC VIEWS LIKE '%sales%' IN DATABASE db",
+ "SHOW SEMANTIC DIMENSIONS IN db.sch.my_view",
+ "SHOW SEMANTIC METRICS IN db.sch.my_view",
+ "SHOW SEMANTIC FACTS IN db.sch.my_view",
+ "SHOW SEMANTIC DIMENSIONS IN db.sch.my_view FOR METRIC orders.total_revenue",
+]:
+ print(type(sqlglot.parse_one(sql, read="snowflake")).__name__.ljust(8), "|", sql)
+```
+
+Output on 30.39.0 (each `Command` line also logs "contains unsupported syntax. Falling back to parsing as a 'Command'."):
+
+```
+Show | SHOW TABLES IN SCHEMA db.sch
+Describe | DESCRIBE SEMANTIC VIEW db.sch.my_view
+Command | SHOW SEMANTIC VIEWS IN SCHEMA db.sch
+Command | SHOW TERSE SEMANTIC VIEWS LIKE '%sales%' IN DATABASE db
+Command | SHOW SEMANTIC DIMENSIONS IN db.sch.my_view
+Command | SHOW SEMANTIC METRICS IN db.sch.my_view
+Command | SHOW SEMANTIC FACTS IN db.sch.my_view
+Command | SHOW SEMANTIC DIMENSIONS IN db.sch.my_view FOR METRIC orders.total_revenue
+```
+
+Code that handles `exp.Show` for the other Snowflake `SHOW` commands gets no kind, scope, or `LIKE` pattern for these.
+
+**Describe the solution you'd like**
+
+Parse these as `exp.Show`, like the other Snowflake `SHOW` commands:
+
+- `SHOW [TERSE] SEMANTIC VIEWS` with `LIKE`, `IN { ACCOUNT | DATABASE [] | SCHEMA [] }`, `STARTS WITH`, and `LIMIT ... [FROM]`
+- `SHOW SEMANTIC DIMENSIONS`, `SHOW SEMANTIC METRICS`, and `SHOW SEMANTIC FACTS` with `LIKE`, `IN { <semantic_view_name> | ACCOUNT | DATABASE [] | SCHEMA [] }`, `STARTS WITH`, and `LIMIT`
+- `SHOW SEMANTIC DIMENSIONS ... IN <semantic_view_name> FOR METRIC <metric_name>`
+
+The first four have the same shape as the `SHOW` commands that are already supported. `FOR METRIC` is the only new clause.
+
+**Describe alternatives you've considered**
+
+Matching the raw text of the `exp.Command`. This works, but each caller must then parse the scope and pattern again.
+
+**Additional context**
+
+An LLM assistant helped me write this issue. The example above was run on sqlglot 30.39.0.
+
+Steps: explore the code, reproduce the failure, edit the source, and run the tests to confirm. Do not edit test files. Finish when the tests pass.
+The tests for this repository are run with: python -m pytest tests/dialects/test_snowflake.py -q

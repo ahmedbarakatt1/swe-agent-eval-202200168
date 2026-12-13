@@ -1,0 +1,149 @@
+........................................................................ [ 59%]
+......F........FF................................                        [100%]
+=================================== FAILURES ===================================
+______________________ TestSnowflake.test_show_databases _______________________
+
+self = <tests.dialects.test_snowflake.TestSnowflake testMethod=test_show_databases>
+
+    def test_show_databases(self):
+        self.validate_identity("SHOW TERSE DATABASES")
+        self.validate_identity(
+            "SHOW TERSE DATABASES HISTORY LIKE 'foo' STARTS WITH 'bla' LIMIT 5 FROM 'bob' WITH PRIVILEGES USAGE, MODIFY"
+        )
+    
+>       self.validate_identity(
+            "SHOW DATABASES LIMIT 1 ->> SELECT COUNT(*) AS c FROM $1", check_command_warning=True
+        ).assert_is(exp.Command)
+
+tests/dialects/test_snowflake.py:6042: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/dialects/test_dialect.py:59: in validate_identity
+    expression = self.parse_one(sql)
+                 ^^^^^^^^^^^^^^^^^^^
+tests/dialects/test_dialect.py:31: in parse_one
+    return parse_one(sql, read=self.dialect, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/__init__.py:163: in parse_one
+    result = dialect.parse(sql, **opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/dialects/dialect.py:1396: in parse
+    return self.parser(**opts).parse(self.tokenize(sql), sql)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:2268: in parse
+    return self._parse(
+sqlglot/parser.py:2414: in _parse
+    return self._parse_batch_statements(parse_method, sep_first_statement=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:2358: in _parse_batch_statements
+    expressions.append(parse_method(self))
+                       ^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:2538: in _parse_statement
+    stmt = self.STATEMENT_PARSERS[self._prev.token_type](self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parsers/snowflake.py:809: in <lambda>
+    TokenType.SHOW: lambda self: self._parse_show(),
+                                 ^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:10349: in _parse_show
+    return parser(self)
+           ^^^^^^^^^^^^
+sqlglot/parsers/snowflake.py:351: in _parse
+    return self._parse_show_snowflake(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parsers/snowflake.py:1325: in _parse_show_snowflake
+    limit=self._parse_limit(),
+          ^^^^^^^^^^^^^^^^^^^
+sqlglot/parsers/snowflake.py:1266: in _parse_limit
+    return super()._parse_limit(this, top=top, skip_limit_token=skip_limit_token)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:6200: in _parse_limit
+    expression = self._parse_term(parse_mod=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:6907: in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:6933: in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ^^^^^^^^^^^^^^
+sqlglot/parser.py:6959: in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:6974: in _parse_unary
+    return self._parse_type()
+           ^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:7037: in _parse_type
+    return self._parse_column()
+           ^^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:7425: in _parse_column
+    column = self._parse_column_ops(this) if this else this
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:7639: in _parse_column_ops
+    this = op(self, this, field)
+           ^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:1145: in <lambda>
+    TokenType.DARROW: lambda self, this, path: self.expression(
+sqlglot/parser.py:2332: in expression
+    instance = self.validate_expression(instance)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:2236: in validate_expression
+    self.raise_error(error_message)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqlglot.parsers.snowflake.SnowflakeParser object at 0x791fc5a431e0>
+message = "Required keyword: 'expression' missing for <class 'sqlglot.expressions.json.JSONExtractScalar'>"
+token = <Token token_type: TokenType.SENTINEL, text: SENTINEL, line: 1, col: 1, start: 0, end: 0, comments: []>
+
+    def raise_error(self, message: str, token: Token = SENTINEL_NONE) -> None:
+        error = self._make_error(message, token)
+        if self.error_level == ErrorLevel.IMMEDIATE:
+>           raise error
+E           sqlglot.errors.ParseError: Required keyword: 'expression' missing for <class 'sqlglot.expressions.json.JSONExtractScalar'>. Line 1, Col: 33.
+E             SHOW DATABASES LIMIT 1 ->> [4mSELECT[0m COUNT(*) AS c FROM $1
+
+sqlglot/parser.py:2225: ParseError
+__________ TestSnowflake.test_show_semantic_dimensions_metrics_facts ___________
+
+self = <tests.dialects.test_snowflake.TestSnowflake testMethod=test_show_semantic_dimensions_metrics_facts>
+
+    def test_show_semantic_dimensions_metrics_facts(self):
+>       self.validate_identity("SHOW SEMANTIC FACTS IN ACCOUNT").assert_is(exp.Show)
+
+tests/dialects/test_snowflake.py:6257: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Command(this=SHOW, expression=SEMANTIC FACTS IN ACCOUNT)
+type_ = <class 'sqlglot.expressions.ddl.Show'>
+
+    def assert_is(self, type_: Type[E]) -> E:
+        if not isinstance(self, type_):
+>           raise AssertionError(f"{self} is not {type_}.")
+E           AssertionError: SHOW SEMANTIC FACTS IN ACCOUNT is not <class 'sqlglot.expressions.ddl.Show'>.
+
+sqlglot/expressions/core.py:1311: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  sqlglot:parser.py:2429 'SHOW SEMANTIC FACTS IN ACCOUNT' contains unsupported syntax. Falling back to parsing as a 'Command'.
+____________________ TestSnowflake.test_show_semantic_views ____________________
+
+self = <tests.dialects.test_snowflake.TestSnowflake testMethod=test_show_semantic_views>
+
+    def test_show_semantic_views(self):
+>       self.validate_identity("SHOW SEMANTIC VIEWS IN APPLICATION app").assert_is(exp.Show)
+
+tests/dialects/test_snowflake.py:6243: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Command(this=SHOW, expression=SEMANTIC VIEWS IN APPLICATION app)
+type_ = <class 'sqlglot.expressions.ddl.Show'>
+
+    def assert_is(self, type_: Type[E]) -> E:
+        if not isinstance(self, type_):
+>           raise AssertionError(f"{self} is not {type_}.")
+E           AssertionError: SHOW SEMANTIC VIEWS IN APPLICATION app is not <class 'sqlglot.expressions.ddl.Show'>.
+
+sqlglot/expressions/core.py:1311: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  sqlglot:parser.py:2429 'SHOW SEMANTIC VIEWS IN APPLICATION app' contains unsupported syntax. Falling back to parsing as a 'Command'.
+=========================== short test summary info ============================
+FAILED tests/dialects/test_snowflake.py::TestSnowflake::test_show_databases
+FAILED tests/dialects/test_snowflake.py::TestSnowflake::test_show_semantic_dimensions_metrics_facts
+FAILED tests/dialects/test_snowflake.py::TestSnowflake::test_show_semantic_views
+3 failed, 118 passed in 3.49s

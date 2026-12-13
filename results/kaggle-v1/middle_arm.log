@@ -1,0 +1,5 @@
+[harness] sqlglot-9494 -> runs/middle_arm/sqlglot-9494/repo
+[harness] sqlglot-9591 -> runs/middle_arm/sqlglot-9591/repo
+[harness] sqlglot-9568 -> runs/middle_arm/sqlglot-9568/repo
+[harness] sqlglot-9584 -> runs/middle_arm/sqlglot-9584/repo
+[harness] 0/4 resolved -> runs/middle_arm/summary.json
