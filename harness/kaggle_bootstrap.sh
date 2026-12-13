@@ -26,7 +26,8 @@ echo "[bootstrap] openhands CLI (python 3.12 via uv)"
 if ! command -v openhands >/dev/null; then
   curl -fsSL https://astral.sh/uv/install.sh | sh
   export PATH="$HOME/.local/bin:$PATH"
-  uv tool install openhands --python 3.12
+  # the published CLI imports authlib without declaring it, so pull it in explicitly
+  uv tool install openhands --python 3.12 --with authlib
   export PATH="$HOME/.local/bin:$PATH"
 fi
 openhands --version || true
