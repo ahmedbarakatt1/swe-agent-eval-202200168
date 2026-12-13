@@ -63,3 +63,38 @@ prose; the single-shot path always reaches a diff but cannot always apply it, an
 it the change is usually wrong. That is the honest headline: for a 14B local model on this
 hardware, patch *generation* is not the bottleneck in the single-shot path - patch *correctness*
 is; in the tool-calling path the bottleneck is the tool-use loop itself.
+
+## Table 1b - Single-shot scaffold, strict output contract
+
+Same instances and model; the prompt now demands exactly one diff block, hunk headers of the form
+`@@ -a,b +c,d @@`, context lines copied verbatim, no index lines and no prose.
+
+| Instance | Status | pre_test_exit | diff_bytes | patch_bytes | post_test_exit | Apply method | resolved |
+|---|---|---|---|---|---|---|---|
+| sqlglot-9494 | ok | 1 | 1171 | 1171 | 1 | git apply | no |
+| sqlglot-9591 | patch_apply_failed | 1 | 490 | - | - | - | no |
+| sqlglot-9568 | patch_apply_failed | 1 | 516 | - | - | - | no |
+| sqlglot-9584 | ok | 1 | 580 | 580 | 2 | fuzz | no |
+
+Effect of the contract: the applied rate is unchanged (2/4 both times) and the malformed rate is
+unchanged (2/4 both times). What changed is patch quality on the instance that applied cleanly -
+9494's diff grew from 506 to 1171 bytes and now needs no fuzz, though the fix is still wrong
+(post-test 1). 9591's diff shrank to 490 bytes, which reads as truncation rather than malformation.
+
+## Totals across all single-shot episodes
+
+10 episodes over the 4 instances (baseline run, second sample of the two malformed instances,
+strict-contract run):
+
+| Stage | Count |
+|---|---|
+| Pre-test failure reproduced | 10/10 |
+| Unified diff generated | 10/10 |
+| Diff applied to the working tree | 4/10 |
+| Instance resolved (post-test passes) | 0/10 |
+
+## Totals across tool-calling episodes
+
+4 episodes: 0/4 resolved, 0 patch bytes recorded. Three episodes ended at the first prose turn;
+one (9584) reached 25 agent turns, ran the test command and called the finish tool claiming success,
+but was cancelled before the post-test, so it has no outcome.
