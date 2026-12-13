@@ -1,0 +1,29 @@
+diff --git a/tests/test_parser.py b/tests/test_parser.py
+index 63e7be11d7..6076166b14 100644
+--- a/tests/test_parser.py
++++ b/tests/test_parser.py
+@@ -113,6 +113,9 @@ def test_parse_into(self):
+         )
+ 
+         self.assertIsInstance(parse_one("foo INT NOT NULL", into=exp.ColumnDef), exp.ColumnDef)
++        self.assertEqual(
++            parse_one("foo", into=(exp.From, exp.Identifier)), exp.to_identifier("foo")
++        )
+ 
+     def test_parse_into_error(self):
+         expected_message = (
+@@ -670,11 +673,11 @@ def test_parser_recursion_error(self):
+                         parse_sql(sql)
+                     self.assertEqual(ctx.exception.errors[0]["line"], 2)
+ 
+-            with self.assertRaises(ParseError) as ctx:
+-                parse_one(sql, into=exp.Select, error_level=ErrorLevel.IGNORE)
++            with self.assertRaisesRegex(ParseError, message) as ctx:
++                parse_one("ABS(1)", into=(exp.Expr, exp.Identifier), error_level=ErrorLevel.IGNORE)
+             error = ctx.exception.errors[0]
+             self.assertEqual(error["description"], message)
+-            self.assertEqual(error["into_expression"], exp.Select)
++            self.assertEqual(error["into_expression"], exp.Expr)
+ 
+     def test_space(self):
+         self.assertEqual(
