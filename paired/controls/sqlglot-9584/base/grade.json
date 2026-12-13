@@ -1,0 +1,13 @@
+{
+  "control": true,
+  "resolved": false,
+  "candidate_bytes": 0,
+  "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "command": "python -m pytest -q -rA --color=no --tb=short tests/test_parser.py",
+  "test_sha256": "c7e552df5458328d0aed0be273cde9c86f2cefa64e5742076c0ac30e9582c5b0",
+  "exit": 1,
+  "import_exit": 0,
+  "seconds": 65.26599999999598,
+  "tests_sha256": "069796439e27357fe0ba6d15ee95a7d52cf1bac0e808cb5a409e3a3be75e5001",
+  "status": "empty patch; tested base"
+}

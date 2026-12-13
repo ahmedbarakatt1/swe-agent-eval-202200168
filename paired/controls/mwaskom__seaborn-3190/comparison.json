@@ -1,0 +1,28 @@
+{
+  "accepted": true,
+  "status": "verified",
+  "base_rc": 1,
+  "known_rc": 0,
+  "targets_base": {
+    "FAILED": 1
+  },
+  "targets_known": {
+    "PASSED": 1
+  },
+  "guards_base": {
+    "PASSED": 84
+  },
+  "guards_known": {
+    "PASSED": 84
+  },
+  "witnessed": {
+    "tests/_core/test_scales.py::TestContinuous::test_interval_with_bools": "FAILED"
+  },
+  "missing_at_base": [],
+  "unresolved": [],
+  "unstable_guards": [],
+  "instance": "mwaskom__seaborn-3190",
+  "parser": "parse_log_seaborn",
+  "swebench": "5.0.2",
+  "control": true
+}

@@ -1,0 +1,13 @@
+{
+  "control": true,
+  "resolved": false,
+  "candidate_bytes": 0,
+  "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "command": "python -m pytest -q -rA --color=no --tb=short tests/dialects/test_clickhouse.py",
+  "test_sha256": "f21805603701004dcb73e048054643d8358a1e01b9f632e9ee695b35d29293f8",
+  "exit": 1,
+  "import_exit": 0,
+  "seconds": 5.39100000000326,
+  "tests_sha256": "753ede6f0a2958df537283f47b52f929279b80543e0c7893bc170dd6ca23f640",
+  "status": "empty patch; tested base"
+}

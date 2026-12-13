@@ -1,0 +1,13 @@
+{
+  "control": true,
+  "resolved": false,
+  "candidate_bytes": 1888,
+  "patch_sha256": "63705f8181c2cf0c0919a5ee13cc3106ea882998dde4c29307b5ea226ef3b695",
+  "command": "python -m pytest -q -rA --color=no --tb=short tests/dialects/test_duckdb.py",
+  "test_sha256": "68599a0fc9303911efad9305703fb8927cd236ae1a47221898a7561ccab4ffde",
+  "exit": 0,
+  "import_exit": 0,
+  "seconds": 5.5,
+  "tests_sha256": "b673bdcd2f39383227891b01b2ed01851cab6f86e3679a0931f5afda5bcf0059",
+  "status": "tested"
+}

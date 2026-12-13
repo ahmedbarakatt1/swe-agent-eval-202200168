@@ -1,0 +1,26 @@
+{
+  "accepted": false,
+  "status": "review_required",
+  "base_rc": 1,
+  "known_rc": 0,
+  "targets_base": {
+    "ERROR": 1
+  },
+  "targets_known": {
+    "PASSED": 1
+  },
+  "guards_base": {
+    "PASSED": 152
+  },
+  "guards_known": {
+    "PASSED": 152
+  },
+  "witnessed": {},
+  "missing_at_base": [],
+  "unresolved": [],
+  "unstable_guards": [],
+  "instance": "sympy__sympy-21171",
+  "parser": "parse_log_sympy",
+  "swebench": "5.0.2",
+  "control": true
+}

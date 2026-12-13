@@ -1,0 +1,13 @@
+{
+  "control": true,
+  "resolved": false,
+  "candidate_bytes": 0,
+  "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "command": "python -m pytest -q -rA --color=no --tb=short tests/dialects/test_snowflake.py",
+  "test_sha256": "dfa199bca1e686e696a4c15c94ecfe3460fad10491e43dabf6e89ee660238c98",
+  "exit": 1,
+  "import_exit": 0,
+  "seconds": 8.26600000000326,
+  "tests_sha256": "1391791f3ea0cffaca276bf9f0264d9193a29434e03839a7e26615e5285f9ab1",
+  "status": "empty patch; tested base"
+}

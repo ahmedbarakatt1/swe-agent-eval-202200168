@@ -1,0 +1,29 @@
+{
+  "accepted": true,
+  "status": "verified",
+  "base_rc": 1,
+  "known_rc": 0,
+  "targets_base": {
+    "FAILED": 2
+  },
+  "targets_known": {
+    "PASSED": 2
+  },
+  "guards_base": {
+    "PASSED": 80
+  },
+  "guards_known": {
+    "PASSED": 80
+  },
+  "witnessed": {
+    "tests/test_ext_napoleon_docstring.py::test_napoleon_and_autodoc_typehints_description_all": "FAILED",
+    "tests/test_ext_napoleon_docstring.py::test_napoleon_and_autodoc_typehints_description_documented_params": "FAILED"
+  },
+  "missing_at_base": [],
+  "unresolved": [],
+  "unstable_guards": [],
+  "instance": "sphinx-doc__sphinx-10451",
+  "parser": "parse_log_sphinx",
+  "swebench": "5.0.2",
+  "control": true
+}
