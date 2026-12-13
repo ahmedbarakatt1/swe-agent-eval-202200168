@@ -30,6 +30,9 @@ services:
     #           count: 1
     #           capabilities: [gpu]
 
+  # LiteLLM requires a master key: ghcr.io/berriai/litellm:main-latest refuses to start when
+  # LITELLM_MASTER_KEY is unset (it asks for LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY
+  # instead). The value below is a local-only placeholder shared with the openhands service.
   litellm:
     image: ghcr.io/berriai/litellm:main-latest
     command: ["--model", "openai/qwen2.5-coder:14b", "--api_base", "http://ollama:11434/v1"]
@@ -37,6 +40,7 @@ services:
       - "4000:4000"
     environment:
       - OPENAI_API_KEY=ollama
+      - LITELLM_MASTER_KEY=sk-local
     depends_on:
       - ollama
 
@@ -56,7 +60,7 @@ services:
     environment:
       - LLM_MODEL=openai/qwen2.5-coder:14b
       - LLM_BASE_URL=http://litellm:4000/v1
-      - LLM_API_KEY=ollama
+      - LLM_API_KEY=sk-local
       - SANDBOX_RUNTIME_CONTAINER_IMAGE=docker.all-hands.dev/all-hands-ai/runtime:0.20-nikolaik
       - LOG_ALL_EVENTS=true
     volumes:
