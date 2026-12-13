@@ -1,0 +1,5 @@
+You are fixing a bug in a Python repository checked out at runs/batch/sqlglot-9568/repo.
+Issue:
+ClickHouse: GROUP_CONCAT(DISTINCT x, sep) parses the separator as a second DISTINCT value
+
+In the ClickHouse dialect, `GROUP_CONCAT(x, ', ')` parses the second argument as the separator, but with `DISTINCT` the separator is parsed as a second value inside `Distinct`. Generating any dialect then writes i

@@ -1,0 +1,37 @@
+diff --git a/sqlglot/parsers/snowflake.py b/sqlglot/parsers/snowflake.py
+index 0a1b2c3..4d5e6f7 100644
+--- a/sqlglot/parsers/snowflake.py
++++ b/sqlglot/parsers/snowflake.py
+@@ -123,6 +123,12 @@ def _build_approx_top_k(args: list) -> exp.ApproxTopK:
+     return exp.ApproxTopK.from_arg_list(args)
+ 
+ 
++def _build_show_semantic(args: list) -> exp.Show:
++    kind = seq_get(args, 0).name.upper()
++    return exp.Show(
++        this=exp.Literal.string(kind),
++        expression=seq_get(args, 1),
++    )
++
+ 
+ def _build_to_number(args: list, safe: bool = False) -> exp.ToNumber:
+     second_arg = seq_get(args, 1)
+@@ -1000,6 +1006,10 @@ class SnowflakeParser(parser.Parser):
+         self.add_keyword("TERSE", TokenType.TERSE)
+         self.add_keyword("UNPIVOT", TokenType.UNPIVOT)
+         self.add_keyword("ANY", TokenType.ANY)
++        self.add_keyword("SEMANTIC", TokenType.SEMANTIC)
++        self.add_keyword("DIMENSIONS", TokenType.DIMENSIONS)
++        self.add_keyword("METRICS", TokenType.METRICS)
++        self.add_keyword("FACTS", TokenType.FACTS)
+ 
+         self.set_function_parser("APPROX_TOP_K", _build_approx_top_k)
+         self.set_function_parser("TO_NUMBER", _build_to_number)
+@@ -1010,6 +1020,7 @@ class SnowflakeParser(parser.Parser):
+         self.set_function_parser("TO_TIMESTAMP_TZ", _build_datetime("TO_TIMESTAMP_TZ", exp.DType.TIMESTAMPTZ))
+         self.set_function_parser("TO_DATE", _build_datetime("TO_DATE", exp.DType.DATE))
+         self.set_function_parser("TO_TIME", _build_datetime("TO_TIME", exp.DType.TIME))
++        self.set_function_parser("SHOW SEMANTIC", _build_show_semantic)
+ 
+         self.set_expression_parser("BITAND", _build_bitwise(exp.BitwiseAnd, "BITAND"))
+         self.set_expression_parser("BITOR", _build_bitwise(exp.BitwiseOr, "BITOR"))

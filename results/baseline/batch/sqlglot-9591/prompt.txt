@@ -1,0 +1,7 @@
+You are fixing a bug in a Python repository checked out at runs/batch/sqlglot-9591/repo.
+Issue:
+Snowflake: `SHOW SEMANTIC VIEWS / DIMENSIONS / METRICS / FACTS` fall back to `Command`
+
+**Is your feature request related to a problem? Please describe.**
+
+The Snowflake dialect parses `DESCRIBE SEMANTIC VIEW` (#5452) and `SEMANTIC_VIEW(...)` (#5414), but the `SHOW SEMANTIC ...` commands are not in `SHO

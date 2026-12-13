@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parsers/clickhouse.py b/sqlglot/parsers/clickhouse.py
+index 0000000..0000000 100644
+--- a/sqlglot/parsers/clickhouse.py
++++ b/sqlglot/parsers/clickhouse.py
+@@ -100,6 +100,10 @@ def _build_group_concat(args: list) -> exp.GroupConcat:
+     if len(args) == 2:
+         return exp.GroupConcat(this=args[0], separator=args[1])
+ 
++    if len(args) == 3 and isinstance(args[1], exp.Distinct):
++        return exp.GroupConcat(this=args[1], separator=args[2])
++
+     return exp.GroupConcat(this=args[0])

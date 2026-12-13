@@ -1,0 +1,6 @@
+oupConcat(', ')(part_name) FROM t
+E   ?                    ------
+E   + SELECT groupConcat(part_name) FROM t
+=========================== short test summary info ============================
+FAILED tests/dialects/test_clickhouse.py::TestClickhouse::test_groupconcat - ...
+1 failed, 47 passed in 1.60s

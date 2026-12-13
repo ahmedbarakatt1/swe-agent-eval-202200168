@@ -1,0 +1,15 @@
+diff --git a/sqlglot/parsers/snowflake.py b/sqlglot/parsers/snowflake.py
+index 0000000..0000000 100644
+--- a/sqlglot/parsers/snowflake.py
++++ b/sqlglot/parsers/snowflake.py
+@@ -0,0 +1,10 @@
++from sqlglot import exp
++from sqlglot.dialects.dialect import Dialect
++
++def _build_show_semantic(args: list, dialect: Dialect) -> exp.Show:
++    return exp.Show(
++        this=seq_get(args, 0),
++        kind=seq_get(args, 1),
++        scope=seq_get(args, 2),
++        like=seq_get(args, 3),
++    )

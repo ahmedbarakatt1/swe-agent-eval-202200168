@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 1234567..89abcde 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -1234,6 +1234,7 @@ class Parser:
+                 self._parse_expression()
+             except RecursionError:
+                 if self.error_level == ErrorLevel.IGNORE:
++                    raise ParseError("Maximum recursion depth exceeded while parsing", line=self.line)
+                 else:
+                     self.errors.append(ParseError("Maximum recursion depth exceeded while parsing", line=self.line))
+                     return None

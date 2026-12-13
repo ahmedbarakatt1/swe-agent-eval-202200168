@@ -1,0 +1,41 @@
+diff --git a/sqlglot/parsers/snowflake.py b/sqlglot/parsers/snowflake.py
+index 0a1b2c3..4d5e6f7 100644
+--- a/sqlglot/parsers/snowflake.py
++++ b/sqlglot/parsers/snowflake.py
+@@ -123,6 +123,12 @@ def _build_approx_top_k(args: list) -> exp.ApproxTopK:
+     return exp.ApproxTopK.from_arg_list(args)
+ 
+ 
++def _build_show_semantic(args: list) -> exp.Show:
++    kind = seq_get(args, 0).name.upper()
++    return exp.Show(
++        this=exp.Literal.string(kind),
++        expression=seq_get(args, 1),
++    )
++
+ 
+ def _build_to_number(args: list, safe: bool = False) -> exp.ToNumber:
+     second_arg = seq_get(args, 1)
+@@ -1000,6 +1006,10 @@ class SnowflakeParser(parser.Parser):
+         self.add_keyword("SHOW", TokenType.SHOW)
+         self.add_keyword("TERSE", TokenType.TERSE)
+ 
++        self.add_keyword("SEMANTIC", TokenType.SEMANTIC)
++        self.add_keyword("VIEWS", TokenType.VIEWS)
++        self.add_keyword("DIMENSIONS", TokenType.DIMENSIONS)
++        self.add_keyword("METRICS", TokenType.METRICS)
++        self.add_keyword("FACTS", TokenType.FACTS)
+ 
+         self.add_keyword("FOR", TokenType.FOR)
+         self.add_keyword("METRIC", TokenType.METRIC)
+@@ -1050,6 +1060,10 @@ class SnowflakeParser(parser.Parser):
+         self.add_function("TO_TIMESTAMP_NTZ", _build_datetime("TO_TIMESTAMP_NTZ", exp.DType.TIMESTAMPNTZ))
+         self.add_function("TO_TIMESTAMP_TZ", _build_datetime("TO_TIMESTAMP_TZ", exp.DType.TIMESTAMPTZ))
+ 
++        self.add_function("SHOW SEMANTIC VIEWS", _build_show_semantic)
++        self.add_function("SHOW SEMANTIC DIMENSIONS", _build_show_semantic)
++        self.add_function("SHOW SEMANTIC METRICS", _build_show_semantic)
++        self.add_function("SHOW SEMANTIC FACTS", _build_show_semantic)
+ 
+         self.add_function("TO_NUMBER", _build_to_number)
+         self.add_function("TO_BINARY", _build_to_number)

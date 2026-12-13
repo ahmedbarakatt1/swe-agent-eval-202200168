@@ -1,0 +1,23 @@
+diff --git a/sqlglot/dialects/duckdb.py b/sqlglot/dialects/duckdb.py
+index 0000000..0000000 100644
+--- a/sqlglot/dialects/duckdb.py
++++ b/sqlglot/dialects/duckdb.py
+@@ -100,6 +100,7 @@ class DuckDB(Dialect):
+     NUMBERS_CAN_BE_UNDERSCORE_SEPARATED = True
+     UUID_IS_STRING_TYPE = False
+     USING_COLUMN_ORDER = UsingColumnOrder.IN_PLACE
++    JSON_PATH_LITERAL_KEYS = True
+     REGEXP_EXTRACT_NO_MATCH_RETURNS_NULL = False
+     REGEXP_EXTRACT_MISSING_GROUP_RETURNS_EMPTY = True
+     INT_LITERAL_TYPES = (
+@@ -200,6 +201,10 @@ class DuckDB(Dialect):
+         return super().column_alias_precedence(clause, expression)
+ 
+     def to_json_path(self, path: exp.Expr | None) -> exp.Expr | None:
++        if self.JSON_PATH_LITERAL_KEYS and isinstance(path, exp.Literal):
++            path_text = path.name
++            if "." in path_text or "[" in path_text or "*" in path_text:
++                return exp.Literal.string(f'"{path_text}"')
+         if isinstance(path, exp.Literal):
+             # DuckDB also supports the JSON pointer syntax, where every path starts with a `/`.
+             # Additionally, it allows accessing the back of lists using the `[#-i]` syntax.

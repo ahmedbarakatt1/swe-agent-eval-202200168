@@ -1,0 +1,8 @@
+ionError
+------------------------------ Captured log call -------------------------------
+WARNING  sqlglot:parser.py:2429 'SHOW SEMANTIC VIEWS IN APPLICATION app' contains unsupported syntax. Falling back to parsing as a 'Command'.
+=========================== short test summary info ============================
+FAILED tests/dialects/test_snowflake.py::TestSnowflake::test_show_databases
+FAILED tests/dialects/test_snowflake.py::TestSnowflake::test_show_semantic_dimensions_metrics_facts
+FAILED tests/dialects/test_snowflake.py::TestSnowflake::test_show_semantic_views
+3 failed, 118 passed in 3.55s

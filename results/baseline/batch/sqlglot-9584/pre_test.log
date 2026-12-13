@@ -1,0 +1,7 @@
+^^^^^^^^^^^^^^^
+E           AssertionError: ParseError not raised
+
+tests/test_parser.py:676: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_parser.py::TestParser::test_parser_recursion_error - Assert...
+1 failed, 83 passed in 35.67s

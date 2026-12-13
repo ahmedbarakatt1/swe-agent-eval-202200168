@@ -1,0 +1,11 @@
+ickhouse.py:2342: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/dialects/test_dialect.py:64: in validate_identity
+    self.assertEqual(
+E   AssertionError: "SELECT groupConcat(', ')(part_name) FROM t" != 'SELECT groupConcat(part_name) FROM t'
+E   - SELECT groupConcat(', ')(part_name) FROM t
+E   ?                    ------
+E   + SELECT groupConcat(part_name) FROM t
+=========================== short test summary info ============================
+FAILED tests/dialects/test_clickhouse.py::TestClickhouse::test_groupconcat - ...
+1 failed, 47 passed in 0.88s

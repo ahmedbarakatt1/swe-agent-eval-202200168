@@ -1,0 +1,5 @@
+============
+FAILED tests/dialects/test_snowflake.py::TestSnowflake::test_show_databases
+FAILED tests/dialects/test_snowflake.py::TestSnowflake::test_show_semantic_dimensions_metrics_facts
+FAILED tests/dialects/test_snowflake.py::TestSnowflake::test_show_semantic_views
+3 failed, 118 passed in 4.29s

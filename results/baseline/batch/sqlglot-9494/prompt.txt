@@ -1,0 +1,5 @@
+You are fixing a bug in a Python repository checked out at runs/batch/sqlglot-9494/repo.
+Issue:
+DuckDB: `j ->> 'a.b'` is treated as a single key but parsed as JSONPath, so generation changes it to `j ->> '$.a.b'` and can read a different value.
+
+DuckDB treats `j ->> 'a.b'` as a single key. Parsing it as JSONPath changes the generated query to `j ->> '$.a.b'`, which can read a different value. Buil

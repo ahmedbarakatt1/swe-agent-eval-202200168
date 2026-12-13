@@ -1,0 +1,11 @@
+rtEqual(
+E   AssertionError: "SELECT j -> '$*' FROM t" != "SELECT j -> '$.*' FROM t"
+E   - SELECT j -> '$*' FROM t
+E   + SELECT j -> '$.*' FROM t
+E   ?               +
+=========================== short test summary info ============================
+FAILED tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb - AssertionErro...
+FAILED tests/dialects/test_duckdb.py::TestDuckDB::test_json_path_bare_keys - ...
+FAILED tests/dialects/test_duckdb.py::TestDuckDB::test_json_path_numeric_keys
+FAILED tests/dialects/test_duckdb.py::TestDuckDB::test_json_path_wildcard_version
+4 failed, 80 passed in 1.29s

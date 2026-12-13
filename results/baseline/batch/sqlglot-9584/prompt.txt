@@ -1,0 +1,7 @@
+You are fixing a bug in a Python repository checked out at runs/batch/sqlglot-9584/repo.
+Issue:
+With multiple `into` targets and ErrorLevel.IGNORE, parse_one could treat recursion exhaustion as a target mismatch and return a bare identifier, silently dropping the rest of the SQL.
+
+Fixes #9564.
+
+With multiple `into` targets and `ErrorLevel.IGNORE`, `parse_one` could treat recursion exhaustion as a 
