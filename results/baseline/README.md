@@ -1,17 +1,15 @@
-# Baseline runs
+# results/baseline - the no-middleware condition
 
-One directory per run id, written by `harness/run_eval.py`:
+This directory is the before side of the Part 3 ablation: OpenHands talking straight to Ollama at
+`http://127.0.0.1:11434/v1`, with no proxy in the path.
 
-```
-baseline/<run-id>/
-  summary.json              one row per task: pre/post test exit codes, patch size, files changed, resolved, timings
-  <task-id>/
-    prompt.txt              the exact task prompt handed to the agent
-    clone.log, checkout.log
-    pre_test.log            test run before the agent touched anything (must fail)
-    trajectory.jsonl        raw OpenHands --headless --json event stream
-    candidate.patch         git diff produced by the agent
-    post_test.log           test run after the patch
-```
+Run: `base_arm`, four sqlglot instances, `qwen2.5-coder:14b`, agent timeout 420 s, temperature 0.
 
-Nothing in this directory is hand-written: every file is produced by a run.
+Numbers (see `report/ablation_results.md` for the table and `analysis/metrics.csv` for the row set):
+0/4 applied, 0/4 resolved, mean agent time 11.8 s, and no action event in any trajectory - the CLI
+ends the conversation at the model's first reply because that reply carries no `tool_calls`.
+
+Raw artifacts live in the saved Kaggle version output, because a notebook cannot write into this
+repository: https://www.kaggle.com/code/ahmadbarkat/notebook9129fe4f51 -> Version 1 -> Output ->
+`harness_repo/runs/base_arm/<instance>/` (summary.json, candidate.patch, trajectory.jsonl,
+pre_test.log, post_test.log). Copy them into this directory to make the repository self-contained.
