@@ -15,11 +15,11 @@ This is the exact code that produced the shim_log.jsonl lines quoted in the repo
 single file (shim6.py) inside the Kaggle session; only the import path changed here.
 """
 
-import json, re, uuid, time
+import json, os, re, uuid, time
 from fastapi import FastAPI, Request
 import httpx
 app = FastAPI()
-LOG = '/kaggle/working/shim_log.jsonl'
+LOG = os.environ.get('SHIM_LOG', '/kaggle/working/shim_log.jsonl')
 OLLAMA = 'http://127.0.0.1:11434/v1/chat/completions'
 CONTRACT = ' Reply with exactly one JSON object {"name": "<tool>", "arguments": {<args>}} and nothing else.'
 
@@ -57,6 +57,20 @@ async def handle(req):
     body = await req.json()
     rec = {'n_tools': len(body.get('tools') or []), 'n_msgs': len(body.get('messages') or []),
            'mt': repr(body.get('max_tokens'))[:20]}
+    raw_model = body.get('model')
+    rec['model_in'] = raw_model
+    if isinstance(raw_model, str):
+        for prefix in ('openai/', 'litellm_proxy/', 'ollama/'):
+            if raw_model.startswith(prefix):
+                raw_model = raw_model[len(prefix):]
+        body['model'] = raw_model
+    rec['model_out'] = body.get('model')
+    # Ollama rejects unknown request fields on models that have no thinking mode
+    # ("does not support thinking"), so drop anything the upstream model cannot honour.
+    dropped = [k for k in list(body) if 'think' in k.lower() or 'reason' in k.lower()]
+    for k in dropped:
+        body.pop(k, None)
+    rec['dropped'] = dropped
     log(dict(rec, phase='recv'))
     try:
         for m in body.get('messages') or []:
@@ -72,13 +86,23 @@ async def handle(req):
     except Exception as e:
         body['max_tokens'] = 2048
         rec['mt_err'] = repr(e)[:100]
+    t0 = time.time()
     async with httpx.AsyncClient(timeout=900) as c:
         r = await c.post(OLLAMA, json=body, headers={'Authorization': 'Bearer ollama'})
+    rec['latency_s'] = round(time.time() - t0, 2)
+    rec['http_status'] = r.status_code
+    if r.status_code != 200:
+        rec['err_body'] = r.text[:300]
     try: resp = r.json()
     except Exception:
         rec['ollama_nonjson'] = r.text[:200]
         log(dict(rec, phase='bad'))
         return {'error': 'non-json'}
+    usage = resp.get('usage') or {}
+    rec['prompt_tokens'] = usage.get('prompt_tokens') or resp.get('prompt_eval_count')
+    rec['completion_tokens'] = usage.get('completion_tokens') or resp.get('eval_count')
+    rec['total_tokens'] = usage.get('total_tokens') or (
+        (rec['prompt_tokens'] or 0) + (rec['completion_tokens'] or 0) or None)
     ch = resp.get('choices') or []
     if ch:
         msg = ch[0].get('message') or {}
