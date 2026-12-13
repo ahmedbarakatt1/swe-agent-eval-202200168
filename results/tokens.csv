@@ -1,0 +1,2 @@
+arm,requests,requests_with_usage,prompt_tokens,completion_tokens,total_tokens,mean_prompt_per_request,mean_completion_per_request
+middle_arm,71,71,1848295,6383,1854678,26032.3,89.9
