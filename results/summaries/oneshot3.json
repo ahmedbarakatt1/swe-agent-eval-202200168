@@ -1,0 +1,30 @@
+{
+ "run_id": "oneshot3",
+ "model": "qwen2.5-coder:14b",
+ "scaffold": "oneshot",
+ "tasks": 1,
+ "resolved": 0,
+ "results": [
+  {
+   "instance_id": "sqlglot-9494",
+   "repo": "https://github.com/tobymao/sqlglot",
+   "base_commit": "dd9fd6c76ef1536c413656d2fc6c70eee71bbbc5",
+   "test_command": "python -m pytest tests/dialects/test_duckdb.py -q",
+   "model": "qwen2.5-coder:14b",
+   "scaffold": "oneshot",
+   "clone_seconds": 17.7,
+   "test_patch_applied": true,
+   "pre_test_exit": 1,
+   "pre_test_seconds": 3.3,
+   "llm_seconds": 17.6,
+   "finish_reason": "stop",
+   "response_bytes": 517,
+   "response_head": "```diff\ndiff --git a/sqlglot/dialects/duckdb.py b/sqlglot/dialects/duckdb.py\nindex 0a1b2c3..4d5e6f7 100644\n--- a/sqlglot/dialects/duckdb.py\n+++ b/sqlglot/dialects/duckdb.py\n@@ -100,6 +100,10 @@ class DuckDB(Dialect):\n         return super().to_json_path(path)\n \n     UNESCAPED_SEQUENCES = {\"\\\\a\": \"a\", \"\\\\v\": \"v\"}\n+\n+    def json_path_key(self, key: str) -> str:\n+        if key.startswith(\"$\") or ke",
+   "diff_bytes": 506,
+   "apply_3way": false,
+   "status": "patch_apply_failed",
+   "error": "error: patch failed: sqlglot/dialects/duckdb.py:100\nerror: sqlglot/dialects/duckdb.py: patch does not apply\n",
+   "error_3way": "error: repository lacks the necessary blob to perform 3-way merge.\nFalling back to direct application...\nerror: patch failed: sqlglot/dialects/duckdb.py:100\nerror: sqlglot/dialects/duckdb.py: patch does not apply\n"
+  }
+ ]
+}
