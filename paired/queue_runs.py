@@ -22,7 +22,9 @@ def admission(ctx):
 
 def main(phase):
     rows=lab.inventory();plan=lab.plan(rows)
-    if phase=='intervention' and not (ROOT/'decision.json').is_file():raise RuntimeError('Missing baseline decision')
+    if phase=='intervention':
+        from decision import verify
+        print('Checked decision SHA-256',verify(),flush=True)
     for n,(key,ctx) in enumerate(plan,1):
         dest=ROOT/'results'/phase/str(ctx)/key
         if (dest/'complete.json').exists():continue
