@@ -1,0 +1,57 @@
+{
+  "track": "live_repo",
+  "repo": "https://github.com/tobymao/sqlglot",
+  "default_branch": "main",
+  "stars_checked": 9862,
+  "language": "Python",
+  "license": "MIT",
+  "runtime_dependencies": [],
+  "test_framework": "pytest",
+  "notes": "Pure-Python SQL parser/transpiler. No runtime deps, per-dialect test files run in seconds. Four bug-fix PRs merged Nov-Dec 2026, each with a regression test in the same commit.",
+  "tasks": [
+    {
+      "id": "sqlglot-9591",
+      "pr": 9591,
+      "pr_url": "https://github.com/tobymao/sqlglot/pull/9591",
+      "title": "fix(snowflake): parse SHOW SEMANTIC commands",
+      "merged_at": "2026-12-10T15:53:38Z",
+      "merge_commit": "5b6a73d9c0ff",
+      "base_commit": "e56e68afc9ea2277a43e6a00f3810be4d70183eb",
+      "changed_files": ["sqlglot/expressions/ddl.py", "sqlglot/generators/snowflake.py", "sqlglot/parsers/snowflake.py", "tests/dialects/test_snowflake.py"],
+      "test_command": "python -m pytest tests/dialects/test_snowflake.py -q"
+    },
+    {
+      "id": "sqlglot-9568",
+      "pr": 9568,
+      "pr_url": "https://github.com/tobymao/sqlglot/pull/9568",
+      "title": "fix(clickhouse): parse GROUP_CONCAT separator argument",
+      "merged_at": "2026-12-09T14:50:30Z",
+      "merge_commit": "fe8104952853",
+      "base_commit": "336130bcd97d401b67010eb05f98f1a8fb0bd1a1",
+      "changed_files": ["sqlglot/parsers/clickhouse.py", "tests/dialects/test_clickhouse.py"],
+      "test_command": "python -m pytest tests/dialects/test_clickhouse.py -q"
+    },
+    {
+      "id": "sqlglot-9584",
+      "pr": 9584,
+      "pr_url": "https://github.com/tobymao/sqlglot/pull/9584",
+      "title": "fix(parser): stop target fallback on recursion exhaustion",
+      "merged_at": "2026-12-10T10:49:20Z",
+      "merge_commit": "e2572202880c",
+      "base_commit": "31d74693135bee05f66b94f8b3dbaad265bffc19",
+      "changed_files": ["sqlglot/parser.py", "tests/test_parser.py"],
+      "test_command": "python -m pytest tests/test_parser.py -q"
+    },
+    {
+      "id": "sqlglot-9494",
+      "pr": 9494,
+      "pr_url": "https://github.com/tobymao/sqlglot/pull/9494",
+      "title": "fix(duckdb): preserve bare JSON keys",
+      "merged_at": "2026-12-03T17:51:46Z",
+      "merge_commit": "e4bc3c45cc07",
+      "base_commit": "dd9fd6c76ef1536c413656d2fc6c70eee71bbbc5",
+      "changed_files": ["sqlglot/dialects/duckdb.py", "tests/dialects/test_duckdb.py"],
+      "test_command": "python -m pytest tests/dialects/test_duckdb.py -q"
+    }
+  ]
+}
