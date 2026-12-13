@@ -1,0 +1,9 @@
+{
+  "track": "swebench_lite",
+  "dataset": "princeton-nlp/SWE-bench_Lite",
+  "seed": 202200168,
+  "sample_size": 4,
+  "sample_rule": "instances sorted by instance_id, then random.Random(202200168).sample(rows, 4)",
+  "status": "not generated yet - run python harness/sample_swebench.py on a machine with `datasets` installed",
+  "tasks": []
+}
