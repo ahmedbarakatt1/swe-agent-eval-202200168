@@ -38,7 +38,7 @@ text into a real `tool_calls` entry.
 | sqlglot-9494 | 1 | 97.4 | 0 | no | episode ended at the first prose turn |
 | sqlglot-9591 | 1 | ~100 | 0 | no | episode ended at the first prose turn |
 | sqlglot-9568 | 1 | ~100 | 0 | no | episode ended at the first prose turn |
-| sqlglot-9584 | 1 | >1800 | - | not measured | 25 agent turns, ran pytest, called the finish tool claiming success; cancelled before the harness ran the post-test |
+| sqlglot-9584 | 1 | 1296.1 | 0 | no | post_test_exit 0 on an unchanged tree; this is not evidence of a fix. Recorded unresolved; the discrepancy is documented in `results/README.md` |
 
 ## Failure taxonomy (counted, not estimated)
 
