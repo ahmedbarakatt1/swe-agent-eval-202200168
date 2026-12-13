@@ -7,51 +7,73 @@
   "license": "MIT",
   "runtime_dependencies": [],
   "test_framework": "pytest",
-  "notes": "Pure-Python SQL parser/transpiler. No runtime deps, per-dialect test files run in seconds. Four bug-fix PRs merged Nov-Dec 2026, each with a regression test in the same commit.",
+  "notes": "Pure-Python SQL parser/transpiler, no runtime deps. Four bug-fix PRs merged Nov-Dec 2026, each landing a regression test in the same commit. issue = the linked GitHub issue text, or the PR description where the PR carries the problem statement.",
   "tasks": [
     {
-      "id": "sqlglot-9591",
-      "pr": 9591,
-      "pr_url": "https://github.com/tobymao/sqlglot/pull/9591",
-      "title": "fix(snowflake): parse SHOW SEMANTIC commands",
-      "merged_at": "2026-12-10T15:53:38Z",
-      "merge_commit": "5b6a73d9c0ff",
-      "base_commit": "e56e68afc9ea2277a43e6a00f3810be4d70183eb",
-      "changed_files": ["sqlglot/expressions/ddl.py", "sqlglot/generators/snowflake.py", "sqlglot/parsers/snowflake.py", "tests/dialects/test_snowflake.py"],
-      "test_command": "python -m pytest tests/dialects/test_snowflake.py -q"
-    },
-    {
-      "id": "sqlglot-9568",
-      "pr": 9568,
-      "pr_url": "https://github.com/tobymao/sqlglot/pull/9568",
-      "title": "fix(clickhouse): parse GROUP_CONCAT separator argument",
-      "merged_at": "2026-12-09T14:50:30Z",
-      "merge_commit": "fe8104952853",
-      "base_commit": "336130bcd97d401b67010eb05f98f1a8fb0bd1a1",
-      "changed_files": ["sqlglot/parsers/clickhouse.py", "tests/dialects/test_clickhouse.py"],
-      "test_command": "python -m pytest tests/dialects/test_clickhouse.py -q"
-    },
-    {
-      "id": "sqlglot-9584",
-      "pr": 9584,
-      "pr_url": "https://github.com/tobymao/sqlglot/pull/9584",
-      "title": "fix(parser): stop target fallback on recursion exhaustion",
-      "merged_at": "2026-12-10T10:49:20Z",
-      "merge_commit": "e2572202880c",
-      "base_commit": "31d74693135bee05f66b94f8b3dbaad265bffc19",
-      "changed_files": ["sqlglot/parser.py", "tests/test_parser.py"],
-      "test_command": "python -m pytest tests/test_parser.py -q"
-    },
-    {
       "id": "sqlglot-9494",
+      "repo": "https://github.com/tobymao/sqlglot",
       "pr": 9494,
       "pr_url": "https://github.com/tobymao/sqlglot/pull/9494",
       "title": "fix(duckdb): preserve bare JSON keys",
       "merged_at": "2026-12-03T17:51:46Z",
       "merge_commit": "e4bc3c45cc07",
       "base_commit": "dd9fd6c76ef1536c413656d2fc6c70eee71bbbc5",
-      "changed_files": ["sqlglot/dialects/duckdb.py", "tests/dialects/test_duckdb.py"],
-      "test_command": "python -m pytest tests/dialects/test_duckdb.py -q"
+      "changed_files": [
+        "sqlglot/dialects/duckdb.py",
+        "tests/dialects/test_duckdb.py"
+      ],
+      "test_command": "python -m pytest tests/dialects/test_duckdb.py -q",
+      "issue": "DuckDB: `j ->> 'a.b'` is treated as a single key but parsed as JSONPath, so generation changes it to `j ->> '$.a.b'` and can read a different value.\n\nDuckDB treats `j ->> 'a.b'` as a single key. Parsing it as JSONPath changes the generated query to `j ->> '$.a.b'`, which can read a different value. Build one JSONPathKey for bare string keys so generation emits `'$.\"a.b\"'`.\n\nUse DuckDB 2.0.1 literal-key semantics for bare `*` by default, while an explicit version below 2.0.1 retains wildcard semantics. Keep numeric string keys literal so writing PostgreSQL preserves key lookup on arrays. Add coverage for the extraction operators, function aliases, JSON_KEYS, wildcard versions, and numeric string keys.\n\nValidation: `make style unit` passed (1,852 tests run, 60 skipped). `runsql` equivalence checks passed for 68 DuckDB input/output pairs and 52 DuckDB-to-PostgreSQL pairs, covering objects, arrays, scalars, missing keys, JSON null, and SQL NULL. Engines: DuckDB 2.0.1 and PostgreSQL 18.6; the legacy wildcard cases were also verified on DuckDB 2.0.0.\n\nFixes #9486\n"
+    },
+    {
+      "id": "sqlglot-9591",
+      "repo": "https://github.com/tobymao/sqlglot",
+      "pr": 9591,
+      "pr_url": "https://github.com/tobymao/sqlglot/pull/9591",
+      "title": "fix(snowflake): parse SHOW SEMANTIC commands",
+      "merged_at": "2026-12-10T15:53:38Z",
+      "merge_commit": "5b6a73d9c0ff",
+      "base_commit": "e56e68afc9ea2277a43e6a00f3810be4d70183eb",
+      "changed_files": [
+        "sqlglot/expressions/ddl.py",
+        "sqlglot/generators/snowflake.py",
+        "sqlglot/parsers/snowflake.py",
+        "tests/dialects/test_snowflake.py"
+      ],
+      "test_command": "python -m pytest tests/dialects/test_snowflake.py -q",
+      "issue": "Snowflake: `SHOW SEMANTIC VIEWS / DIMENSIONS / METRICS / FACTS` fall back to `Command`\n\n**Is your feature request related to a problem? Please describe.**\n\nThe Snowflake dialect parses `DESCRIBE SEMANTIC VIEW` (#5452) and `SEMANTIC_VIEW(...)` (#5414), but the `SHOW SEMANTIC ...` commands are not in `SHOW_PARSERS`, so they fall back to `exp.Command`.\n\n```python\nimport sqlglot\n\nfor sql in [\n \"SHOW TABLES IN SCHEMA db.sch\",\n \"DESCRIBE SEMANTIC VIEW db.sch.my_view\",\n \"SHOW SEMANTIC VIEWS IN SCHEMA db.sch\",\n \"SHOW TERSE SEMANTIC VIEWS LIKE '%sales%' IN DATABASE db\",\n \"SHOW SEMANTIC DIMENSIONS IN db.sch.my_view\",\n \"SHOW SEMANTIC METRICS IN db.sch.my_view\",\n \"SHOW SEMANTIC FACTS IN db.sch.my_view\",\n \"SHOW SEMANTIC DIMENSIONS IN db.sch.my_view FOR METRIC orders.total_revenue\",\n]:\n print(type(sqlglot.parse_one(sql, read=\"snowflake\")).__name__.ljust(8), \"|\", sql)\n```\n\nOutput on 30.39.0 (each `Command` line also logs \"contains unsupported syntax. Falling back to parsing as a 'Command'.\"):\n\n```\nShow | SHOW TABLES IN SCHEMA db.sch\nDescribe | DESCRIBE SEMANTIC VIEW db.sch.my_view\nCommand | SHOW SEMANTIC VIEWS IN SCHEMA db.sch\nCommand | SHOW TERSE SEMANTIC VIEWS LIKE '%sales%' IN DATABASE db\nCommand | SHOW SEMANTIC DIMENSIONS IN db.sch.my_view\nCommand | SHOW SEMANTIC METRICS IN db.sch.my_view\nCommand | SHOW SEMANTIC FACTS IN db.sch.my_view\nCommand | SHOW SEMANTIC DIMENSIONS IN db.sch.my_view FOR METRIC orders.total_revenue\n```\n\nCode that handles `exp.Show` for the other Snowflake `SHOW` commands gets no kind, scope, or `LIKE` pattern for these.\n\n**Describe the solution you'd like**\n\nParse these as `exp.Show`, like the other Snowflake `SHOW` commands:\n\n- `SHOW [TERSE] SEMANTIC VIEWS` with `LIKE`, `IN { ACCOUNT | DATABASE [] | SCHEMA [] }`, `STARTS WITH`, and `LIMIT ... [FROM]`\n- `SHOW SEMANTIC DIMENSIONS`, `SHOW SEMANTIC METRICS`, and `SHOW SEMANTIC FACTS` with `LIKE`, `IN { <semantic_view_name> | ACCOUNT | DATABASE [] | SCHEMA [] }`, `STARTS WITH`, and `LIMIT`\n- `SHOW SEMANTIC DIMENSIONS ... IN <semantic_view_name> FOR METRIC <metric_name>`\n\nThe first four have the same shape as the `SHOW` commands that are already supported. `FOR METRIC` is the only new clause.\n\n**Describe alternatives you've considered**\n\nMatching the raw text of the `exp.Command`. This works, but each caller must then parse the scope and pattern again.\n\n**Additional context**\n\nAn LLM assistant helped me write this issue. The example above was run on sqlglot 30.39.0.\n"
+    },
+    {
+      "id": "sqlglot-9568",
+      "repo": "https://github.com/tobymao/sqlglot",
+      "pr": 9568,
+      "pr_url": "https://github.com/tobymao/sqlglot/pull/9568",
+      "title": "fix(clickhouse): parse GROUP_CONCAT separator argument",
+      "merged_at": "2026-12-09T14:50:30Z",
+      "merge_commit": "fe8104952853",
+      "base_commit": "336130bcd97d401b67010eb05f98f1a8fb0bd1a1",
+      "changed_files": [
+        "sqlglot/parsers/clickhouse.py",
+        "tests/dialects/test_clickhouse.py"
+      ],
+      "test_command": "python -m pytest tests/dialects/test_clickhouse.py -q",
+      "issue": "ClickHouse: GROUP_CONCAT(DISTINCT x, sep) parses the separator as a second DISTINCT value\n\nIn the ClickHouse dialect, `GROUP_CONCAT(x, ', ')` parses the second argument as the separator, but with `DISTINCT` the separator is parsed as a second value inside `Distinct`. Generating any dialect then writes it as a concatenated value and adds the target's default separator.\n\n```python\nimport sqlglot\n\nfor sql in [\"SELECT GROUP_CONCAT(x, ', ') FROM t\", \"SELECT GROUP_CONCAT(DISTINCT x, ', ') FROM t\"]:\n tree = sqlglot.parse_one(sql, read=\"clickhouse\")\n print(repr(tree.selects[0]))\n print(tree.sql(\"mysql\"))\n print(tree.sql(\"doris\"))\n```\n\nWithout DISTINCT (correct):\n\n```\nGroupConcat(this=Column(x), separator=Literal(', '))\nSELECT GROUP_CONCAT(x SEPARATOR ', ') FROM t\nSELECT GROUP_CONCAT(x, ', ') FROM t\n```\n\nWith DISTINCT:\n\n```\nGroupConcat(this=Distinct(expressions=[Column(x), Literal(', ')]))\nSELECT GROUP_CONCAT(DISTINCT x, ', ' SEPARATOR ',') FROM t\nSELECT GROUP_CONCAT(DISTINCT x, ', ', ',') FROM t\n```\n\nThe MySQL output concatenates each `x` with `', '` and joins with `','`; Apache Doris rejects the Doris output (`multi_distinct_group_concat requires one or two parameters`).\n\nExpected: `GroupConcat(this=Distinct(expressions=[Column(x)]), separator=Literal(', '))`, i.e. `GROUP_CONCAT(DISTINCT x SEPARATOR ', ')` for MySQL and `GROUP_CONCAT(DISTINCT x, ', ')` for Doris.\n\nReproduced on `main` (dcbcd067c8) and v30.39.0.\n"
+    },
+    {
+      "id": "sqlglot-9584",
+      "repo": "https://github.com/tobymao/sqlglot",
+      "pr": 9584,
+      "pr_url": "https://github.com/tobymao/sqlglot/pull/9584",
+      "title": "fix(parser): stop target fallback on recursion exhaustion",
+      "merged_at": "2026-12-10T10:49:20Z",
+      "merge_commit": "e2572202880c",
+      "base_commit": "31d74693135bee05f66b94f8b3dbaad265bffc19",
+      "changed_files": [
+        "sqlglot/parser.py",
+        "tests/test_parser.py"
+      ],
+      "test_command": "python -m pytest tests/test_parser.py -q",
+      "issue": "With multiple `into` targets and ErrorLevel.IGNORE, parse_one could treat recursion exhaustion as a target mismatch and return a bare identifier, silently dropping the rest of the SQL.\n\nFixes #9564.\n\nWith multiple `into` targets and `ErrorLevel.IGNORE`, `parse_one` could treat recursion exhaustion as a target mismatch and return a bare identifier, silently dropping the rest of the SQL.\n\n`parse_into` now re-raises the recursion-depth `ParseError` with the attempted target in its diagnostics. Ordinary target mismatches still fall back to the next parser.\n\n The tests guard against silently returning a bare identifier when parsing runs out of recursion depth, while confirming that\n fallback still works for ordinary target mismatches."
     }
   ]
 }
