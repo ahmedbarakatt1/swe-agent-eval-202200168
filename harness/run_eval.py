@@ -116,6 +116,22 @@ def main():
             results.append(record)
             continue
 
+        # A live-repo fix usually ADDS its regression test, so at the base commit the
+        # suite passes. Apply only the test-file hunks of the fix commit to create a
+        # genuine fail-to-pass instance; the agent still has to fix the source.
+        test_patch = Path(__file__).resolve().parents[1] / "tasks" / task["id"] / "test_patch.diff"
+        if test_patch.exists():
+            tp_code, _, _ = run(["git", "-C", str(repo_dir), "apply", "-v", str(test_patch)],
+                                log_path=task_dir / "test_patch.log", timeout=180)
+            record["test_patch_applied"] = tp_code == 0
+            record["test_patch"] = str(test_patch.relative_to(Path(__file__).resolve().parents[1]))
+            if tp_code != 0:
+                record["status"] = "test_patch_failed"
+                results.append(record)
+                continue
+        else:
+            record["test_patch_applied"] = False
+
         test_cmd = ["bash", "-lc", task["test_command"]]
         pre_code, _, pre_secs = run(test_cmd, cwd=repo_dir, timeout=args.test_timeout,
                                     log_path=task_dir / "pre_test.log")
@@ -135,7 +151,8 @@ def main():
         record["agent_seconds"] = agent_secs
         record["trajectory_bytes"] = (task_dir / "trajectory.jsonl").stat().st_size
 
-        diff_code, diff, _ = run(["git", "-C", str(repo_dir), "diff"], timeout=120)
+        diff_code, diff, _ = run(["git", "-C", str(repo_dir), "diff", "--", ".",
+                                  ":(exclude)tests/"], timeout=120)
         (task_dir / "candidate.patch").write_text(diff)
         record["patch_bytes"] = len(diff)
         record["files_changed"] = sorted({
