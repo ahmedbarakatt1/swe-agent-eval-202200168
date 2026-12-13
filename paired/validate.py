@@ -185,7 +185,14 @@ def check_events(events, record, row, ids):
     fields(events[0], kind='SystemPromptEvent')
     require(sha(events[0]['system_prompt']['text'].encode()) == SYSTEM, 'system prompt event')
     users = [e for e in events if e['source'] == 'user']
-    require(len(users) == 1, 'expected one issue message')
+    require(users and users[0] is events[1], 'expected initial issue message')
+    # OpenHands records parser feedback under the user role. Do not permit arbitrary follow-ups.
+    for event in users[1:]:
+        fields(event, kind='MessageEvent', sender=None, llm_response_id=None, extended_content=[])
+        fields(event['llm_message'], role='user', tool_calls=None, content=[{
+            'type': 'text', 'cache_prompt': False,
+            'text': "Missing required parameters for function 'shell': {'command'}",
+        }])
     message = users[0]['llm_message']
     require(message['role'] == 'user' and len(message['content']) == 1 and
             message['content'][0]['text'] == row['problem_statement'], 'issue message mismatch')

@@ -18,6 +18,21 @@ class Study(unittest.TestCase):
         self.assertEqual(len(v.plan(rows)), 32)
         self.assertEqual(len(set(v.plan(rows))), 32)
 
+    def test_sdk_shell_feedback_is_not_a_second_task(self):
+        folder = v.RESULTS / 'baseline/32768/sphinx-doc__sphinx-10451'
+        if not (folder / 'complete.json').exists():
+            self.skipTest('requires the original 32k Sphinx record')
+        events = [json.loads(line) for line in (folder / 'events.jsonl').read_bytes().splitlines()]
+        row = v.inputs()[0][folder.name]
+        agent = json.loads((folder / 'agent.json').read_bytes())
+        ids = {x['response_id'] for x in json.loads((folder / 'usage.json').read_bytes())['token_usages']}
+        v.check_events(events, agent, row, ids)
+        users = [e for e in events if e['source'] == 'user']
+        self.assertEqual(len(users), 2)
+        users[1]['llm_message']['content'][0]['text'] = row['problem_statement']
+        with self.assertRaises(ValueError):
+            v.check_events(events, agent, row, ids)
+
     def test_development_mode_keeps_all_missing_cells_visible(self):
         with patch.object(v, 'RESULTS', v.ROOT / 'nonexistent-test-results'):
             report = v.audit()
