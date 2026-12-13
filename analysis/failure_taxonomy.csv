@@ -1,0 +1,15 @@
+run_id,instance_id,failure_class,evidence,artifact,patch_bytes,post_test_exit
+fuzz1,sqlglot-9494,patch_applied_fix_wrong,post_test.log reports failing tests after the patch,results/summaries/fuzz1.json,506,1
+fuzz1,sqlglot-9591,malformed_diff,status=patch_apply_failed; diff_bytes=1791; git apply and GNU patch both refused,results/summaries/fuzz1.json,,
+fuzz1,sqlglot-9568,malformed_diff,status=patch_apply_failed; diff_bytes=538; git apply and GNU patch both refused,results/summaries/fuzz1.json,,
+fuzz1,sqlglot-9584,patch_breaks_module,post_test.log contains SyntaxError,results/summaries/fuzz1.json,583,2
+strict1,sqlglot-9494,patch_applied_fix_wrong,post_test.log reports failing tests after the patch,results/summaries/strict1.json,1171,1
+strict1,sqlglot-9591,malformed_diff,status=patch_apply_failed; diff_bytes=490; git apply and GNU patch both refused,results/summaries/strict1.json,,
+strict1,sqlglot-9568,malformed_diff,status=patch_apply_failed; diff_bytes=516; git apply and GNU patch both refused,results/summaries/strict1.json,,
+strict1,sqlglot-9584,patch_breaks_module,post_test.log contains SyntaxError,results/summaries/strict1.json,580,2
+fuzz2,sqlglot-9591,malformed_diff,status=patch_apply_failed; diff_bytes=1848; git apply and GNU patch both refused,results/summaries/fuzz2.json,,
+fuzz2,sqlglot-9568,malformed_diff,status=patch_apply_failed; diff_bytes=538; git apply and GNU patch both refused,results/summaries/fuzz2.json,,
+batch,sqlglot-9584,no_patch_produced,patch_bytes=0; 6 tool-call events in the trajectory and an empty working-tree diff,results/baseline/batch/sqlglot-9584/post_test.log,0,0
+batch,sqlglot-9494,no_patch_produced,patch_bytes=0; 18 tool-call events in the trajectory and an empty working-tree diff,results/baseline/batch/sqlglot-9494/post_test.log,0,
+batch,sqlglot-9591,no_patch_produced,patch_bytes=0; 8 tool-call events in the trajectory and an empty working-tree diff,results/baseline/batch/sqlglot-9591/post_test.log,0,
+batch,sqlglot-9568,no_patch_produced,patch_bytes=0; 11 tool-call events in the trajectory and an empty working-tree diff,results/baseline/batch/sqlglot-9568/post_test.log,0,
