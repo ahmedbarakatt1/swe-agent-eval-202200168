@@ -1,0 +1,117 @@
+{
+  "model_name": "openai/sw403-instruct-24576:latest",
+  "accumulated_cost": 0.0,
+  "max_budget_per_task": null,
+  "accumulated_token_usage": {
+    "model": "openai/sw403-instruct-24576:latest",
+    "prompt_tokens": 15918,
+    "completion_tokens": 1412,
+    "cache_read_tokens": 11934,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 0,
+    "context_window": 24320,
+    "per_turn_token": 5009,
+    "response_id": ""
+  },
+  "costs": [],
+  "response_latencies": [
+    {
+      "model": "openai/sw403-instruct-24576:latest",
+      "latency": 22.88112473487854,
+      "response_id": "chatcmpl-a8d51a77-5aec-4db6-bee9-e576f74fdcfa"
+    },
+    {
+      "model": "openai/sw403-instruct-24576:latest",
+      "latency": 20.166704416275024,
+      "response_id": "chatcmpl-59f955bf-9873-414f-abad-82c63f7883cf"
+    },
+    {
+      "model": "openai/sw403-instruct-24576:latest",
+      "latency": 16.561690092086792,
+      "response_id": "chatcmpl-b4493e51-6d78-4c50-b626-a99f816b1caa"
+    },
+    {
+      "model": "openai/sw403-instruct-24576:latest",
+      "latency": 50.71276378631592,
+      "response_id": "chatcmpl-cdb91bbf-1ea3-491b-b368-c372a44c2361"
+    },
+    {
+      "model": "openai/sw403-instruct-24576:latest",
+      "latency": 60.22289323806763,
+      "response_id": "chatcmpl-138bb7e1-7228-4cd3-b23a-c9f44348da4a"
+    },
+    {
+      "model": "openai/sw403-instruct-24576:latest",
+      "latency": 77.7164146900177,
+      "response_id": "chatcmpl-76a4e26a-17ac-4104-a63b-bd2bc214af3c"
+    }
+  ],
+  "token_usages": [
+    {
+      "model": "openai/sw403-instruct-24576:latest",
+      "prompt_tokens": 1369,
+      "completion_tokens": 85,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "context_window": 24320,
+      "per_turn_token": 1454,
+      "response_id": "chatcmpl-a8d51a77-5aec-4db6-bee9-e576f74fdcfa"
+    },
+    {
+      "model": "openai/sw403-instruct-24576:latest",
+      "prompt_tokens": 1522,
+      "completion_tokens": 97,
+      "cache_read_tokens": 1453,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "context_window": 24320,
+      "per_turn_token": 1619,
+      "response_id": "chatcmpl-59f955bf-9873-414f-abad-82c63f7883cf"
+    },
+    {
+      "model": "openai/sw403-instruct-24576:latest",
+      "prompt_tokens": 1661,
+      "completion_tokens": 77,
+      "cache_read_tokens": 1618,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "context_window": 24320,
+      "per_turn_token": 1738,
+      "response_id": "chatcmpl-b4493e51-6d78-4c50-b626-a99f816b1caa"
+    },
+    {
+      "model": "openai/sw403-instruct-24576:latest",
+      "prompt_tokens": 3335,
+      "completion_tokens": 177,
+      "cache_read_tokens": 1737,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "context_window": 24320,
+      "per_turn_token": 3512,
+      "response_id": "chatcmpl-cdb91bbf-1ea3-491b-b368-c372a44c2361"
+    },
+    {
+      "model": "openai/sw403-instruct-24576:latest",
+      "prompt_tokens": 3534,
+      "completion_tokens": 464,
+      "cache_read_tokens": 3511,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "context_window": 24320,
+      "per_turn_token": 3998,
+      "response_id": "chatcmpl-138bb7e1-7228-4cd3-b23a-c9f44348da4a"
+    },
+    {
+      "model": "openai/sw403-instruct-24576:latest",
+      "prompt_tokens": 4497,
+      "completion_tokens": 512,
+      "cache_read_tokens": 3615,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "context_window": 24320,
+      "per_turn_token": 5009,
+      "response_id": "chatcmpl-76a4e26a-17ac-4104-a63b-bd2bc214af3c"
+    }
+  ]
+}
