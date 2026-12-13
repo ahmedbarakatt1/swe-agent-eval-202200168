@@ -67,3 +67,22 @@ notebook container itself. Consequences that must be stated in the report:
   the whole notebook filesystem.
 - Filesystem state can leak between tasks unless each task is cloned fresh, which `run_eval.py` does.
 - Absolute timings include notebook overhead; comparisons are valid within this environment only.
+
+## Docker sandbox check outside Kaggle (GitHub Codespaces, 13 Dec 2026)
+The Kaggle notebook cannot run a Docker daemon, so the compose stack in `harness/` was verified
+separately in a GitHub Codespace on the same student account (2-core, US West, name
+`potential-palm-tree-v45x9xg69pxcw6g9`, free tier, no payment method attached).
+- Docker 29.9.2-2 inside the Codespace; `hello-world` runs; `docker compose config -q` passes.
+- `docker compose -f harness/docker-compose.yml up -d` brings up all four services: `ollama`
+  (0.40.22), `litellm`, `shim` (built from `harness/Dockerfile.shim`) and `openhands` (0.20,
+  Uvicorn on :3000). LiteLLM refuses to start without `LITELLM_MASTER_KEY`, which the compose
+  file now sets and OpenHands reuses as `LLM_API_KEY`.
+- Container smoke test: one real completion through the compose network (LiteLLM -> Ollama,
+  model `qwen2.5-coder:0.5b`) returned a valid `chat.completion` with `finish_reason` `stop` and
+  the text `SMOKE OK` (5 completion tokens, 42 total). This is a wiring test with a small model
+  only: every measured episode in `results/` was produced with `qwen2.5-coder:14b` on the Kaggle
+  T4 GPU, and the 14B model was never pulled into the Codespace.
+- The OpenHands registry host `docker.all-hands.dev` does not resolve from the Codespace, so the
+  identical `openhands:0.20` image was pulled from its ghcr.io mirror
+  (`ghcr.io/all-hands-ai/openhands:0.20`, 3.28 GB) and tagged locally as
+  `docker.all-hands.dev/all-hands-ai/openhands:0.20`. The compose file is unchanged.
