@@ -1,0 +1,58 @@
+{
+ "run_id": "base_arm",
+ "model": "qwen2.5-coder:14b",
+ "model_digest": "9ec8897f747e",
+ "scaffold": "tool-calling (OpenHands CLI 1.16.0, RUNTIME=process, no middleware)",
+ "base_url": "http://127.0.0.1:11434/v1",
+ "agent_timeout_seconds": 420,
+ "tasks": 4,
+ "resolved": 0,
+ "source": "saved Kaggle version output of https://www.kaggle.com/code/ahmadbarkat/notebook9129fe4f51 (version 1)",
+ "provenance": "re-serialised from the run rows that the notebook printed from runs/base_arm/summary.json; the original runs/base_arm/summary.json and the per-instance logs and trajectories remain in that version output. No value here was re-measured.",
+ "results": [
+  {
+   "instance_id": "sqlglot-9494",
+   "status": "ok",
+   "pre_test_exit": 1,
+   "post_test_exit": 1,
+   "patch_bytes": 0,
+   "resolved": false,
+   "agent_seconds": 11.9,
+   "apply_method": "none (empty diff)",
+   "note": "no action event in the trajectory: the CLI ends at the model's first reply"
+  },
+  {
+   "instance_id": "sqlglot-9591",
+   "status": "ok",
+   "pre_test_exit": 1,
+   "post_test_exit": 1,
+   "patch_bytes": 0,
+   "resolved": false,
+   "agent_seconds": 11.6,
+   "apply_method": "none (empty diff)",
+   "note": "no action event in the trajectory: the CLI ends at the model's first reply"
+  },
+  {
+   "instance_id": "sqlglot-9568",
+   "status": "ok",
+   "pre_test_exit": 1,
+   "post_test_exit": 1,
+   "patch_bytes": 0,
+   "resolved": false,
+   "agent_seconds": 11.9,
+   "apply_method": "none (empty diff)",
+   "note": "no action event in the trajectory: the CLI ends at the model's first reply"
+  },
+  {
+   "instance_id": "sqlglot-9584",
+   "status": "ok",
+   "pre_test_exit": 1,
+   "post_test_exit": 1,
+   "patch_bytes": 0,
+   "resolved": false,
+   "agent_seconds": 11.9,
+   "apply_method": "none (empty diff)",
+   "note": "no action event in the trajectory: the CLI ends at the model's first reply"
+  }
+ ]
+}
