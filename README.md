@@ -87,19 +87,22 @@ separately in a GitHub Codespace on the same student account (2-core, US West, n
   (`ghcr.io/all-hands-ai/openhands:0.20`, 3.28 GB) and tagged locally as
   `docker.all-hands.dev/all-hands-ai/openhands:0.20`. The compose file is unchanged.
 
-## Docker sandbox run: not possible on the free-tier Codespace (13 Dec 2026)
-The sandboxed path could not be exercised here. The limit is disk, not code.
-- `SANDBOX_RUNTIME_CONTAINER_IMAGE=docker.all-hands.dev/all-hands-ai/runtime:0.20-nikolaik` points
-  at the same registry host that does not resolve from the Codespace. The identical image is
-  published at `ghcr.io/all-hands-ai/runtime:0.20-nikolaik` (26 layers, 1.95 GB compressed).
-- Pulling it into the running stack did not fit. With `openhands` (3.28 GB), `ollama` (8.56 GB) and
-  `litellm` (2.47 GB) already on a 32 GB disk, free space was 4.1 GB. The pull consumed all of it
-  and was stopped at 161 MB free, before the image finished extracting. Nothing was deleted to make
-  room and no measured artifact was touched; the aborted layers were released and the disk went
-  back to 4.1 GB free with all four services still running.
+## Docker sandbox run: not possible on this Codespace (13 Dec 2026)
+The sandboxed path could not be exercised here. Two limits, both measured, both on the free tier.
+- The OpenHands runtime image `docker.all-hands.dev/all-hands-ai/runtime:0.20-nikolaik` is published
+  at `ghcr.io/all-hands-ai/runtime:0.20-nikolaik`: 26 layers, 1.95 GB compressed, and it extracts to
+  **7.41 GB** on disk. This Codespace has 4.1 GB free with the full stack running, and 6.4 GB free
+  after removing the LiteLLM image (2.47 GB), so the image is bigger than everything that can be
+  freed without deleting the OpenHands or Ollama images. It was pulled anyway to measure it: the
+  pull completed and left the disk at 0 bytes free, so no sandbox container could then be started.
+  The image was removed again and the four-service stack was restored.
+- The larger Codespace machine type that would have given a 64 GB disk is not offered on this
+  account. The machine-type dialog lists only 2-core (8 GB RAM, 32 GB) and 4-core (16 GB RAM,
+  32 GB), so the disk cannot be grown on the free tier.
 - Consequence: no agent episode was run inside the Docker sandbox. The measured evidence in this
-  repository stays the process-runtime episodes on Kaggle, and the container evidence is the
-  wiring test above (four services up, one completion through LiteLLM -> Ollama with a small model).
-- To run the sandboxed path as the brief describes, use a machine with Docker and about 15 GB of
-  free disk, or a larger Codespace machine type with a 64 GB disk, then
-  `docker compose -f harness/docker-compose.yml up -d` and pull the 14B model.
+  repository stays the process-runtime episodes on Kaggle (qwen2.5-coder:14b on a T4 GPU), and the
+  container evidence is the wiring test above: four services up, one completion through LiteLLM ->
+  Ollama with qwen2.5-coder:0.5b.
+- To run the sandboxed path as the brief describes, use a machine with Docker and about 25 GB of
+  free disk: `docker compose -f harness/docker-compose.yml up -d`, pull the 14B model, and run the
+  harness with `RUNTIME=docker`.
