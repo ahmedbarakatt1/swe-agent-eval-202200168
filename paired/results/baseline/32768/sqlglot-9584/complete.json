@@ -1,0 +1,81 @@
+{
+  "phase": "baseline",
+  "key": "sqlglot-9584",
+  "base": "31d74693135bee05f66b94f8b3dbaad265bffc19",
+  "context": 32768,
+  "model": {
+    "name": "sw403-instruct-32768:latest",
+    "model": "sw403-instruct-32768:latest",
+    "size": 4349346444,
+    "digest": "d74b904fb4c2f0826f093e6fb1220dbb0e388e02adebacf09201503cd04771f7",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M"
+    },
+    "expires_at": "2026-12-13T21:54:39.928152181Z",
+    "size_vram": 2333270342,
+    "context_length": 32768,
+    "runner": "llamacpp"
+  },
+  "ollama": {
+    "version": "0.40.22"
+  },
+  "temperature": 0,
+  "seed": 42,
+  "turns": 6,
+  "max_output": 256,
+  "native_tools": false,
+  "python": "3.12.13 (main, May 10 2026, 19:35:37) [MSC v.1944 64 bit (AMD64)]",
+  "versions": {
+    "openhands-sdk": "1.69.0",
+    "litellm": "1.108.3"
+  },
+  "image": "sha256:85b2b4dbfc1787e70a281087685020213ed9e14f634646e086c06ef4ee087334",
+  "system_sha": "2f829c814a41162e146c574cca671abaa9cec08c1dd2db7cd7bcddb23460a4cd",
+  "prompt_sha": "417c2187068ddba2dfcd01dcf412b6c5e8b81b3bdbc96f0089c6269879ccd0f8",
+  "runner_sha": "72f553088a51f6497c7685f4c16efd5633ed12f75758fbb319574980339d1f78",
+  "started": 1797198282.014979,
+  "status": "ConversationExecutionStatus.ERROR",
+  "agent_seconds": 77.56300000000192,
+  "actions": 6,
+  "observations": 6,
+  "after": {
+    "name": "sw403-instruct-32768:latest",
+    "model": "sw403-instruct-32768:latest",
+    "size": 4349346444,
+    "digest": "d74b904fb4c2f0826f093e6fb1220dbb0e388e02adebacf09201503cd04771f7",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M"
+    },
+    "expires_at": "2026-12-13T21:55:59.432856148Z",
+    "size_vram": 2333270342,
+    "context_length": 32768,
+    "runner": "llamacpp"
+  },
+  "grade": {
+    "control": false,
+    "resolved": false,
+    "candidate_bytes": 0,
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command": "python -m pytest -q -rA --color=no --tb=short tests/test_parser.py",
+    "test_sha256": "c7e552df5458328d0aed0be273cde9c86f2cefa64e5742076c0ac30e9582c5b0",
+    "exit": 1,
+    "import_exit": 0,
+    "seconds": 51.640999999995984,
+    "tests_sha256": "8bf2ea8a478c901ffc34e0565dcd1508b0757e88b51ee3c326f6de304696ba8e",
+    "status": "empty patch; tested base"
+  }
+}

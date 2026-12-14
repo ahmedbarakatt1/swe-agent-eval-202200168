@@ -1,0 +1,17 @@
+context	task	lines	interpretation	observation
+24576	sphinx-doc__sphinx-10451	7;11;12;13;14	misplaced_edit	After reading the package, git apply rejects --patch. The last write creates /work/patch.py instead of changing the package.
+32768	sphinx-doc__sphinx-10451	9;10;11;12;13	malformed_edit	Missing shell command feedback is followed by an unterminated sed substitution. A final grep reads but does not edit the target.
+32768	sqlglot-9494	3;4;5;6;8;10;14	search_drift	Uses python as a pathspec, inspects a SingleStore match for a DuckDB issue and exhausts the budget on searches.
+24576	sqlglot-9494	3;4;5;6;8;10;14	search_drift	Search misses under the python pathspec lead to a SingleStore file rather than DuckDB. The last literal query also misses.
+24576	mwaskom__seaborn-3190	3;5;6;8;10;11;12	misplaced_edit	Guessed path/to and home-directory paths miss. The shell writes a top-level patch.py instead of changing a package module.
+32768	mwaskom__seaborn-3190	3;5;7;8;10;12;14	unverified_path	The search never leaves placeholder or home-directory paths even after explicit file-not-found feedback.
+32768	sqlglot-9591	4;6;8;10;11;12;13;14	search_drift	Find recovers the real Snowflake path after three misses; the final grep interprets a leading dash as an option.
+24576	sqlglot-9591	4;6;8;10;12;13;14	unverified_path	Assumes an extra sql/ directory throughout and finishes by reporting that files are not accessible.
+24576	sympy__sympy-21171	3;4;5;6;7;8;9;10	premature_finish	Looks under a guessed Python 3.8 site path, checks a beam and the version, then reports a version issue without reproducing the LaTeX error.
+32768	sympy__sympy-21171	3;4;5;6;7;8	unverified_path	Two searches target an absent dist-packages path. The agent finishes with a compatibility explanation, not an edit.
+32768	sqlglot-9568	4;6;8;9;10;11;12	hallucinated_api	Guessed src paths fail. Treating sqlglot.dialects as a mapping raises AttributeError on keys; the import warning is not the terminal exception.
+24576	sqlglot-9568	7;9;10;11;12;13;14;15	exploration_budget	The correct parser is visible but the last operation is a diff with no edits. Six actions are exhausted.
+24576	django__django-14672	6;8;10;12;13;14;15	exploration_budget	A search miss is followed by successful localization of the relation and hash helper. All six calls inspect source; the early miss alone does not explain the failure.
+32768	django__django-14672	4;6;8;10;12;14	exploration_budget	The agent finds ManyToManyRel in reverse_related.py after missing it in related.py, then inspects make_hashable and through_fields without editing.
+32768	sqlglot-9584	4;6;8;10;12;14	search_drift	A corrected pathspec finds parse_one references. Two parse_into searches miss; the final command reads examples in expressions/core.py.
+24576	sqlglot-9584	4;6;8;10;12;14	unverified_path	The agent assumes parsers.py exists, then greps a directory as a file. The last search finds references but produces no edit.
