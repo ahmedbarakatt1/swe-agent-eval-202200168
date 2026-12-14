@@ -1,0 +1,41 @@
+{
+  "mode": "offline_unscored",
+  "instance": "sqlglot-9591",
+  "base_commit": "e56e68afc9ea2277a43e6a00f3810be4d70183eb",
+  "eligible_paths": 186,
+  "max_suggestion_bytes": 120,
+  "lookups": [
+    {
+      "context": 24576,
+      "action_line": 3,
+      "query": "SHOW SEMANTIC",
+      "path": "sqlglot/sql/parsers/snowflake.py",
+      "exit": 128,
+      "diagnosis": "missing_path",
+      "suggestion": "sqlglot/parsers/snowflake.py"
+    },
+    {
+      "context": 32768,
+      "action_line": 3,
+      "query": "SHOW SEMANTIC",
+      "path": "sqlglot/sql/parsers/snowflake.py",
+      "exit": 128,
+      "diagnosis": "missing_path",
+      "suggestion": "sqlglot/parsers/snowflake.py"
+    },
+    {
+      "context": 32768,
+      "action_line": 11,
+      "query": "class Show",
+      "path": "sqlglot/parsers/snowflake.py",
+      "exit": 1,
+      "diagnosis": "tracked_no_text_match",
+      "suggestion": null
+    }
+  ],
+  "synthetic_suggestions": {
+    "ambiguous": null,
+    "unknown_basename": null,
+    "basename_only": null
+  }
+}

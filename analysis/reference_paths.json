@@ -1,0 +1,52 @@
+{
+  "django__django-14672": {
+    "control_sha256": "c7e640b82d576f4c62c8dbc6a6d45100bf7d27838c9e2940e72f789732b53391",
+    "paths": [
+      "django/db/models/fields/reverse_related.py"
+    ]
+  },
+  "mwaskom__seaborn-3190": {
+    "control_sha256": "e014761e43e1a1d3eb8879a4ac67aadc810db3aab87701a8f499ba7c4571fe77",
+    "paths": [
+      "seaborn/_core/scales.py"
+    ]
+  },
+  "sphinx-doc__sphinx-10451": {
+    "control_sha256": "58f320073ca0f4e0124009450e308cc862a87c4e31eba4863335a36d44cd50db",
+    "paths": [
+      "sphinx/ext/autodoc/typehints.py"
+    ]
+  },
+  "sqlglot-9494": {
+    "control_sha256": "63705f8181c2cf0c0919a5ee13cc3106ea882998dde4c29307b5ea226ef3b695",
+    "paths": [
+      "sqlglot/dialects/duckdb.py"
+    ]
+  },
+  "sqlglot-9568": {
+    "control_sha256": "0a4b9bdd6196371757d2dd8ba74b77763fcc97f1735810b56967b80c3ba98312",
+    "paths": [
+      "sqlglot/parsers/clickhouse.py"
+    ]
+  },
+  "sqlglot-9584": {
+    "control_sha256": "89fa1a6cf292f7a1538bab61fc6f5f30e2a044894d64fb6ca757193ce24d2e0d",
+    "paths": [
+      "sqlglot/parser.py"
+    ]
+  },
+  "sqlglot-9591": {
+    "control_sha256": "cd8174413a9503513458a18fba9bcd84b53be63d957116c1575264792572e021",
+    "paths": [
+      "sqlglot/expressions/ddl.py",
+      "sqlglot/generators/snowflake.py",
+      "sqlglot/parsers/snowflake.py"
+    ]
+  },
+  "sympy__sympy-21171": {
+    "control_sha256": "dded68f6ce30a8381f3ac63e247d83bb278953b6d979de8eb27c11fcabc72a94",
+    "paths": [
+      "sympy/printing/latex.py"
+    ]
+  }
+}
