@@ -1,0 +1,93 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={After a Failed Search: A Paired Study of a Local Coding Agent},pdfauthor={Ahmed Barakat}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\pct}{\%}
+\begin{document}
+\title{After a Failed Search: A Paired Study of a Local Coding Agent}
+\author{\IEEEauthorblockN{Ahmed Barakat}\IEEEauthorblockA{SW403 --- AI in Modern Software Engineering\\University ID 202200168 $\cdot$ December 2026 $\cdot$ Supplemental experiment}}
+\maketitle
+\input{abstract}
+\begin{IEEEkeywords}software repair, agent evaluation, OpenHands, fault localization, reproducibility\end{IEEEkeywords}
+
+\section{Introduction}
+A developer looking at a failing test may already know which module to open. A coding agent given only an issue must spend actions finding that module before it can attempt a repair. With a small action budget, a plausible but nonexistent filename can determine how much time remains to edit and test. Does allocating more context help in this situation? If it does not, can a single reminder following a failed search change what the agent does next?
+
+SWE-bench grounds repair in historical issues, repository snapshots and executable tests~\cite{jimenez}. OpenHands provides an agent platform for interacting with software environments~\cite{wang}. Work on agent--computer interfaces motivates examining how commands and observations are presented rather than changing only the model~\cite{yang}. Here the decision to perform a search, the information returned by the shell, the model's next request and the independently graded patch are separate, observable events.
+
+The study asks two questions. \emph{RQ1:} With the same local weights and tool, what changes between 24,576 and 32,768 context tokens? \emph{RQ2:} After a failed lookup, does adding repository navigation advice reduce unresolved attempts or fruitless searches? The primary outcome for both is a valid repair on the first attempt. A separate analysis examines how far the agent got when tests did not pass. The distinction matters: an agent can find the right method, issue an apparently successful command and leave the repository unable to import that method.
+
+\section{Experimental Design}
+\subsection{Task selection and controls}
+The benchmark stratum consists of four SWE-bench Lite test instances. The sampler checks the archived parquet SHA-256, sorts all 300 unique instance IDs in ascending order, and samples four without replacement using CPython 3.12.13 and \code{random.Random("202200168")}. Two draws reproduced the same ordered list. An integer seed would define a different experiment. The manifest records the dataset revision, interpreter, digest, prompts and base commits. No failed case was replaced.
+
+The live stratum uses \code{tobymao/sqlglot}, a Python repository with pytest and 9,867 stars in the acquisition record. The four changes merged on December 3--10, 2026. Table~\ref{controls} identifies their corresponding issues. Each live snapshot is the merge's first parent. The prompt is the linked issue, not the PR solution. The controller derives a test-only patch from the merge and checks its hash. The agent sees the existing checkout tests but not the added regression tests. These are purposively chosen changes, not a random sample of the project. The Snowflake issue can also be read as adding dialect support; treating it as a defect in accepted SQL syntax is a scope judgment. Course-sheet registration is not established by GitHub metadata.
+
+\begin{table}[t]
+\caption{Held-out control checks, never agent scores. Lite entries show target statuses; live entries show the affected pytest file.}
+\label{controls}\centering\footnotesize
+\begin{tabular}{lll}\hline
+Task or PR (issue) & Buggy base + tests & Known fix + tests\\\hline
+Sphinx 10451 & 2 failed & 2 passed\\
+seaborn 3190 & 1 failed & 1 passed\\
+SymPy 21171 & 1 error & 1 passed\\
+Django 14672 & 168 missing & 168 passed\\\hline
+9494 (9486) & 4 failed, 80 passed & 84 passed\\
+9591 (9581) & 3 failed, 118 passed & 121 passed\\
+9568 (9553) & 1 failed, 47 passed & 48 passed\\
+9584 (9564) & 1 failed, 83 passed & 84 passed\\\hline
+\end{tabular}
+\end{table}
+
+Each task has a negative control on the buggy tree with held-out tests and a positive control using the maintainer's source patch. The latter is a check on the grader, never a prediction. Sphinx and seaborn also retained 80 and 84 named preservation tests, respectively. Two other controls require care. In SymPy the regression produces an unexpected \code{exp} keyword error rather than a failed assertion; 152 preservation checks pass on both sides. In Django a system check raises an unhashable-list error before the suite emits the named cases. The 168 missing results are not 168 observed failures. For both tasks, the pristine affected suites without the added tests and the known fixes with them passed. This narrows the suspected problem to the regression path without satisfying the stricter named-failure gate. Results therefore include a sensitivity check omitting those two tasks, not a redraw.
+
+\subsection{System and execution boundary}
+\begin{figure}[t]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(246,111)
+\put(1,79){\framebox(78,28){\shortstack{\footnotesize OpenHands SDK\\\footnotesize LiteLLM client}}}
+\put(99,79){\framebox(57,28){\shortstack{\footnotesize Optional\\\footnotesize HTTP relay}}}
+\put(176,79){\framebox(69,28){\shortstack{\footnotesize Ollama\\\footnotesize Qwen3 4B}}}
+\put(79,97){\vector(1,0){20}}\put(99,88){\vector(-1,0){20}}
+\put(156,97){\vector(1,0){20}}\put(176,88){\vector(-1,0){20}}
+\put(28,79){\vector(0,-1){37}}\put(50,42){\vector(0,1){37}}
+\put(57,56){\makebox(0,0)[l]{\scriptsize Command / observation}}
+\put(1,11){\framebox(91,31){\shortstack{\footnotesize Offline agent shell\\\footnotesize Buggy checkout}}}
+\put(154,11){\framebox(91,31){\shortstack{\footnotesize Fresh grader\\\footnotesize Base + hidden tests}}}
+\put(92,25){\vector(1,0){62}}\put(124,33){\makebox(0,0){\scriptsize Git diff only}}
+\end{picture}
+\caption{The host orchestrates two distinct sandboxes. The baseline bypasses the relay. The grader rebuilds the base and receives the candidate, not the agent's working directory. No grading feedback is returned to the agent.}
+\label{arch}
+\end{figure}
+Figure~\ref{arch} shows the execution boundary. A headless OpenHands SDK 1.69.0 controller on Windows 11 build 26300 uses LiteLLM 1.108.3 with an OpenAI-compatible chat endpoint. Ollama 0.40.22 runs in Docker on loopback port 11439. The host has a Core i5-10500H at 2.50 GHz, 16,944,734,208 bytes of OS-visible RAM and a GeForce GTX 1650 with 4,096 MiB VRAM (driver 610.60). Docker server 27.3.1 runs Linux containers. A single queue avoids competition between model aliases. Host admission can pause before a new attempt; a partial attempt directory is never reused. No manual choices enter a conversation.
+
+The agent shell starts in \code{/work} as UID 10001 with a read-only container root, a writable temporary checkout, no external network and no host socket. The original image checkout is masked. A one-commit fixture prevents browsing upstream history. The controller checks the reconstructed tree, including the SHA of the uninitialized SQLGlot gitlink for each base. Signing off only on filenames would have missed an incorrect submodule entry. Shell actions run in fresh Bash processes sharing the checkout, with a 45-second timeout. The wrapper returns at most 8,000 output bytes and drains the remainder so truncation alone does not interrupt a writer.
+
+The controller exports the diff relative to its saved initial commit, including new files marked with intent to add. A fresh container applies the candidate, restricts it to ordinary mode-100644 package Python sources and rejects disallowed paths before tests. It then applies the hidden test patch and checks that the package imports from the checkout. The affected test command has a 240-second limit. SQLGlot requires a zero exit and a positive pytest pass count. Lite scoring uses the SWE-bench 5.0.2 repository parser and requires every target and preservation ID to pass. This is a local adaptation, not an official leaderboard run. An empty diff is tested against the base but cannot earn credit. A policy rejection has a grade but no test log, by construction.
+
+\subsection{Paired contrast and measurement}
+Both aliases use Qwen3-4B-Instruct-2507, Q4\_K\_M, with temperature zero, seed 42, non-native prompt-based calls, a single shell tool plus finish, six SDK iterations, and a requested 256 output tokens. The upstream model digest starts with \code{0edcdef34593}; the context-specific aliases start with \code{340a19c54dfc} and \code{d74b904fb4c2}. The README provides the full SHA-256 values. The driver verifies each resident alias, digest and allocated window before and after the conversation. It does not infer allocation from the name.
+
+Each arm runs eight issues at both windows, alternating which context comes first across issues and interleaving the tracks. A new conversation receives one issue. The measured interval begins immediately before sending it and ends when the run returns or raises; it excludes model warm-up, fixture construction and independent grading. An SDK iteration-limit event remains part of the record. A normally finished conversation is not a passing grade.
+
+Pass@1 is the number of independently resolved first attempts divided by the planned cells in the group. A step is a typed ActionEvent, not each JSON row or each occurrence of a tool name. Observations are linked by action and tool-call IDs. The mean over all attempts describes work performed; the conditional mean over successful attempts has no value when no attempt succeeds. Token totals sum recorded SDK usage once per response. For each task, context deltas subtract the smaller setting from the larger; for each task and setting, the intervention contrast subtracts the direct baseline. The two contexts are repeated observations of the same issues.
+
+\section{From Failure Taxonomy to Intervention}
+\subsection{Choosing one failure to target}
+The baseline produced 14 empty patches and two out-of-scope diffs. Of the 14 empty outcomes, 13 had a shell error and one exhausted the budget without a qualifying error. Twelve of those 13 error cases included a failed lookup. The shell issued 85 commands; 73 began with a recognized lookup command, of which 42 returned errors. These counts motivated help with locating code rather than a larger output budget or an alternative model.
+
+The automatic classifier prioritizes grader outcomes, then distinguishes empty-output symptoms such as repeated actions, shell errors and budget exhaustion. Individual, AI-assisted trace readings add an interpretation and physical evidence lines alongside those machine labels. For example, a search of a nonexistent installation path and a correct search for an absent literal can share an exit status. Neither proves that a missing file caused the final failure. Four baseline readings identify unverified paths, four search drift, three exploration consuming the budget, two misplaced edits, and one each a malformed edit, premature finish and nonexistent API. These interpretations describe visible behavior, not private reasoning.
+
+Design work began after inspection of a partial baseline. The final selection required the full baseline, a unique modal shell-error/no-diff category and a failed lookup in more than half of that category. The controller recorded a digest of the selected policy, code and individual baseline files before the first relay arm. This sequence is auditable but exploratory, not prospective preregistration.
+
+\subsection{The relay and the failed deployment check}
+The relay looks for a shell call followed by a nonzero result on a lookup such as \code{git grep}, \code{git ls-files}, \code{cat} or \code{find}. It appends a short reminder to work from the checkout, discover tracked paths or search a short identifier, then use an observed package path for the edit. It neither chooses a file nor generates a fix. The policy does not rewrite an action, increase the iteration budget or use test results. It can intervene only when a subsequent request exists.
+
+An initial unit fixture put the exit code immediately after the result header. In the real request OpenHands inserted the marker ``[An error occurred during execution.]'' before the exit code. The relay missed all 38 eligible requests among 90 HTTP receipts. The first rerun therefore measures an inactive relay, not the effect of the reminder. It remains in the archive as its own arm. A two-request, unscored integration probe reproduced the mismatch. The correction allowed exactly that optional marker. The same probe then passed the first request unchanged and modified the second after the deliberate failed lookup.
+
+The corrected replication reused the same model, runner, order, issue texts, test patches, time limits and advice. The relay records whether it triggered and hashes the incoming and forwarded bodies. A changed digest must coincide with a trigger and a successful HTTP response. Exposure is checked against the preceding failed observation using the serial message count. This verifies delivery at the relay boundary, not that the model read or obeyed the advice. An episode without an eligible request remains in the primary comparison.
+
+\input{findings}
+\end{document}

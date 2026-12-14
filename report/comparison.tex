@@ -1,0 +1,64 @@
+\begin{table}[t]
+\caption{First attempts by condition. Each row covers the same eight tasks. Steps and agent seconds are means; prompt and completion tokens are recorded totals.}
+\label{scores}\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrrrr}\hline
+Arm & Window & Pass@1 & Steps & Prompt & Output & Sec.\\\hline
+Direct & 24,576 & 0/8 & 5.750 & 114,614 & 5,739 & 126.55\\
+Direct & 32,768 & 0/8 & 5.375 & 97,008 & 4,808 & 121.62\\\hline
+Inactive & 24,576 & 0/8 & 5.750 & 113,177 & 5,494 & 112.87\\
+Inactive & 32,768 & 0/8 & 5.375 & 97,008 & 4,808 & 122.63\\\hline
+Corrected & 24,576 & 0/8 & 6.000 & 151,834 & 5,891 & 158.22\\
+Corrected & 32,768 & 0/8 & 5.875 & 136,344 & 5,717 & 173.84\\\hline
+\end{tabular}
+\end{table}
+
+\subsection{Exposure and paired outcomes}
+No first attempt passed at either setting in any arm (Table~\ref{scores}). Thus the corrected minus direct difference in Pass@1 is zero percentage points. Mean steps to a successful completion are undefined, not zero. In the corrected arm, 13 of 16 episodes received advice. The other three had no failed lookup. Table~\ref{search} includes all 16 episodes.
+
+Eligibility depends on the commands that actually occurred. The inactive relay saw 42 failed lookups, four terminal, leaving 38 opportunities for advice. The corrected relay saw 37 failed lookups, again four terminal, leaving 33 opportunities. It changed all 33 eligible requests among 96 HTTP requests. The smaller number of opportunities was not a missed trigger.
+
+\begin{table}[t]
+\caption{Search and patch outcomes across both windows. Misses are failed lookups; shell includes non-search commands. Limits count episodes reaching the SDK iteration cap.}
+\label{search}\centering\footnotesize
+\begin{tabular}{lrrr}\hline
+Observation & Direct & Inactive & Corrected\\\hline
+Actions, including finish & 89 & 89 & 95\\
+Misses / shell commands & 42/85 & 42/85 & 37/94\\
+Misses / lookup commands & 42/73 & 42/73 & 37/79\\
+Hints / eligible requests & --- & 0/38 & 33/33\\
+Empty patches & 14 & 15 & 12\\
+Disallowed patches & 2 & 1 & 3\\
+Source patches failing tests & 0 & 0 & 1\\
+Iteration limits & 12 & 12 & 15\\\hline
+\end{tabular}
+\end{table}
+
+Failed lookups as a share of shell commands fell from 49.41\% to 39.36\%, a difference of 10.05 percentage points. The direction held at both settings: 43.18\% to 37.50\% at 24,576 and 56.10\% to 41.30\% at 32,768. Restricting the denominator to lookups gives 57.53\% versus 46.84\%. The aggregate difference does not describe every issue. Eight paired cells had fewer misses, five had more and three were unchanged. All five net avoided misses came from SQLGlot (28 to 23); the Lite total stayed at 14. Excluding Django and SymPy as a control sensitivity check leaves 12 attempts per arm, zero repairs in each and 37 versus 30 misses for direct versus corrected.
+
+Three previously empty attempts produced a diff, but one previously nonempty attempt became empty. Among the four corrected diffs, three failed the source policy and one failed during test collection. Eleven of the twelve empty runs had a shell error; one exhausted the budget without such an error. Individual trace readings in this arm identified six cases of search drift, four of exploration consuming the budget, three malformed edits, two misplaced edits and one unverified path. Fixing directory assumptions alone would not address these other obstacles.
+
+\subsection{Did a successful command identify relevant code?}
+In an exploratory check, a miss followed immediately by another miss occurred in nine of thirteen direct episodes with a first miss, versus two of thirteen corrected episodes. Yet both arms had only two immediate reads of a source file changed by the maintainer. A successful listing often made the next command look better without reaching the implementation.
+
+To test for delayed progress, we counted typed actions from the first failed lookup to the first qualifying read of a reference file. The retrospective key uses paths from the maintainer's source changes; it was unavailable to the agent. A qualifying observation must show a successful, nonempty source read or line-numbered match, not a filename list, echoed path or newly created script. This conservative rule can miss useful reads, especially of alternative files. We exclude pairs if either first miss is absent or terminal. An unrecovered attempt ranks after any observed recovery; equal delays or two unrecovered attempts tie. This avoids rewarding a late miss just because the remaining budget is short.
+
+\begin{table}[t]
+\caption{Time to first qualifying source read after a miss. Direction compares corrected to direct. All ties were unrecovered on both sides. Excluded pairs had no miss in either arm.}
+\label{recover}\centering\footnotesize
+\begin{tabular}{lrrrr}\hline
+Window & Faster & Slower & Tied & Excluded\\\hline
+24,576 & 2 & 1 & 3 & 2\\
+32,768 & 4 & 1 & 2 & 1\\\hline
+Both & 6 & 2 & 5 & 3\\\hline
+\end{tabular}
+\end{table}
+
+In all six faster pairs, a reference read appeared only in the corrected arm. Both slower pairs were Django, where the delay rose from one action to three (Table~\ref{recover}). Five pairs never produced a qualifying read on either side. These are descriptive contrasts on repeated tasks, not independent trials or evidence of six repairs.
+
+\subsection{Cost and measurement limits}
+Mean agent time rose from 124.08 to 166.03 seconds. Fourteen of sixteen paired cells took longer, with a median paired increase of 27.03 seconds. Recorded prompt tokens rose from 211,622 to 288,178 and completion tokens from 10,547 to 11,608. A reminder is short, but additional actions and longer observations also enlarge later prompts. These totals include repeated history. The largest recorded prompt across the study was 10,292 tokens. The result is not evidence of an exhausted input window.
+
+There were 89 recorded SDK usage entries for 90 inactive receipts and 95 for 96 corrected receipts. Both gaps occurred in the larger Sphinx setting with shell parser feedback. Missing usage was not imputed. The direct arm has no HTTP counter for comparison. In 11 of the 48 episodes a recorded completion exceeded the SDK's requested 256 tokens. Relay receipts show the field \code{max\_completion\_tokens}; the deployed Ollama interface maps \code{max\_tokens} to its generation limit instead. The model default was 512.
+
+After grading, an unscored probe asked the same server to list integers with a limit of eight. Changing only the field name changed the response from 111 tokens with a normal stop to eight tokens with a length stop. This supports a transport explanation without reconstructing unobserved baseline requests. A follow-up should verify the supported field before either arm starts, rather than imposing a new cap on the intervention alone.
