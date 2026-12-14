@@ -1,0 +1,26 @@
+name: sw403local
+services:
+  ollama:
+    image: ollama/ollama@sha256:d7edb5650ebf7affccf385e66c64dd65c73bb4d49b8d56f9d1250f5873ffcc06
+    ports: ['127.0.0.1:11439:11434']
+    restart: 'no'
+    environment:
+      OLLAMA_NO_CLOUD: '1'
+      OLLAMA_NUM_PARALLEL: '1'
+      OLLAMA_MAX_LOADED_MODELS: '1'
+      OLLAMA_FLASH_ATTENTION: '1'
+      OLLAMA_KV_CACHE_TYPE: q8_0
+      OLLAMA_KEEP_ALIVE: 2m
+    volumes:
+      - models:/root/.ollama
+      - ./Modelfile:/opt/Modelfile:ro
+      - ./Modelfile.32k:/opt/Modelfile.32k:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+volumes:
+  models:

@@ -3,3 +3,9 @@ results/** -text
 results/kaggle-v1/manifest.json text eol=lf
 analysis/*.py text eol=lf
 analysis/*.csv text eol=lf
+analysis/*.json -text
+analysis/*.tsv -text
+harness/** -text
+manifests/** -text
+intervention/** -text
+report/** -text

@@ -1,0 +1,93 @@
+{
+  "repo": "https://github.com/tobymao/sqlglot",
+  "stars_observed": 9867,
+  "claim": "not independently confirmed",
+  "instances": [
+    {
+      "instance_id": "sqlglot-9494",
+      "repo": "tobymao/sqlglot",
+      "pr_url": "https://github.com/tobymao/sqlglot/pull/9494",
+      "merged_at": "2026-12-03T17:51:46Z",
+      "base_commit": "dd9fd6c76ef1536c413656d2fc6c70eee71bbbc5",
+      "merge_commit": "e4bc3c45cc07f803b10f704dc58a084e115a1487",
+      "issue_url": "https://github.com/tobymao/sqlglot/issues/9486",
+      "problem_statement": "DuckDB: a bare JSON key (`j ->> 'a.b'`) is re-parsed as a JSONPath, so the round trip reads a different key\n\nWe hit this when parsing user-written DuckDB queries, rewriting them and printing them back.\n\n**Fully reproducible code snippet**\n\n```python\nimport sqlglot\n\nfor sql in (\n    \"SELECT j ->> 'a.b' FROM t\",\n    \"SELECT j ->> '[0]' FROM t\",\n    \"SELECT json_extract_string(j, 'a.b') FROM t\",\n):\n    print(sqlglot.parse_one(sql, read=\"duckdb\").sql(dialect=\"duckdb\"))\n```\n\nOutput (30.37.0 and main at 976ddf9a8):\n\n```sql\nSELECT j ->> '$.a.b' FROM t\nSELECT j ->> '$[0]' FROM t\nSELECT j ->> '$.a.b' FROM t\n```\n\nExpected: `'$.\"a.b\"'` and `'$.\"[0]\"'` (or the literal left as written).\n\nIn DuckDB these are different paths:\n\n```sql\nSELECT j ->> 'a.b', j ->> '$.a.b', j ->> '[0]', j ->> '$[0]'\nFROM (SELECT '{\"a.b\": \"dot\", \"a\": {\"b\": \"nested\"}, \"[0]\": \"key\"}'::JSON AS j);\n-- dot, nested, key, NULL   (DuckDB 2.0.1 and 1.5.6)\n```\n\nDuckDB treats a string without a `$` or `/` prefix as a single key. SQLGlot instead parses `.` and `[` as JSONPath syntax, changing which key is read.\n\nThe same happens for `->`, `json_extract`, `json_extract_path_text` and the path argument of `json_keys`. Plain keys are unaffected (`'a'` → `'$.a'`), and `'a b'` → `'$.\"a b\"'` is already correct.\n\nRelated: #3185 (same for Postgres, fixed in #3191; `read=\"postgres\"` → `write=\"duckdb\"` already prints `'$.\"a.b\"'`).\n\n**Official Documentation**\n\n- https://duckdb.org/docs/stable/data/json/json_functions — \"The JSONPath syntax separates fields with a `.`, and accesses array elements with `[i]`, and always starts with `$`.\"\n- https://github.com/duckdb/duckdb/blob/v2.0.1/extension/json/json_functions.cpp#L20-L46\n\nI used an LLM (Claude) to help narrow this down and write it up.\n",
+      "test_patch_sha256": "68599a0fc9303911efad9305703fb8927cd236ae1a47221898a7561ccab4ffde",
+      "test_command": "python -m pytest tests/dialects/test_duckdb.py -q"
+    },
+    {
+      "instance_id": "sqlglot-9591",
+      "repo": "tobymao/sqlglot",
+      "pr_url": "https://github.com/tobymao/sqlglot/pull/9591",
+      "merged_at": "2026-12-10T15:53:38Z",
+      "base_commit": "e56e68afc9ea2277a43e6a00f3810be4d70183eb",
+      "merge_commit": "5b6a73d9c0ff6ad886cb1e259447d3d379e23fde",
+      "issue_url": "https://github.com/tobymao/sqlglot/issues/9581",
+      "problem_statement": "Snowflake: `SHOW SEMANTIC VIEWS / DIMENSIONS / METRICS / FACTS` fall back to `Command`\n\n**Is your feature request related to a problem? Please describe.**\n\nThe Snowflake dialect parses `DESCRIBE SEMANTIC VIEW` (#5452) and `SEMANTIC_VIEW(...)` (#5414), but the `SHOW SEMANTIC ...` commands are not in `SHOW_PARSERS`, so they fall back to `exp.Command`.\n\n```python\nimport sqlglot\n\nfor sql in [\n    \"SHOW TABLES IN SCHEMA db.sch\",\n    \"DESCRIBE SEMANTIC VIEW db.sch.my_view\",\n    \"SHOW SEMANTIC VIEWS IN SCHEMA db.sch\",\n    \"SHOW TERSE SEMANTIC VIEWS LIKE '%sales%' IN DATABASE db\",\n    \"SHOW SEMANTIC DIMENSIONS IN db.sch.my_view\",\n    \"SHOW SEMANTIC METRICS IN db.sch.my_view\",\n    \"SHOW SEMANTIC FACTS IN db.sch.my_view\",\n    \"SHOW SEMANTIC DIMENSIONS IN db.sch.my_view FOR METRIC orders.total_revenue\",\n]:\n    print(type(sqlglot.parse_one(sql, read=\"snowflake\")).__name__.ljust(8), \"|\", sql)\n```\n\nOutput on 30.39.0 (each `Command` line also logs \"contains unsupported syntax. Falling back to parsing as a 'Command'.\"):\n\n```\nShow     | SHOW TABLES IN SCHEMA db.sch\nDescribe | DESCRIBE SEMANTIC VIEW db.sch.my_view\nCommand  | SHOW SEMANTIC VIEWS IN SCHEMA db.sch\nCommand  | SHOW TERSE SEMANTIC VIEWS LIKE '%sales%' IN DATABASE db\nCommand  | SHOW SEMANTIC DIMENSIONS IN db.sch.my_view\nCommand  | SHOW SEMANTIC METRICS IN db.sch.my_view\nCommand  | SHOW SEMANTIC FACTS IN db.sch.my_view\nCommand  | SHOW SEMANTIC DIMENSIONS IN db.sch.my_view FOR METRIC orders.total_revenue\n```\n\nCode that handles `exp.Show` for the other Snowflake `SHOW` commands gets no kind, scope, or `LIKE` pattern for these.\n\n**Describe the solution you'd like**\n\nParse these as `exp.Show`, like the other Snowflake `SHOW` commands:\n\n- [`SHOW [TERSE] SEMANTIC VIEWS`](https://docs.snowflake.com/en/sql-reference/sql/show-semantic-views) with `LIKE`, `IN { ACCOUNT | DATABASE [<name>] | SCHEMA [<name>] }`, `STARTS WITH`, and `LIMIT ... [FROM]`\n- [`SHOW SEMANTIC DIMENSIONS`](https://docs.snowflake.com/en/sql-reference/sql/show-semantic-dimensions), [`SHOW SEMANTIC METRICS`](https://docs.snowflake.com/en/sql-reference/sql/show-semantic-metrics), and [`SHOW SEMANTIC FACTS`](https://docs.snowflake.com/en/sql-reference/sql/show-semantic-facts) with `LIKE`, `IN { <semantic_view_name> | ACCOUNT | DATABASE [<name>] | SCHEMA [<name>] }`, `STARTS WITH`, and `LIMIT`\n- [`SHOW SEMANTIC DIMENSIONS ... IN <semantic_view_name> FOR METRIC <metric_name>`](https://docs.snowflake.com/en/sql-reference/sql/show-semantic-dimensions-for-metric)\n\nThe first four have the same shape as the `SHOW` commands that are already supported. `FOR METRIC` is the only new clause.\n\n**Describe alternatives you've considered**\n\nMatching the raw text of the `exp.Command`. This works, but each caller must then parse the scope and pattern again.\n\n**Additional context**\n\nAn LLM assistant helped me write this issue. The example above was run on sqlglot 30.39.0.\n",
+      "test_patch_sha256": "dfa199bca1e686e696a4c15c94ecfe3460fad10491e43dabf6e89ee660238c98",
+      "test_command": "python -m pytest tests/dialects/test_snowflake.py -q"
+    },
+    {
+      "instance_id": "sqlglot-9568",
+      "repo": "tobymao/sqlglot",
+      "pr_url": "https://github.com/tobymao/sqlglot/pull/9568",
+      "merged_at": "2026-12-09T14:50:30Z",
+      "base_commit": "336130bcd97d401b67010eb05f98f1a8fb0bd1a1",
+      "merge_commit": "fe81049528532139d00495c27e45a64512e1c398",
+      "issue_url": "https://github.com/tobymao/sqlglot/issues/9553",
+      "problem_statement": "ClickHouse: GROUP_CONCAT(DISTINCT x, sep) parses the separator as a second DISTINCT value\n\nIn the ClickHouse dialect, `GROUP_CONCAT(x, ', ')` parses the second argument as the separator, but with `DISTINCT` the separator is parsed as a second value inside `Distinct`. Generating any dialect then writes it as a concatenated value and adds the target's default separator.\n\n```python\nimport sqlglot\n\nfor sql in [\"SELECT GROUP_CONCAT(x, ', ') FROM t\", \"SELECT GROUP_CONCAT(DISTINCT x, ', ') FROM t\"]:\n    tree = sqlglot.parse_one(sql, read=\"clickhouse\")\n    print(repr(tree.selects[0]))\n    print(tree.sql(\"mysql\"))\n    print(tree.sql(\"doris\"))\n```\n\nWithout DISTINCT (correct):\n\n```\nGroupConcat(this=Column(x), separator=Literal(', '))\nSELECT GROUP_CONCAT(x SEPARATOR ', ') FROM t\nSELECT GROUP_CONCAT(x, ', ') FROM t\n```\n\nWith DISTINCT:\n\n```\nGroupConcat(this=Distinct(expressions=[Column(x), Literal(', ')]))\nSELECT GROUP_CONCAT(DISTINCT x, ', ' SEPARATOR ',') FROM t\nSELECT GROUP_CONCAT(DISTINCT x, ', ', ',') FROM t\n```\n\nThe MySQL output concatenates each `x` with `', '` and joins with `','`; Apache Doris rejects the Doris output (`multi_distinct_group_concat requires one or two parameters`).\n\nExpected: `GroupConcat(this=Distinct(expressions=[Column(x)]), separator=Literal(', '))`, i.e. `GROUP_CONCAT(DISTINCT x SEPARATOR ', ')` for MySQL and `GROUP_CONCAT(DISTINCT x, ', ')` for Doris.\n\nReproduced on `main` (dcbcd067c8) and v30.39.0.\n",
+      "test_patch_sha256": "f21805603701004dcb73e048054643d8358a1e01b9f632e9ee695b35d29293f8",
+      "test_command": "python -m pytest tests/dialects/test_clickhouse.py -q"
+    },
+    {
+      "instance_id": "sqlglot-9584",
+      "repo": "tobymao/sqlglot",
+      "pr_url": "https://github.com/tobymao/sqlglot/pull/9584",
+      "merged_at": "2026-12-10T10:49:20Z",
+      "base_commit": "31d74693135bee05f66b94f8b3dbaad265bffc19",
+      "merge_commit": "e2572202880cc3485396602bc80c9eed413e98b7",
+      "issue_url": "https://github.com/tobymao/sqlglot/issues/9564",
+      "problem_statement": "parse_one can silently truncate nested SQL after recursion exhaustion with multiple `into` targets\n\n## Summary\nWith multiple `into` targets and `ErrorLevel.IGNORE`, `parse_one` can return a bare identifier after the first parse attempt exhausts Python's recursion limit, silently dropping the rest of the SQL.\n\n## Triggering PR/Commit\n[#9548](https://github.com/tobymao/sqlglot/pull/9548) converted parser `RecursionError`s into `ParseError`s. The converted error appears to be treated as a target mismatch, allowing parsing to fall back to the next target. This is distinct from the raw exception reported in #9547.\n\n## Minimal Reproduction\n```python\nfrom sqlglot import exp, parse_one\nfrom sqlglot.errors import ErrorLevel\n\nsql = \"ABS(\" * 80 + \"1\" + \")\" * 80\nresult = parse_one(sql, into=(exp.Expr, exp.Identifier), error_level=ErrorLevel.IGNORE)\nprint(repr(result))\n```\n\n## Expected vs Actual\n**Expected:** If the expression parse exhausts the recursion limit, raise `ParseError` with the recursion-depth diagnostic instead of trying another target.\n\n**Actual:** The call returns `Identifier(this=ABS, quoted=False)`, dropping all arguments and nesting.\n\n## Environment\nReproduced with Python 3 and the default dialect on SQLGlot commit `dcbcd067c8ff0e67add94e9e594ea2d63a043ba0`. The nesting depth required to trigger the failure may vary with Python's recursion limit and the caller's stack depth.\n\n## Suggested Fix\nDistinguish the recursion-depth `ParseError` raised around `_parse_batch_statements` from ordinary target mismatches, for example with a dedicated `ParseError` subclass. In `parse_into`, preserve the attempted target in the structured diagnostics and re-raise this error before trying the next target. Keep ordinary fallback unchanged. Extend the existing mocked recursion test to use `into=(exp.Expr, exp.Identifier)` with `ErrorLevel.IGNORE` and assert that the recursion `ParseError` is raised rather than returning an identifier.\n",
+      "test_patch_sha256": "c7e552df5458328d0aed0be273cde9c86f2cefa64e5742076c0ac30e9582c5b0",
+      "test_command": "python -m pytest tests/test_parser.py -q"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "sqlglot-9494",
+      "pr": 9494,
+      "pr_url": "https://github.com/tobymao/sqlglot/pull/9494",
+      "base_commit": "dd9fd6c76ef1536c413656d2fc6c70eee71bbbc5",
+      "merge_commit": "e4bc3c45cc07f803b10f704dc58a084e115a1487",
+      "merged_at": "2026-12-03T17:51:46Z",
+      "test_command": "python -m pytest tests/dialects/test_duckdb.py -q"
+    },
+    {
+      "id": "sqlglot-9591",
+      "pr": 9591,
+      "pr_url": "https://github.com/tobymao/sqlglot/pull/9591",
+      "base_commit": "e56e68afc9ea2277a43e6a00f3810be4d70183eb",
+      "merge_commit": "5b6a73d9c0ff6ad886cb1e259447d3d379e23fde",
+      "merged_at": "2026-12-10T15:53:38Z",
+      "test_command": "python -m pytest tests/dialects/test_snowflake.py -q"
+    },
+    {
+      "id": "sqlglot-9568",
+      "pr": 9568,
+      "pr_url": "https://github.com/tobymao/sqlglot/pull/9568",
+      "base_commit": "336130bcd97d401b67010eb05f98f1a8fb0bd1a1",
+      "merge_commit": "fe81049528532139d00495c27e45a64512e1c398",
+      "merged_at": "2026-12-09T14:50:30Z",
+      "test_command": "python -m pytest tests/dialects/test_clickhouse.py -q"
+    },
+    {
+      "id": "sqlglot-9584",
+      "pr": 9584,
+      "pr_url": "https://github.com/tobymao/sqlglot/pull/9584",
+      "base_commit": "31d74693135bee05f66b94f8b3dbaad265bffc19",
+      "merge_commit": "e2572202880cc3485396602bc80c9eed413e98b7",
+      "merged_at": "2026-12-10T10:49:20Z",
+      "test_command": "python -m pytest tests/test_parser.py -q"
+    }
+  ]
+}
