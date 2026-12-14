@@ -1,0 +1,10 @@
+[
+  {
+    "role": "assistant",
+    "content": "<function=shell>\n<parameter=command>git grep -n -F -e SW403_MISSING_PROBE_771 -- sqlglot</parameter>\n<parameter=summary>Search for SW403_MISSING_PROBE_771 in sqlglot files</parameter>\n<parameter=security_risk>LOW</parameter>\n</function>"
+  },
+  {
+    "role": "user",
+    "content": "EXECUTION RESULT of [shell]:\n[An error occurred during execution.]\n\nexit=1\n"
+  }
+]
