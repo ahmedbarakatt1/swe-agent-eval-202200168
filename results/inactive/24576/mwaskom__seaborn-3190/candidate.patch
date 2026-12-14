@@ -1,0 +1,7 @@
+diff --git a/patch.py b/patch.py
+new file mode 100644
+index 0000000..89e35c6
+--- /dev/null
++++ b/patch.py
+@@ -0,0 +1 @@
++def _setup(self, data, prop, axis):\n    if isinstance(data, bool):\n        return self._identity()\n    return super()._setup(data, prop, axis)

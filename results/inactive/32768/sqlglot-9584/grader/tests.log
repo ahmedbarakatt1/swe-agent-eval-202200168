@@ -1,0 +1,95 @@
+.....................................................F.................. [ 85%]
+............                                                             [100%]
+=================================== FAILURES ===================================
+____________________ TestParser.test_parser_recursion_error ____________________
+tests/test_parser.py:676: in test_parser_recursion_error
+    with self.assertRaisesRegex(ParseError, message) as ctx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: ParseError not raised
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_parser.py::TestParser::test_alter_mixed_actions
+PASSED tests/test_parser.py::TestParser::test_alter_set
+PASSED tests/test_parser.py::TestParser::test_collate
+PASSED tests/test_parser.py::TestParser::test_column
+PASSED tests/test_parser.py::TestParser::test_command
+PASSED tests/test_parser.py::TestParser::test_comment_error_n
+PASSED tests/test_parser.py::TestParser::test_comment_error_r
+PASSED tests/test_parser.py::TestParser::test_comments_delete
+PASSED tests/test_parser.py::TestParser::test_comments_delete_cte
+PASSED tests/test_parser.py::TestParser::test_comments_insert
+PASSED tests/test_parser.py::TestParser::test_comments_insert_cte
+PASSED tests/test_parser.py::TestParser::test_comments_select
+PASSED tests/test_parser.py::TestParser::test_comments_select_cte
+PASSED tests/test_parser.py::TestParser::test_comments_table_parts
+PASSED tests/test_parser.py::TestParser::test_comments_update
+PASSED tests/test_parser.py::TestParser::test_comments_update_cte
+PASSED tests/test_parser.py::TestParser::test_conditionless_join
+PASSED tests/test_parser.py::TestParser::test_copy_command_fallback
+PASSED tests/test_parser.py::TestParser::test_create_table_error
+PASSED tests/test_parser.py::TestParser::test_describe_followed_by_dot
+PASSED tests/test_parser.py::TestParser::test_distinct_from
+PASSED tests/test_parser.py::TestParser::test_drop_column
+PASSED tests/test_parser.py::TestParser::test_expression
+PASSED tests/test_parser.py::TestParser::test_float
+PASSED tests/test_parser.py::TestParser::test_grant_revoke_without_privileges
+PASSED tests/test_parser.py::TestParser::test_identify
+PASSED tests/test_parser.py::TestParser::test_is_precedence
+PASSED tests/test_parser.py::TestParser::test_lambda_struct
+PASSED tests/test_parser.py::TestParser::test_large_exponent_array_index
+PASSED tests/test_parser.py::TestParser::test_limit_percent_parses_without_modulo
+PASSED tests/test_parser.py::TestParser::test_max_nodes
+PASSED tests/test_parser.py::TestParser::test_missing_by
+PASSED tests/test_parser.py::TestParser::test_mod_precedence
+PASSED tests/test_parser.py::TestParser::test_multi
+PASSED tests/test_parser.py::TestParser::test_multiple_query_modifiers
+PASSED tests/test_parser.py::TestParser::test_no_paren_functions_after_dot
+PASSED tests/test_parser.py::TestParser::test_parameter
+PASSED tests/test_parser.py::TestParser::test_parse_concat_ws
+PASSED tests/test_parser.py::TestParser::test_parse_create_schema
+PASSED tests/test_parser.py::TestParser::test_parse_drop_schema
+PASSED tests/test_parser.py::TestParser::test_parse_empty
+PASSED tests/test_parser.py::TestParser::test_parse_errors
+PASSED tests/test_parser.py::TestParser::test_parse_floats
+PASSED tests/test_parser.py::TestParser::test_parse_intervals
+PASSED tests/test_parser.py::TestParser::test_parse_into
+PASSED tests/test_parser.py::TestParser::test_parse_into_error
+PASSED tests/test_parser.py::TestParser::test_parse_into_errors
+PASSED tests/test_parser.py::TestParser::test_parse_into_grant_principal
+PASSED tests/test_parser.py::TestParser::test_parse_into_grant_privilege
+PASSED tests/test_parser.py::TestParser::test_parse_nested
+PASSED tests/test_parser.py::TestParser::test_parse_prop_eq
+PASSED tests/test_parser.py::TestParser::test_parse_properties
+PASSED tests/test_parser.py::TestParser::test_parse_terse_coalesce
+PASSED tests/test_parser.py::TestParser::test_pivot_columns
+PASSED tests/test_parser.py::TestParser::test_pivot_missing_agg_func
+PASSED tests/test_parser.py::TestParser::test_pretty_config_override
+PASSED tests/test_parser.py::TestParser::test_qualified_function
+PASSED tests/test_parser.py::TestParser::test_quoted_identifier_meta
+PASSED tests/test_parser.py::TestParser::test_ref_identifiers_and_functions
+PASSED tests/test_parser.py::TestParser::test_ref_type
+PASSED tests/test_parser.py::TestParser::test_select
+PASSED tests/test_parser.py::TestParser::test_set_expression
+PASSED tests/test_parser.py::TestParser::test_set_transaction
+PASSED tests/test_parser.py::TestParser::test_space
+PASSED tests/test_parser.py::TestParser::test_structs
+PASSED tests/test_parser.py::TestParser::test_table
+PASSED tests/test_parser.py::TestParser::test_tablesample_percent_parses_without_modulo
+PASSED tests/test_parser.py::TestParser::test_text_match_excludes_delimited_tokens
+PASSED tests/test_parser.py::TestParser::test_token_position_meta
+PASSED tests/test_parser.py::TestParser::test_top_with_comma
+PASSED tests/test_parser.py::TestParser::test_trailing_comments
+PASSED tests/test_parser.py::TestParser::test_transactions
+PASSED tests/test_parser.py::TestParser::test_tuple
+PASSED tests/test_parser.py::TestParser::test_type_literals
+PASSED tests/test_parser.py::TestParser::test_udf_meta
+PASSED tests/test_parser.py::TestParser::test_unary_plus
+PASSED tests/test_parser.py::TestParser::test_union
+PASSED tests/test_parser.py::TestParser::test_unnest
+PASSED tests/test_parser.py::TestParser::test_unnest_projection
+PASSED tests/test_parser.py::TestParser::test_update_assignment
+PASSED tests/test_parser.py::TestParser::test_values_as_identifier
+PASSED tests/test_parser.py::TestParser::test_var
+PASSED tests/test_parser.py::TestParser::test_window_clause_without_from
+FAILED tests/test_parser.py::TestParser::test_parser_recursion_error - Assert...
+1 failed, 83 passed in 45.04s

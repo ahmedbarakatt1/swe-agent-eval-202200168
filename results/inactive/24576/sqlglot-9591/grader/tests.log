@@ -1,0 +1,219 @@
+........................................................................ [ 59%]
+......F........FF................................                        [100%]
+=================================== FAILURES ===================================
+______________________ TestSnowflake.test_show_databases _______________________
+tests/dialects/test_snowflake.py:6042: in test_show_databases
+    self.validate_identity(
+tests/dialects/test_dialect.py:59: in validate_identity
+    expression = self.parse_one(sql)
+                 ^^^^^^^^^^^^^^^^^^^
+tests/dialects/test_dialect.py:31: in parse_one
+    return parse_one(sql, read=self.dialect, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/__init__.py:163: in parse_one
+    result = dialect.parse(sql, **opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/dialects/dialect.py:1396: in parse
+    return self.parser(**opts).parse(self.tokenize(sql), sql)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:2268: in parse
+    return self._parse(
+sqlglot/parser.py:2414: in _parse
+    return self._parse_batch_statements(parse_method, sep_first_statement=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:2358: in _parse_batch_statements
+    expressions.append(parse_method(self))
+                       ^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:2538: in _parse_statement
+    stmt = self.STATEMENT_PARSERS[self._prev.token_type](self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parsers/snowflake.py:809: in <lambda>
+    TokenType.SHOW: lambda self: self._parse_show(),
+                                 ^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:10349: in _parse_show
+    return parser(self)
+           ^^^^^^^^^^^^
+sqlglot/parsers/snowflake.py:351: in _parse
+    return self._parse_show_snowflake(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parsers/snowflake.py:1325: in _parse_show_snowflake
+    limit=self._parse_limit(),
+          ^^^^^^^^^^^^^^^^^^^
+sqlglot/parsers/snowflake.py:1266: in _parse_limit
+    return super()._parse_limit(this, top=top, skip_limit_token=skip_limit_token)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:6200: in _parse_limit
+    expression = self._parse_term(parse_mod=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:6907: in _parse_term
+    this = self._parse_factor(parse_mod=parse_mod)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:6933: in _parse_factor
+    this = self._parse_at_time_zone(parse_method())
+                                    ^^^^^^^^^^^^^^
+sqlglot/parser.py:6959: in _parse_factor_operand
+    return self._parse_exponent() if self.EXPONENT else self._parse_unary()
+                                                        ^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:6974: in _parse_unary
+    return self._parse_type()
+           ^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:7037: in _parse_type
+    return self._parse_column()
+           ^^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:7425: in _parse_column
+    column = self._parse_column_ops(this) if this else this
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:7639: in _parse_column_ops
+    this = op(self, this, field)
+           ^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:1145: in <lambda>
+    TokenType.DARROW: lambda self, this, path: self.expression(
+sqlglot/parser.py:2332: in expression
+    instance = self.validate_expression(instance)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlglot/parser.py:2236: in validate_expression
+    self.raise_error(error_message)
+sqlglot/parser.py:2225: in raise_error
+    raise error
+E   sqlglot.errors.ParseError: Required keyword: 'expression' missing for <class 'sqlglot.expressions.json.JSONExtractScalar'>. Line 1, Col: 33.
+E     SHOW DATABASES LIMIT 1 ->> [4mSELECT[0m COUNT(*) AS c FROM $1
+__________ TestSnowflake.test_show_semantic_dimensions_metrics_facts ___________
+tests/dialects/test_snowflake.py:6257: in test_show_semantic_dimensions_metrics_facts
+    self.validate_identity("SHOW SEMANTIC FACTS IN ACCOUNT").assert_is(exp.Show)
+sqlglot/expressions/core.py:1311: in assert_is
+    raise AssertionError(f"{self} is not {type_}.")
+E   AssertionError: SHOW SEMANTIC FACTS IN ACCOUNT is not <class 'sqlglot.expressions.ddl.Show'>.
+------------------------------ Captured log call -------------------------------
+WARNING  sqlglot:parser.py:2429 'SHOW SEMANTIC FACTS IN ACCOUNT' contains unsupported syntax. Falling back to parsing as a 'Command'.
+____________________ TestSnowflake.test_show_semantic_views ____________________
+tests/dialects/test_snowflake.py:6243: in test_show_semantic_views
+    self.validate_identity("SHOW SEMANTIC VIEWS IN APPLICATION app").assert_is(exp.Show)
+sqlglot/expressions/core.py:1311: in assert_is
+    raise AssertionError(f"{self} is not {type_}.")
+E   AssertionError: SHOW SEMANTIC VIEWS IN APPLICATION app is not <class 'sqlglot.expressions.ddl.Show'>.
+------------------------------ Captured log call -------------------------------
+WARNING  sqlglot:parser.py:2429 'SHOW SEMANTIC VIEWS IN APPLICATION app' contains unsupported syntax. Falling back to parsing as a 'Command'.
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_alter_iceberg_table
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_alter_session
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_alter_set_unset
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_array_except
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_array_flatten
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_array_position
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_array_slice
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_asof_join
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_base64_alphabet
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_bit_aggs
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_bitmap_or_agg
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_ceil
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_chained_pivots
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_charindex
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_copy
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_corr
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_create_function_ignore_grants
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_create_sequence
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_create_view_change_tracking
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_create_view_copy_grants
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_create_view_ignore_grants
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_create_view_row_access_policy
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_date_trunc_preserves_date
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_ddl
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_decfloat
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_describe
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_directed_joins
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_drop_iceberg_table
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_encryption_functions
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_flatten
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_float_interval
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_floor
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_from_changes
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_generator
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_get_bit
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_get_extract
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_get_from_stage
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_grant
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_historical_data
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_join_marker
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_list_stage
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_list_stage_alias
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_list_stage_identifiers
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_list_stage_invalid_pattern
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_list_stage_pattern
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_listagg
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_match_recognize
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_max_by_min_by
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_md5_functions
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_merge_all_by_name
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_minus
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_model_attribute
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_next_day
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_null_treatment
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_offset_without_limit
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_parameter
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_parse_like_any
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_pivot_output_column_names
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_previous_day
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_put_to_stage
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_querying_semi_structured_data
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_quoting
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_regexp_functions
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_regexp_replace
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_rely_options
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_replace
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_reverse
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_revoke
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_rollback_as_identifier
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_round
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_sample
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_semantic_view
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_semi_structured_types
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_seq_functions
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_set_item_kind_attribute
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_set_operation_top
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_sha1
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_show_columns
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_show_file_formats
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_show_functions
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_show_imported_keys
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_show_indexes
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_show_objects
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_show_primary_keys
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_show_procedures
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_show_schemas
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_show_sequences
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_show_stages
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_show_tables
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_show_unique_keys
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_show_users
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_show_views
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_show_warehouses
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_snowflake
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_space
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_stage_path_tokenization
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_staged_files
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_storage_integration
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_stored_procedures
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_subday_dateadd
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_swap
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_table_function
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_time_format_case
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_timestamps
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_to_binary
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_to_date
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_top_identifier
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_transpile_bitwise_ops
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_trunc
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_try_cast
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_try_parse_json
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_type_sensitive_bitshift_transpilation
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_undrop
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_unreserved_keywords_as_identifiers
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_update_statement
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_user_defined_functions
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_values
+PASSED tests/dialects/test_snowflake.py::TestSnowflake::test_window_function_arg
+FAILED tests/dialects/test_snowflake.py::TestSnowflake::test_show_databases
+FAILED tests/dialects/test_snowflake.py::TestSnowflake::test_show_semantic_dimensions_metrics_facts
+FAILED tests/dialects/test_snowflake.py::TestSnowflake::test_show_semantic_views
+3 failed, 118 passed in 5.34s

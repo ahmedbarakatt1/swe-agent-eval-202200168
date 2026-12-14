@@ -1,0 +1,88 @@
+{
+  "mode": "unscored synthetic direct HTTP probe",
+  "ollama": {
+    "version": "0.40.22"
+  },
+  "requests": [
+    {
+      "request": {
+        "model": "sw403-instruct-24576:latest",
+        "temperature": 0,
+        "seed": 42,
+        "stream": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "List the integers from 1 to 40 in order. Separate each integer by one comma. No explanation."
+          }
+        ],
+        "max_completion_tokens": 8
+      },
+      "response": {
+        "id": "chatcmpl-TFGWUSZD7KGKSE3MJSOPJU5V5S",
+        "object": "chat.completion",
+        "created": 1797273692,
+        "model": "sw403-instruct-24576:latest",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 31,
+          "prompt_tokens_details": {
+            "cached_tokens": 1
+          },
+          "completion_tokens": 111,
+          "total_tokens": 142
+        }
+      }
+    },
+    {
+      "request": {
+        "model": "sw403-instruct-24576:latest",
+        "temperature": 0,
+        "seed": 42,
+        "stream": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "List the integers from 1 to 40 in order. Separate each integer by one comma. No explanation."
+          }
+        ],
+        "max_tokens": 8
+      },
+      "response": {
+        "id": "chatcmpl-ODGI7CU2SBQAHGFMMLV7R5AX6T",
+        "object": "chat.completion",
+        "created": 1797273693,
+        "model": "sw403-instruct-24576:latest",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "1,2,3,4,"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 31,
+          "prompt_tokens_details": {
+            "cached_tokens": 30
+          },
+          "completion_tokens": 8,
+          "total_tokens": 39
+        }
+      }
+    }
+  ]
+}

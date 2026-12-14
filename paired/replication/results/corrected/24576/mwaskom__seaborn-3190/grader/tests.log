@@ -1,0 +1,159 @@
+============================= test session starts ==============================
+collected 86 items
+
+tests/_core/test_scales.py ........F.................................... [ 52%]
+..........x..............................                                [100%]
+
+=================================== FAILURES ===================================
+___________________ TestContinuous.test_interval_with_bools ____________________
+
+self = <tests._core.test_scales.TestContinuous object at 0x7f873411d790>
+
+    def test_interval_with_bools(self):
+    
+        x = pd.Series([True, False, False])
+>       s = Continuous()._setup(x, IntervalProperty())
+
+tests/_core/test_scales.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Continuous(values=None, norm=None, trans=None)
+data = 0     True
+1    False
+2    False
+dtype: bool
+prop = <seaborn._core.properties.IntervalProperty object at 0x7f8733f6c610>
+axis = <seaborn._core.scales.PseudoAxis object at 0x7f87341fa160>
+
+    def _setup(
+        self, data: Series, prop: Property, axis: Axis | None = None,
+    ) -> Scale:
+    
+        new = copy(self)
+        if new._tick_params is None:
+            new = new.tick()
+        if new._label_params is None:
+            new = new.label()
+    
+        forward, inverse = new._get_transform()
+    
+        mpl_scale = new._get_scale(str(data.name), forward, inverse)
+    
+        if axis is None:
+            axis = PseudoAxis(mpl_scale)
+            axis.update_units(data)
+    
+        mpl_scale.set_default_locators_and_formatters(axis)
+        new._matplotlib_scale = mpl_scale
+    
+        normalize: Optional[Callable[[ArrayLike], ArrayLike]]
+        if prop.normed:
+            if new.norm is None:
+                vmin, vmax = data.min(), data.max()
+            else:
+                vmin, vmax = new.norm
+            vmin, vmax = axis.convert_units((vmin, vmax))
+            a = forward(vmin)
+>           b = forward(vmax) - forward(vmin)
+E           TypeError: numpy boolean subtract, the `-` operator, is not supported, use the bitwise_xor, the `^` operator, or the logical_xor function instead.
+
+seaborn/_core/scales.py:351: TypeError
+=============================== warnings summary ===============================
+tests/_core/test_scales.py::TestNominal::test_color_numeric_with_order_subset
+  /work/seaborn/_core/properties.py:643: RuntimeWarning: invalid value encountered in cast
+    ixs = np.asarray(x, np.intp)
+
+tests/_core/test_scales.py::TestNominal::test_object_order_subset
+  /work/seaborn/_core/properties.py:366: RuntimeWarning: invalid value encountered in cast
+    ixs = np.asarray(x, np.intp)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/_core/test_scales.py::TestContinuous::test_coordinate_defaults
+PASSED tests/_core/test_scales.py::TestContinuous::test_coordinate_transform
+PASSED tests/_core/test_scales.py::TestContinuous::test_coordinate_transform_with_parameter
+PASSED tests/_core/test_scales.py::TestContinuous::test_coordinate_transform_error
+PASSED tests/_core/test_scales.py::TestContinuous::test_interval_defaults
+PASSED tests/_core/test_scales.py::TestContinuous::test_interval_with_range
+PASSED tests/_core/test_scales.py::TestContinuous::test_interval_with_norm
+PASSED tests/_core/test_scales.py::TestContinuous::test_interval_with_range_norm_and_transform
+PASSED tests/_core/test_scales.py::TestContinuous::test_color_defaults
+PASSED tests/_core/test_scales.py::TestContinuous::test_color_named_values
+PASSED tests/_core/test_scales.py::TestContinuous::test_color_tuple_values
+PASSED tests/_core/test_scales.py::TestContinuous::test_color_callable_values
+PASSED tests/_core/test_scales.py::TestContinuous::test_color_with_norm
+PASSED tests/_core/test_scales.py::TestContinuous::test_color_with_transform
+PASSED tests/_core/test_scales.py::TestContinuous::test_tick_locator
+PASSED tests/_core/test_scales.py::TestContinuous::test_tick_locator_input_check
+PASSED tests/_core/test_scales.py::TestContinuous::test_tick_upto
+PASSED tests/_core/test_scales.py::TestContinuous::test_tick_every
+PASSED tests/_core/test_scales.py::TestContinuous::test_tick_every_between
+PASSED tests/_core/test_scales.py::TestContinuous::test_tick_at
+PASSED tests/_core/test_scales.py::TestContinuous::test_tick_count
+PASSED tests/_core/test_scales.py::TestContinuous::test_tick_count_between
+PASSED tests/_core/test_scales.py::TestContinuous::test_tick_minor
+PASSED tests/_core/test_scales.py::TestContinuous::test_log_tick_default
+PASSED tests/_core/test_scales.py::TestContinuous::test_log_tick_upto
+PASSED tests/_core/test_scales.py::TestContinuous::test_log_tick_count
+PASSED tests/_core/test_scales.py::TestContinuous::test_log_tick_format_disabled
+PASSED tests/_core/test_scales.py::TestContinuous::test_log_tick_every
+PASSED tests/_core/test_scales.py::TestContinuous::test_symlog_tick_default
+PASSED tests/_core/test_scales.py::TestContinuous::test_label_formatter
+PASSED tests/_core/test_scales.py::TestContinuous::test_label_like_pattern
+PASSED tests/_core/test_scales.py::TestContinuous::test_label_like_string
+PASSED tests/_core/test_scales.py::TestContinuous::test_label_like_function
+PASSED tests/_core/test_scales.py::TestContinuous::test_label_base
+PASSED tests/_core/test_scales.py::TestContinuous::test_label_unit
+PASSED tests/_core/test_scales.py::TestContinuous::test_label_unit_with_sep
+PASSED tests/_core/test_scales.py::TestContinuous::test_label_empty_unit
+PASSED tests/_core/test_scales.py::TestContinuous::test_label_base_from_transform
+PASSED tests/_core/test_scales.py::TestContinuous::test_label_type_checks
+PASSED tests/_core/test_scales.py::TestNominal::test_coordinate_defaults
+PASSED tests/_core/test_scales.py::TestNominal::test_coordinate_with_order
+PASSED tests/_core/test_scales.py::TestNominal::test_coordinate_with_subset_order
+PASSED tests/_core/test_scales.py::TestNominal::test_coordinate_axis
+PASSED tests/_core/test_scales.py::TestNominal::test_coordinate_axis_with_order
+PASSED tests/_core/test_scales.py::TestNominal::test_coordinate_axis_with_subset_order
+PASSED tests/_core/test_scales.py::TestNominal::test_coordinate_axis_with_category_dtype
+PASSED tests/_core/test_scales.py::TestNominal::test_coordinate_numeric_data
+PASSED tests/_core/test_scales.py::TestNominal::test_coordinate_numeric_data_with_order
+PASSED tests/_core/test_scales.py::TestNominal::test_color_defaults
+PASSED tests/_core/test_scales.py::TestNominal::test_color_named_palette
+PASSED tests/_core/test_scales.py::TestNominal::test_color_list_palette
+PASSED tests/_core/test_scales.py::TestNominal::test_color_dict_palette
+PASSED tests/_core/test_scales.py::TestNominal::test_color_numeric_data
+PASSED tests/_core/test_scales.py::TestNominal::test_color_numeric_with_order_subset
+PASSED tests/_core/test_scales.py::TestNominal::test_color_alpha_in_palette
+PASSED tests/_core/test_scales.py::TestNominal::test_color_unknown_palette
+PASSED tests/_core/test_scales.py::TestNominal::test_object_defaults
+PASSED tests/_core/test_scales.py::TestNominal::test_object_list
+PASSED tests/_core/test_scales.py::TestNominal::test_object_dict
+PASSED tests/_core/test_scales.py::TestNominal::test_object_order
+PASSED tests/_core/test_scales.py::TestNominal::test_object_order_subset
+PASSED tests/_core/test_scales.py::TestNominal::test_objects_that_are_weird
+PASSED tests/_core/test_scales.py::TestNominal::test_alpha_default
+PASSED tests/_core/test_scales.py::TestNominal::test_fill
+PASSED tests/_core/test_scales.py::TestNominal::test_fill_dict
+PASSED tests/_core/test_scales.py::TestNominal::test_fill_nunique_warning
+PASSED tests/_core/test_scales.py::TestNominal::test_interval_defaults
+PASSED tests/_core/test_scales.py::TestNominal::test_interval_tuple
+PASSED tests/_core/test_scales.py::TestNominal::test_interval_tuple_numeric
+PASSED tests/_core/test_scales.py::TestNominal::test_interval_list
+PASSED tests/_core/test_scales.py::TestNominal::test_interval_dict
+PASSED tests/_core/test_scales.py::TestNominal::test_interval_with_transform
+PASSED tests/_core/test_scales.py::TestNominal::test_empty_data
+PASSED tests/_core/test_scales.py::TestTemporal::test_coordinate_defaults
+PASSED tests/_core/test_scales.py::TestTemporal::test_interval_defaults
+PASSED tests/_core/test_scales.py::TestTemporal::test_interval_with_range
+PASSED tests/_core/test_scales.py::TestTemporal::test_interval_with_norm
+PASSED tests/_core/test_scales.py::TestTemporal::test_color_defaults
+PASSED tests/_core/test_scales.py::TestTemporal::test_color_named_values
+PASSED tests/_core/test_scales.py::TestTemporal::test_coordinate_axis
+PASSED tests/_core/test_scales.py::TestTemporal::test_tick_locator
+PASSED tests/_core/test_scales.py::TestTemporal::test_tick_upto
+PASSED tests/_core/test_scales.py::TestTemporal::test_label_formatter
+PASSED tests/_core/test_scales.py::TestTemporal::test_label_concise
+XFAIL tests/_core/test_scales.py::TestNominal::test_color_numeric_int_float_mix - Need to sort out float/int order
+FAILED tests/_core/test_scales.py::TestContinuous::test_interval_with_bools
+============= 1 failed, 84 passed, 1 xfailed, 2 warnings in 1.58s ==============

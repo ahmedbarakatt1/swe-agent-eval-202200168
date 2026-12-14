@@ -1,0 +1,17 @@
+task,context,baseline_miss_step,baseline_elapsed,baseline_read_line,baseline_source,intervention_miss_step,intervention_elapsed,intervention_read_line,intervention_source,corrected_miss_step,corrected_elapsed,corrected_read_line,corrected_source,corrected_vs_baseline
+sphinx-doc__sphinx-10451,24576,,,,,,,,,,,,,neither
+sphinx-doc__sphinx-10451,32768,,,,,,,,,,,,,neither
+sqlglot-9494,32768,1,,,,1,,,,1,5,14,sqlglot/dialects/duckdb.py,faster
+sqlglot-9494,24576,1,,,,1,,,,1,,,,tie_unrecovered
+mwaskom__seaborn-3190,24576,1,,,,1,,,,1,5,14,seaborn/_core/scales.py,faster
+mwaskom__seaborn-3190,32768,1,,,,1,,,,1,,,,tie_unrecovered
+sqlglot-9591,32768,1,,,,1,,,,1,4,12,sqlglot/parsers/snowflake.py,faster
+sqlglot-9591,24576,1,,,,1,,,,1,4,12,sqlglot/parsers/snowflake.py,faster
+sympy__sympy-21171,24576,1,,,,1,,,,1,,,,tie_unrecovered
+sympy__sympy-21171,32768,1,,,,1,,,,1,1,6,sympy/printing/latex.py,faster
+sqlglot-9568,32768,1,,,,1,,,,1,1,6,sqlglot/parsers/clickhouse.py,faster
+sqlglot-9568,24576,,,,,,,,,,,,,neither
+django__django-14672,24576,2,1,8,django/db/models/fields/reverse_related.py,2,1,8,django/db/models/fields/reverse_related.py,2,3,12,django/db/models/fields/reverse_related.py,slower
+django__django-14672,32768,2,1,8,django/db/models/fields/reverse_related.py,2,1,8,django/db/models/fields/reverse_related.py,2,3,12,django/db/models/fields/reverse_related.py,slower
+sqlglot-9584,32768,1,,,,1,,,,1,,,,tie_unrecovered
+sqlglot-9584,24576,1,,,,1,,,,1,,,,tie_unrecovered

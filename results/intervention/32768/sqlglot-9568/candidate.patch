@@ -1,0 +1,7 @@
+diff --git a/temp_patch.py b/temp_patch.py
+new file mode 100644
+index 0000000..4a73b10
+--- /dev/null
++++ b/temp_patch.py
+@@ -0,0 +1 @@
++    def _parse_group_concat(self) -> exp.GroupConcat:\n        args = self._parse_csv(self._parse_lambda)\n        params = self._parse_func_params()\n\n        if params:\n            # groupConcat(sep [, limit])(expr)\n            separator = seq_get(args, 0)\n            limit = seq_get(args, 1)\n            this: exp.Expr | None = seq_get(params, 0)\n\n            # Handle DISTINCT\n            if self._match("DISTINCT"):\n                this = exp.Distinct(expressions=[this])\n                # Ensure separator is parsed as a parameter, not a distinct value\n                if len(args) > 0:\n                    separator = args[0]\n                else:\n                    separator = Literal(",")\n            \n            if limit is not None:\n                this = exp.Limit(this=this, expression=limit)\n\n        return exp.GroupConcat(\n            this=this,\n            separator=separator,\n        )

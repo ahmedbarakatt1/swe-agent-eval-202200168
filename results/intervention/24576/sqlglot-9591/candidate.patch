@@ -1,0 +1,9 @@
+diff --git a/sqlglot/parsers/snowflake.py b/sqlglot/parsers/snowflake.py
+index 0f64326..90d2a4f 100644
+--- a/sqlglot/parsers/snowflake.py
++++ b/sqlglot/parsers/snowflake.py
+@@ -1530,3 +1530,4 @@ def build_object_construct(args: list) -> exp.StarMap | exp.Struct:
+             exp.PropertyEQ(this=k, expression=v) for k, v in zip(expression.keys, expression.values)
+         ]
+     )
++SHOW_PARSERS.update({\n    "SEMANTIC VIEWS": _show_parser("SEMANTIC VIEWS"),\n    "SEMANTIC DIMENSIONS": _show_parser("SEMANTIC DIMENSIONS"),\n    "SEMANTIC METRICS": _show_parser("SEMANTIC METRICS"),\n    "SEMANTIC FACTS": _show_parser("SEMANTIC FACTS")\n})
