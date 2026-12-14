@@ -52,7 +52,7 @@ def enrich(row,book):
     turns=json.loads(path.with_name('usage.json').read_bytes())['token_usages']
     hints=0
     extra={}
-    if row['phase']=='intervention':
+    if row['phase'] in ('intervention','corrected'):
         receipts=analyze.events(path.with_name('proxy.jsonl'))
         ids=[u['response_id'] for u in turns]
         hints,extra['proxy_link']=check_proxy(receipts,ids,row['context'],events)
