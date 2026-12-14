@@ -1,0 +1,29 @@
+{
+ "instance_id": "pytest-dev__pytest-6116",
+ "setup_python": "3.8.20",
+ "interpreter_candidates": [
+  {
+   "path": "/kaggle/working/harness_repo/work/pytest-dev__pytest-6116/.venv/bin/python",
+   "version": "3.8.20"
+  }
+ ],
+ "python": "/kaggle/working/harness_repo/work/pytest-dev__pytest-6116/.venv/bin/python",
+ "python_version": "3.8.20",
+ "repo": "pytest-dev/pytest",
+ "base_commit": "e670ff76cbad80108bde9bab616b66771b8653cf",
+ "version": "5.2",
+ "pre_exit": 0,
+ "pre_seconds": 26.4,
+ "pre_f2p_passed": 0,
+ "pre_f2p_failed": 2,
+ "agent_exit": 0,
+ "agent_seconds": 31.4,
+ "trajectory_bytes": 4297,
+ "patch_bytes": 896,
+ "post_exit": 0,
+ "post_seconds": 28.4,
+ "post_f2p_passed": 0,
+ "post_f2p_failed": 2,
+ "resolved": false,
+ "status": "ok"
+}

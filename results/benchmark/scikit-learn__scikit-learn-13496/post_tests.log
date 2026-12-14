@@ -1,0 +1,39 @@
+======================================================================
+FAIL_TO_PASS: 1 ids, returncode 1
+        """Test iterative addition of iTrees to an iForest """
+    
+        rng = check_random_state(0)
+        X = rng.randn(20, 2)
+    
+        # fit first 10 trees
+        clf = IsolationForest(n_estimators=10, max_samples=20,
+>                             random_state=rng, warm_start=True)
+E       TypeError: __init__() got an unexpected keyword argument 'warm_start'
+
+sklearn/ensemble/tests/test_iforest.py:308: TypeError
+1 failed in 0.63s
+FAIL_TO_PASS: 0 passed, 1 failed
+======================================================================
+PASS_TO_PASS: 19 ids, returncode 0
+...................                                                      [100%]
+19 passed in 6.25s
+PASS_TO_PASS: 19 passed, 0 failed
+======================================================================
+{
+ "instance_id": "scikit-learn__scikit-learn-13496",
+ "base_commit": "3aefc834dce72e850bff48689bea3c7dff5f3fad",
+ "python": "3.7.12",
+ "non_test_id_entries": [],
+ "FAIL_TO_PASS": {
+  "ids": 1,
+  "returncode": 1,
+  "passed": 0,
+  "failed": 1
+ },
+ "PASS_TO_PASS": {
+  "ids": 19,
+  "returncode": 0,
+  "passed": 19,
+  "failed": 0
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "instance_id": "django__django-14580",
+ "setup_python": "3.10.22",
+ "interpreter_candidates": [
+  {
+   "path": "/kaggle/working/harness_repo/work/django__django-14580/.venv/bin/python",
+   "version": "3.10.22"
+  }
+ ],
+ "python": "/kaggle/working/harness_repo/work/django__django-14580/.venv/bin/python",
+ "python_version": "3.10.22",
+ "repo": "django/django",
+ "base_commit": "36fa071d6ebd18a61c4d7f1b5c9d17106134bd44",
+ "version": "4.0",
+ "pre_exit": 0,
+ "pre_seconds": 0.9,
+ "pre_f2p_passed": 0,
+ "pre_f2p_failed": 1,
+ "agent_exit": 0,
+ "agent_seconds": 168.9,
+ "trajectory_bytes": 5529,
+ "patch_bytes": 708,
+ "post_exit": 0,
+ "post_seconds": 0.9,
+ "post_f2p_passed": 0,
+ "post_f2p_failed": 1,
+ "resolved": false,
+ "status": "ok"
+}

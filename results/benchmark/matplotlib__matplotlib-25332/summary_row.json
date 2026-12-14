@@ -1,0 +1,29 @@
+{
+ "instance_id": "matplotlib__matplotlib-25332",
+ "setup_python": "3.10.22",
+ "interpreter_candidates": [
+  {
+   "path": "/kaggle/working/harness_repo/work/matplotlib__matplotlib-25332/.venv/bin/python",
+   "version": "3.10.22"
+  }
+ ],
+ "python": "/kaggle/working/harness_repo/work/matplotlib__matplotlib-25332/.venv/bin/python",
+ "python_version": "3.10.22",
+ "repo": "matplotlib/matplotlib",
+ "base_commit": "66ba515e671638971bd11a34cff12c107a437e0b",
+ "version": "3.7",
+ "pre_exit": 0,
+ "pre_seconds": 3.5,
+ "pre_f2p_passed": 0,
+ "pre_f2p_failed": 1,
+ "agent_exit": 0,
+ "agent_seconds": 33.6,
+ "trajectory_bytes": 9532,
+ "patch_bytes": 958,
+ "post_exit": 0,
+ "post_seconds": 3.5,
+ "post_f2p_passed": 0,
+ "post_f2p_failed": 1,
+ "resolved": false,
+ "status": "ok"
+}

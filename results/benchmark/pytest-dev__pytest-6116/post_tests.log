@@ -1,0 +1,39 @@
+======================================================================
+FAIL_TO_PASS: 2 ids, returncode 1
+
+/kaggle/working/harness_repo/work/pytest-dev__pytest-6116/testing/test_collection.py:437: Failed
+----------------------------- Captured stderr call -----------------------------
+ERROR: usage: pytest.py [options] [file_or_dir] [file_or_dir] [...]
+pytest.py: error: unrecognized arguments: --co
+  inifile: None
+  rootdir: /tmp/pytest-of-root/pytest-4/test_pytest_collect_file_from_sister_dir0
+
+=========================== short test summary info ============================
+FAILED testing/test_collection.py::TestCustomConftests::test_pytest_fs_collect_hooks_are_seen
+FAILED testing/test_collection.py::TestCustomConftests::test_pytest_collect_file_from_sister_dir
+2 failed in 0.38s
+FAIL_TO_PASS: 0 passed, 2 failed
+======================================================================
+PASS_TO_PASS: 69 ids, returncode 0
+.....................................................................    [100%]
+69 passed in 23.75s
+PASS_TO_PASS: 69 passed, 0 failed
+======================================================================
+{
+ "instance_id": "pytest-dev__pytest-6116",
+ "base_commit": "e670ff76cbad80108bde9bab616b66771b8653cf",
+ "python": "3.8.20",
+ "non_test_id_entries": [],
+ "FAIL_TO_PASS": {
+  "ids": 2,
+  "returncode": 1,
+  "passed": 0,
+  "failed": 2
+ },
+ "PASS_TO_PASS": {
+  "ids": 69,
+  "returncode": 0,
+  "passed": 69,
+  "failed": 0
+ }
+}

@@ -1,0 +1,41 @@
+======================================================================
+FAIL_TO_PASS: 1 ids, returncode 1
+    @check_figures_equal(extensions=["png"])
+    def test_complete(fig_test, fig_ref):
+        _generate_complete_test_figure(fig_ref)
+        # plotting is done, now test its pickle-ability
+        pkl = BytesIO()
+>       pickle.dump(fig_ref, pkl, pickle.HIGHEST_PROTOCOL)
+E       TypeError: cannot pickle 'weakref.ReferenceType' object
+
+lib/matplotlib/tests/test_pickle.py:103: TypeError
+=========================== short test summary info ============================
+FAILED lib/matplotlib/tests/test_pickle.py::test_complete[png] - TypeError: c...
+1 failed in 0.86s
+FAIL_TO_PASS: 0 passed, 1 failed
+======================================================================
+PASS_TO_PASS: 181 ids, returncode 0
+........................................................................ [ 39%]
+........................................................................ [ 79%]
+.....................................                                    [100%]
+181 passed in 1.47s
+PASS_TO_PASS: 181 passed, 0 failed
+======================================================================
+{
+ "instance_id": "matplotlib__matplotlib-25332",
+ "base_commit": "66ba515e671638971bd11a34cff12c107a437e0b",
+ "python": "3.10.22",
+ "non_test_id_entries": [],
+ "FAIL_TO_PASS": {
+  "ids": 1,
+  "returncode": 1,
+  "passed": 0,
+  "failed": 1
+ },
+ "PASS_TO_PASS": {
+  "ids": 181,
+  "returncode": 0,
+  "passed": 181,
+  "failed": 0
+ }
+}

@@ -1,0 +1,56 @@
+NOTE: 9 dataset entries were not test ids: ['Test comments at top of file.', "django.db.models shouldn't be imported if unused.", 'Ticket #22943: Test serialization of class-based validators, including', 'Make sure compiled regex can be serialized.', 'Ticket #22679: makemigrations generates invalid code for (an empty', "A reference in a local scope can't be serialized.", 'An unbound method used within a class body can be serialized.', 'Tests serializing a simple migration.', '#24155 - Tests ordering of imports.']
+======================================================================
+FAIL_TO_PASS: 1 ids, returncode 1
+
+First differing element 0:
+"('models.Model', set())"
+"('models.Model', {'from django.db import models'})"
+
+- ("('models.Model', set())", set())
++ ("('models.Model', {'from django.db import models'})", set())
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+FAIL_TO_PASS: 0 passed, 1 failed
+======================================================================
+PASS_TO_PASS: 40 ids, returncode 0
+Testing against Django installed in '/kaggle/working/harness_repo/work/django__django-14580/django' with up to 4 processes
+Found 40 test(s).
+System check identified no issues (0 silenced).
+........................................
+----------------------------------------------------------------------
+Ran 40 tests in 0.049s
+
+OK
+PASS_TO_PASS: 40 passed, 0 failed
+======================================================================
+{
+ "instance_id": "django__django-14580",
+ "base_commit": "36fa071d6ebd18a61c4d7f1b5c9d17106134bd44",
+ "python": "3.10.22",
+ "non_test_id_entries": [
+  "Test comments at top of file.",
+  "django.db.models shouldn't be imported if unused.",
+  "Ticket #22943: Test serialization of class-based validators, including",
+  "Make sure compiled regex can be serialized.",
+  "Ticket #22679: makemigrations generates invalid code for (an empty",
+  "A reference in a local scope can't be serialized.",
+  "An unbound method used within a class body can be serialized.",
+  "Tests serializing a simple migration.",
+  "#24155 - Tests ordering of imports."
+ ],
+ "FAIL_TO_PASS": {
+  "ids": 1,
+  "returncode": 1,
+  "passed": 0,
+  "failed": 1
+ },
+ "PASS_TO_PASS": {
+  "ids": 40,
+  "returncode": 0,
+  "passed": 40,
+  "failed": 0
+ }
+}

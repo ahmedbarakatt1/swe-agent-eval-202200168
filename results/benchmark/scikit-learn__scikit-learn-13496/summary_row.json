@@ -1,0 +1,29 @@
+{
+ "instance_id": "scikit-learn__scikit-learn-13496",
+ "setup_python": "3.7.12",
+ "interpreter_candidates": [
+  {
+   "path": "/kaggle/working/harness_repo/work/mamba/py37/bin/python",
+   "version": "3.7.12"
+  }
+ ],
+ "python": "/kaggle/working/harness_repo/work/mamba/py37/bin/python",
+ "python_version": "3.7.12",
+ "repo": "scikit-learn/scikit-learn",
+ "base_commit": "3aefc834dce72e850bff48689bea3c7dff5f3fad",
+ "version": "0.21",
+ "pre_exit": 0,
+ "pre_seconds": 7.3,
+ "pre_f2p_passed": 0,
+ "pre_f2p_failed": 1,
+ "agent_exit": 0,
+ "agent_seconds": 32.4,
+ "trajectory_bytes": 4174,
+ "patch_bytes": 1181,
+ "post_exit": 0,
+ "post_seconds": 7.6,
+ "post_f2p_passed": 0,
+ "post_f2p_failed": 1,
+ "resolved": false,
+ "status": "ok"
+}

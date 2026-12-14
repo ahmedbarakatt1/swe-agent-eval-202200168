@@ -1,0 +1,129 @@
+{
+ "run_id": "bench_arm",
+ "model": "openai/qwen2.5-coder:14b",
+ "agent_timeout_seconds": 420,
+ "results": [
+  {
+   "instance_id": "django__django-14580",
+   "setup_python": "3.10.22",
+   "interpreter_candidates": [
+    {
+     "path": "/kaggle/working/harness_repo/work/django__django-14580/.venv/bin/python",
+     "version": "3.10.22"
+    }
+   ],
+   "python": "/kaggle/working/harness_repo/work/django__django-14580/.venv/bin/python",
+   "python_version": "3.10.22",
+   "repo": "django/django",
+   "base_commit": "36fa071d6ebd18a61c4d7f1b5c9d17106134bd44",
+   "version": "4.0",
+   "pre_exit": 0,
+   "pre_seconds": 0.9,
+   "pre_f2p_passed": 0,
+   "pre_f2p_failed": 1,
+   "agent_exit": 0,
+   "agent_seconds": 168.9,
+   "trajectory_bytes": 5529,
+   "patch_bytes": 708,
+   "post_exit": 0,
+   "post_seconds": 0.9,
+   "post_f2p_passed": 0,
+   "post_f2p_failed": 1,
+   "resolved": false,
+   "status": "ok"
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-25332",
+   "setup_python": "3.10.22",
+   "interpreter_candidates": [
+    {
+     "path": "/kaggle/working/harness_repo/work/matplotlib__matplotlib-25332/.venv/bin/python",
+     "version": "3.10.22"
+    }
+   ],
+   "python": "/kaggle/working/harness_repo/work/matplotlib__matplotlib-25332/.venv/bin/python",
+   "python_version": "3.10.22",
+   "repo": "matplotlib/matplotlib",
+   "base_commit": "66ba515e671638971bd11a34cff12c107a437e0b",
+   "version": "3.7",
+   "pre_exit": 0,
+   "pre_seconds": 3.5,
+   "pre_f2p_passed": 0,
+   "pre_f2p_failed": 1,
+   "agent_exit": 0,
+   "agent_seconds": 33.6,
+   "trajectory_bytes": 9532,
+   "patch_bytes": 958,
+   "post_exit": 0,
+   "post_seconds": 3.5,
+   "post_f2p_passed": 0,
+   "post_f2p_failed": 1,
+   "resolved": false,
+   "status": "ok"
+  },
+  {
+   "instance_id": "pytest-dev__pytest-6116",
+   "setup_python": "3.8.20",
+   "interpreter_candidates": [
+    {
+     "path": "/kaggle/working/harness_repo/work/pytest-dev__pytest-6116/.venv/bin/python",
+     "version": "3.8.20"
+    }
+   ],
+   "python": "/kaggle/working/harness_repo/work/pytest-dev__pytest-6116/.venv/bin/python",
+   "python_version": "3.8.20",
+   "repo": "pytest-dev/pytest",
+   "base_commit": "e670ff76cbad80108bde9bab616b66771b8653cf",
+   "version": "5.2",
+   "pre_exit": 0,
+   "pre_seconds": 26.4,
+   "pre_f2p_passed": 0,
+   "pre_f2p_failed": 2,
+   "agent_exit": 0,
+   "agent_seconds": 31.4,
+   "trajectory_bytes": 4297,
+   "patch_bytes": 896,
+   "post_exit": 0,
+   "post_seconds": 28.4,
+   "post_f2p_passed": 0,
+   "post_f2p_failed": 2,
+   "resolved": false,
+   "status": "ok"
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-13496",
+   "setup_python": "3.7.12",
+   "interpreter_candidates": [
+    {
+     "path": "/kaggle/working/harness_repo/work/mamba/py37/bin/python",
+     "version": "3.7.12"
+    }
+   ],
+   "python": "/kaggle/working/harness_repo/work/mamba/py37/bin/python",
+   "python_version": "3.7.12",
+   "repo": "scikit-learn/scikit-learn",
+   "base_commit": "3aefc834dce72e850bff48689bea3c7dff5f3fad",
+   "version": "0.21",
+   "pre_exit": 0,
+   "pre_seconds": 7.3,
+   "pre_f2p_passed": 0,
+   "pre_f2p_failed": 1,
+   "agent_exit": 0,
+   "agent_seconds": 32.4,
+   "trajectory_bytes": 4174,
+   "patch_bytes": 1181,
+   "post_exit": 0,
+   "post_seconds": 7.6,
+   "post_f2p_passed": 0,
+   "post_f2p_failed": 1,
+   "resolved": false,
+   "status": "ok"
+  }
+ ],
+ "totals": {
+  "episodes": 4,
+  "gated": 4,
+  "applied": 4,
+  "resolved": 0
+ }
+}
