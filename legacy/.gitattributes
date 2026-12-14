@@ -1,0 +1,5 @@
+# Keep recorded evidence byte-identical on Windows and Linux.
+results/** -text
+results/kaggle-v1/manifest.json text eol=lf
+analysis/*.py text eol=lf
+analysis/*.csv text eol=lf
